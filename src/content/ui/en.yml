@@ -224,6 +224,14 @@ versions:
   released: Released
   preview: Preview
   development: In development
+notes:
+  heading: Notes
+  intro: Short write-ups of what I learn while building and releasing software on my own.
+  empty: No notes yet. The first one will appear here once it is written.
+  all: All notes
+  read: Read the note
+  published: Published
+  draft: Draft, shown only on a local run
 menu:
   header:
     - label: Projects

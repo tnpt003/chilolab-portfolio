@@ -39,6 +39,7 @@ for (const locale of ['vi', 'en']) {
     '/pet-desktop',
     '/pagespeed-auth-auditor',
     '/chilolab-website',
+    '/notes',
   ]) {
     const route = `${base}${slug}` || '/';
     const html = routes.get(route);
@@ -140,3 +141,10 @@ for (const route of [
 console.log(
   `Verified ${routes.size} generated pages, bilingual routes, metadata, internal links and sitemap.`,
 );
+// Draft notes show only in `npm run dev`, never in the published build.
+for (const route of routes.keys())
+  if (route.startsWith('/notes/') || route.startsWith('/en/notes/'))
+    assert.ok(
+      !routes.get(route).includes('name="robots" content="noindex"'),
+      `Draft note in the build: ${route}`,
+    );

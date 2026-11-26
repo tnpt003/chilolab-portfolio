@@ -25,6 +25,7 @@
   padding-block: 2rem;
   border-top: 1px solid var(--line);
 }
+.version-list h2,
 .version-list h3 {
   font-size: 1.6rem;
   margin-block: 0.8rem;

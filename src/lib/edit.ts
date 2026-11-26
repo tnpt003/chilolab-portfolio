@@ -34,6 +34,10 @@ export function editVersion(locale: Locale, project: string, id: string) {
     : undefined;
 }
 
+/** A note at /notes/<slug>; the CMS names entries by file (the slug). */
+export const editNote = (locale: Locale, slug: string) =>
+  cms(`notes_${locale}`, slug);
+
 /** The privacy policy: the website part or the Desktop Pet part. */
 export const editPrivacy = (locale: Locale, part: 'site' | 'app') =>
   cms('privacy', `privacy_${part}_${locale}`);

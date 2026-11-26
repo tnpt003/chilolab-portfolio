@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { getUi, type Locale } from '../lib/content';
+import { listNotes, notePath } from '../lib/notes';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = (await getUi(locale)).notes;
+const notes = await listNotes(locale);
+---
+
+<Base title={t.heading} description={t.intro} locale={locale} slug="notes">
+  <div class="wrap version-page">
+    <header class="detail-heading">
+      <h1>{t.heading}</h1>
+      <p class="lead">{t.intro}</p>
+    </header>
+    {notes.length === 0 ? (
+      <p class="lead">{t.empty}</p>
+    ) : (
+      <ol class="version-list">
+        {notes.map(({ data }) => (
+          <li>
+            <article>
+              <div class="version-meta">
+                {data.draft && <span class="version-status">{t.draft}</span>}
+                {data.publishedAt && (
+                  <time datetime={data.publishedAt}>{data.publishedAt}</time>
+                )}
+              </div>
+              <h2>
+                <a href={notePath(locale, data.slug)}>{data.title}</a>
+              </h2>
+              <p>{data.summary}</p>
+              <a class="text-link" href={notePath(locale, data.slug)}>
+                {t.read}
+                <span class="sr-only">: {data.title}</span>
+              </a>
+            </article>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</Base>

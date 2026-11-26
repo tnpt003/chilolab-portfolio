@@ -110,6 +110,37 @@ const versions = defineCollection({
     }),
 });
 
+// Short posts at /notes/<slug> (src/content/notes/<locale>/<slug>.md). A
+// draft shows only in `npm run dev`; a published note needs its date.
+const notes = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/notes',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z
+    .object({
+      slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      locale: z.enum(['vi', 'en']),
+      title: z.string().min(1),
+      summary: z.string().min(1),
+      draft: z.boolean().default(false),
+      // The CMS writes unquoted YAML dates, which the parser turns into Date.
+      publishedAt: z.preprocess(
+        (value) =>
+          value instanceof Date ? value.toISOString().slice(0, 10) : value,
+        z.iso.date().optional(),
+      ),
+    })
+    .superRefine((data, ctx) => {
+      if (!data.draft && !data.publishedAt)
+        ctx.addIssue({
+          code: 'custom',
+          message: 'A published note needs publishedAt.',
+        });
+    }),
+});
+
 // Icons the CMS may pick for About-page items (names from Icon.astro).
 const icon = z.enum([
   'briefcase',
@@ -522,6 +553,16 @@ const ui = defineCollection({
         preview: line,
         development: line,
       }),
+      // The notes index (/notes) and each note page.
+      notes: z.object({
+        heading: line,
+        intro: line,
+        empty: line,
+        all: line,
+        read: line,
+        published: line,
+        draft: line,
+      }),
     }),
 });
 
@@ -561,4 +602,11 @@ const privacy = defineCollection({
     }),
 });
 
-export const collections = { projects, versions, profile, ui, privacy };
+export const collections = {
+  projects,
+  versions,
+  notes,
+  profile,
+  ui,
+  privacy,
+};

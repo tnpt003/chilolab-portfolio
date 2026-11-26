@@ -491,6 +491,79 @@ collections:
           - { label: Text, name: text, widget: text }
       - { label: Body, name: body, widget: markdown }
 
+  # ---------- Ghi chép (notes) ----------
+  - name: notes_vi
+    label: Ghi chép (VI)
+    label_singular: Ghi chép (VI)
+    folder: /src/content/notes/vi
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.slug}}'
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields: [publishedAt, title]
+    fields:
+      - { name: locale, widget: hidden, default: vi }
+      - { label: Tiêu đề, name: title, widget: string }
+      - label: Slug
+        name: slug
+        widget: string
+        hint: Đường dẫn /notes/<slug>. Giữ cố định và giống bản tiếng Anh.
+        pattern:
+          ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chữ thường, số, dấu gạch ngang']
+      - { label: Tóm tắt, name: summary, widget: text }
+      - label: Nháp (chỉ hiện khi chạy trên máy)
+        name: draft
+        widget: boolean
+        default: true
+        required: false
+        hint: Bỏ chọn ở cả hai bản để đăng.
+      - label: Ngày đăng
+        name: publishedAt
+        widget: datetime
+        type: date
+        picker_utc: true
+        required: false
+        hint: Bắt buộc khi đăng; giống hệt bản tiếng Anh.
+      - { label: Nội dung, name: body, widget: markdown }
+
+  - name: notes_en
+    label: Notes (EN)
+    label_singular: Notes (EN)
+    folder: /src/content/notes/en
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.slug}}'
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields: [publishedAt, title]
+    fields:
+      - { name: locale, widget: hidden, default: en }
+      - { label: Title, name: title, widget: string }
+      - label: Slug
+        name: slug
+        widget: string
+        hint: The /en/notes/<slug> path. Keep it fixed and identical to the Vietnamese note.
+        pattern:
+          ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Lowercase letters, digits, hyphens']
+      - { label: Summary, name: summary, widget: text }
+      - label: Draft (shown only on a local run)
+        name: draft
+        widget: boolean
+        default: true
+        required: false
+        hint: Untick in both languages to publish.
+      - label: Published
+        name: publishedAt
+        widget: datetime
+        type: date
+        picker_utc: true
+        required: false
+        hint: Required to publish; identical to the Vietnamese note.
+      - { label: Body, name: body, widget: markdown }
+
   # ---------- Trang Về mình (About) ----------
   - name: profile
     label: Về mình / About
@@ -2435,6 +2508,53 @@ collections:
                   widget: string,
                   hint: 'Mặc định: Đang phát triển',
                 }
+          - label: 'Ghi chép'
+            name: notes
+            widget: object
+            collapsed: true
+            fields:
+              - {
+                  label: 'Tiêu đề trang Ghi chép',
+                  name: 'heading',
+                  widget: string,
+                  hint: 'Mặc định: Ghi chép',
+                }
+              - {
+                  label: 'Giới thiệu trang Ghi chép',
+                  name: 'intro',
+                  widget: string,
+                  hint: 'Mặc định: Những điều mình học được khi tự làm và tự phát hành phần mềm, ghi lại ngắn gọn.',
+                }
+              - {
+                  label: 'Chưa có bài',
+                  name: 'empty',
+                  widget: string,
+                  hint: 'Mặc định: Chưa có bài nào. Viết xong bài đầu tiên là mình đăng ở đây.',
+                }
+              - {
+                  label: 'Link Tất cả ghi chép',
+                  name: 'all',
+                  widget: string,
+                  hint: 'Mặc định: Tất cả ghi chép',
+                }
+              - {
+                  label: 'Link Đọc bài',
+                  name: 'read',
+                  widget: string,
+                  hint: 'Mặc định: Đọc bài',
+                }
+              - {
+                  label: 'Nhãn ngày đăng',
+                  name: 'published',
+                  widget: string,
+                  hint: 'Mặc định: Ngày đăng',
+                }
+              - {
+                  label: 'Nhãn bản nháp',
+                  name: 'draft',
+                  widget: string,
+                  hint: 'Mặc định: Bản nháp, chỉ hiện khi chạy trên máy',
+                }
           - label: 'Bố cục: thứ tự và ẩn/hiện các phần'
             name: layout
             widget: object
@@ -3834,6 +3954,53 @@ collections:
                   name: 'development',
                   widget: string,
                   hint: 'Mặc định: In development',
+                }
+          - label: 'Ghi chép'
+            name: notes
+            widget: object
+            collapsed: true
+            fields:
+              - {
+                  label: 'Tiêu đề trang Ghi chép',
+                  name: 'heading',
+                  widget: string,
+                  hint: 'Mặc định: Notes',
+                }
+              - {
+                  label: 'Giới thiệu trang Ghi chép',
+                  name: 'intro',
+                  widget: string,
+                  hint: 'Mặc định: Short write-ups of what I learn while building and releasing software on my own.',
+                }
+              - {
+                  label: 'Chưa có bài',
+                  name: 'empty',
+                  widget: string,
+                  hint: 'Mặc định: No notes yet. The first one will appear here once it is written.',
+                }
+              - {
+                  label: 'Link Tất cả ghi chép',
+                  name: 'all',
+                  widget: string,
+                  hint: 'Mặc định: All notes',
+                }
+              - {
+                  label: 'Link Đọc bài',
+                  name: 'read',
+                  widget: string,
+                  hint: 'Mặc định: Read the note',
+                }
+              - {
+                  label: 'Nhãn ngày đăng',
+                  name: 'published',
+                  widget: string,
+                  hint: 'Mặc định: Published',
+                }
+              - {
+                  label: 'Nhãn bản nháp',
+                  name: 'draft',
+                  widget: string,
+                  hint: 'Mặc định: Draft, shown only on a local run',
                 }
           - label: 'Bố cục: thứ tự và ẩn/hiện các phần'
             name: layout

@@ -1,0 +1,12 @@
+---
+import { listNotes } from '../../lib/notes';
+import NotePage from '../../components/NotePage.astro';
+export async function getStaticPaths() {
+  return (await listNotes('vi')).map((entry) => ({
+    params: { note: entry.data.slug },
+    props: { entry },
+  }));
+}
+---
+
+<NotePage entry={Astro.props.entry} />
