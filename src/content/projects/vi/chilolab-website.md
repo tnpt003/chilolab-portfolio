@@ -23,6 +23,7 @@ preview:
 Đây là nơi mình đăng các app tự làm. Phần nhìn thấy là một site tĩnh song ngữ. Phía sau là một Cloudflare Worker lo đăng nhập bằng Google hoặc mã 6 số qua email, bình luận theo từng phiên bản, góp ý kèm ảnh chụp màn hình, đếm lượt tải và trang quản trị riêng cho mình.
 
 Vì nghề của mình là kiểm thử, trang này kể chuyện mình kiểm thử chính website ấy như thế nào.
+
 ## Mình kiểm thử thế nào
 
 Mỗi lần code được đẩy lên GitHub, GitHub Actions chạy lần lượt:

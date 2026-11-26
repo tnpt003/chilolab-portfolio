@@ -23,6 +23,7 @@ preview:
 This is where I publish the apps I make. What you see is a static, bilingual site. Behind it, a Cloudflare Worker handles sign-in with Google or a 6-digit email code, comments on each version, feedback with screenshots, download counts and an admin panel only I can open.
 
 Testing is my job, so this page is about how I test the website itself.
+
 ## How I test it
 
 Every time code is pushed to GitHub, GitHub Actions runs, in order:
