@@ -37,7 +37,7 @@ Visitors arrive from links (CV, GitHub, social previews) and from Pet Desktop it
 ## Evidence on Hand
 
 - Pet Desktop: real 1.5 development-preview captures (`src/assets/pet-battle-hub.png`, `src/assets/pet-on-desktop.png`), a 1:44 promo video with the owner's own synthesized music (`public/media/pet-promo.mp4`) and six gallery crops from it (`src/assets/pet-gallery/`); version notes in `src/content/versions/`; live GitHub download counts.
-- PageSpeed-Auth-Auditor: one real main-screen capture from its user guide (`src/assets/auditor-main-screen.png`). No public downloads or source.
+- PageSpeed-Auth-Auditor: one real main-screen capture from its user guide (`src/assets/auditor-main-screen.png`). Public downloads for 1.2.1 and 1.2.2 (2026-11-25); no public source.
 - Owner: real portrait (`src/assets/phat-portrait.jpg`) and the biography in `src/content/profile/{vi,en}.yml` (edited in the CMS).
 - Absent, never to be fabricated: testimonials, client names (NDA), TOEIC score (pending from the owner), Auditor performance scores, any download or repository URL not listed under Content integrity.
 
@@ -59,7 +59,7 @@ WCAG 2.1 AA (owner's choice, 2026-11-25), checked by axe in the browser tests: k
 - Domain: https://chilolab.com (bought at Porkbun, DNS on Cloudflare). `www.chilolab.com` redirects to the apex; the `workers.dev` address is disabled. See docs/DEPLOYMENT.md.
 - Hosting: Cloudflare Worker `chilolab-portfolio` serving the Astro static build (static assets, Workers Builds from the GitHub repo `tnpt003/chilolab-portfolio`).
 - Budget preference: free services for the first phase; a public GitHub repository is acceptable. Use Markdown as the active CMS (Sveltia at `/admin`). WordPress is deferred; do not add paid hosting or services without an explicit decision.
-- Projects: Pet Desktop and PageSpeed-Auth-Auditor.
+- Projects: Pet Desktop and PageSpeed-Auth-Auditor, plus chilolab.com itself (`/chilolab-website`, kind `site`, added 2026-11-26): a QA case study of this site's own tests, with no versions or downloads. Its test counts are dated; update them when the suites change.
 - Bilingual Vietnamese and English; Vietnamese is the default.
 - Each project has a permanent landing page, a version index and per-version notes.
 
@@ -73,7 +73,7 @@ Pet Desktop releases: https://github.com/tnpt003/Pet-Computer (public; the owner
 
 Source move (decided 2026-11-18): Pet Desktop is now "all rights reserved" (1.5.1 and earlier stay MIT). Releases move to the public, code-free repo https://github.com/tnpt003/Pet-desktop-share; Done 2026-11-21: 1.5.2 (the bridge release) is on Pet-desktop-share; the source repository is private as Pet-Computer-source, and https://github.com/tnpt003/Pet-Computer is now a public bridge that only keeps 1.5.2 so old installs can update. Update 2026-11-21: the owner chose Pet-Computer, not Pet-desktop-share, as the repository the site links for downloads. Do not link the Pet source repository. The Desktop Pet privacy summary lives on /privacy#desktop-pet (the app's EULA links to /privacy).
 
-PageSpeed-Auth-Auditor is local at `C:/Project VS/PageSpeed-Auth-Auditor`, not uploaded according to the owner. Its README describes an Electron Windows QA app with manual URL health checks, crawling, PageSpeed/Lighthouse audits and Excel reports. It requires Windows 10+ and Chrome. Do not expose its .env, audit reports or session data. A GitHub release destination in package metadata does not establish a public source repo or available downloads.
+PageSpeed-Auth-Auditor source is local at `C:/Project VS/PageSpeed-Auth-Auditor`, not uploaded according to the owner. Releases 1.2.1 and 1.2.2 are public at https://github.com/tnpt003/pagespeed-auth-auditor-releases (releases only, no source; published 2026-11-25, see docs/VERSIONS.md). Its README describes an Electron Windows QA app with manual URL health checks, crawling, PageSpeed/Lighthouse audits and Excel reports. It requires Windows 10+ and Chrome. Do not expose its .env, audit reports or session data. A GitHub release destination in package metadata does not establish a public source repo or available downloads.
 
 Biography (confirmed 2026-11-18, lives in src/content/profile/{vi,en}.yml): HUFLIT, Information Technology, graduated 2026 (degree title not given); BA/QC at WeebPal since 08/2025. Do not name WeebPal's clients or client contacts on the site (NDA); describe them by kind. The three Athena certificates (ACBN 07–08/2022, CCNA programme 01–03/2023, Linux Master 04–08/2023) are course completions from a training center, not Cisco/LPI vendor certifications; never publish the PDFs (date of birth, portrait, QR). Do not show course dates on the site (owner's request); link Athena to https://athena.edu.vn/. TOEIC score and image are pending from the owner. Public contact email is contact@chilolab.com (Cloudflare Email Routing to the owner's inbox; owner's choice, 2026-11-25). Do not publish the owner's personal Gmail. Pet media are real app captures of the 1.5 development preview; the Auditor image is a real main-screen capture from its user guide.
 

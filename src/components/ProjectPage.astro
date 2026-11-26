@@ -175,7 +175,7 @@ const poster =
       <article class="prose" data-edit={editPage}>
         <Content />
       </article>
-      {!hasLinks && (
+      {!hasLinks && versions.length > 0 && (
         <section class="version-section" aria-labelledby="version-heading">
           <div class="section-heading">
             <h2 id="version-heading">{v.heading}</h2>
@@ -185,7 +185,7 @@ const poster =
         </section>
       )}
     </div>
-    {hasLinks && (
+    {hasLinks && versions.length > 0 && (
       <section class="version-section" aria-labelledby="version-heading">
         <div class="section-heading">
           <h2 id="version-heading">{v.heading}</h2>

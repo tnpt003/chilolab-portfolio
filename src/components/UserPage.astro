@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Logo from './Logo.astro';
 import { getUi, listProjects, pathFor, type Locale } from '../lib/content';
 import { privacyPath, userPath } from '../lib/community';
+import { listVersions } from '../lib/versions';
 interface Props {
   locale: Locale;
   mode: 'login' | 'account' | 'unsubscribe';
@@ -17,7 +18,15 @@ const title =
     : mode === 'unsubscribe'
       ? u.unsubscribeTitle
       : t.accountTitle;
-const projects = await listProjects(locale);
+// New version emails only make sense for projects that publish releases.
+const projects = [];
+for (const project of await listProjects(locale))
+  if (
+    (await listVersions(locale, project.data.slug)).some(
+      ({ data }) => data.status === 'released',
+    )
+  )
+    projects.push(project);
 // Public by design; the matching secret lives in the Worker.
 const siteKey: string =
   import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';

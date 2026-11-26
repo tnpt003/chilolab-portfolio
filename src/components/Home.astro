@@ -102,7 +102,13 @@ const rows = await Promise.all(
             {projects.map(({ data }) => (
               <a href={`#${data.slug}`}>
                 <Icon
-                  name={data.kind === 'pet' ? 'cat' : 'testing'}
+                  name={
+                    data.kind === 'pet'
+                      ? 'cat'
+                      : data.kind === 'site'
+                        ? 'globe'
+                        : 'testing'
+                  }
                   size={18}
                 />
                 {data.title}

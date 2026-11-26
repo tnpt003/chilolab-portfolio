@@ -20,6 +20,8 @@ const routes = [
   '/en/pagespeed-auth-auditor/versions/1.2.0',
   '/pagespeed-auth-auditor/versions/1.2.2',
   '/en/pagespeed-auth-auditor/versions/1.2.2',
+  '/chilolab-website',
+  '/en/chilolab-website',
   '/pet-desktop/feedback',
   '/en/pet-desktop/feedback',
   '/user/login',

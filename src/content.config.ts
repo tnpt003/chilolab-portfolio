@@ -14,7 +14,7 @@ const projects = defineCollection({
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       locale: z.enum(['vi', 'en']),
       description: z.string(),
-      kind: z.enum(['pet', 'auditor']),
+      kind: z.enum(['pet', 'auditor', 'site']),
       order: z.number(),
       // Technologies shown as tags on the homepage and About page.
       stack: z.array(z.string().min(1)).default([]),

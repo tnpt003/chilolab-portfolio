@@ -290,7 +290,7 @@ collections:
       - label: Loại minh họa
         name: kind
         widget: select
-        options: [pet, auditor]
+        options: [pet, auditor, site]
       - { label: Thứ tự, name: order, widget: number, value_type: int }
       - label: Công nghệ
         name: stack
@@ -399,7 +399,7 @@ collections:
           label: Illustration kind,
           name: kind,
           widget: select,
-          options: [pet, auditor],
+          options: [pet, auditor, site],
         }
       - { label: Order, name: order, widget: number, value_type: int }
       - label: Stack

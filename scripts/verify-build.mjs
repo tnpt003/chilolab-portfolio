@@ -38,6 +38,7 @@ for (const locale of ['vi', 'en']) {
     '/about',
     '/pet-desktop',
     '/pagespeed-auth-auditor',
+    '/chilolab-website',
   ]) {
     const route = `${base}${slug}` || '/';
     const html = routes.get(route);
@@ -128,6 +129,8 @@ for (const route of [
   'pagespeed-auth-auditor',
   'en/pet-desktop',
   'en/pagespeed-auth-auditor',
+  'chilolab-website',
+  'en/chilolab-website',
 ]) {
   assert.ok(
     sitemap.includes(`https://chilolab.com/${route}`),
