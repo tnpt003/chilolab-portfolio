@@ -1,12 +1,14 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { getPrivacy, type Locale } from '../lib/content';
+import SlimeHost from './SlimeHost.astro';
+import { getPrivacy, getUi, type Locale } from '../lib/content';
 import { editPrivacy } from '../lib/edit';
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+const slime = (await getUi(locale)).slime;
 // Text lives in src/content/privacy/<locale>/{site,app}.md (CMS: Quyền riêng tư).
 const { site, app } = await getPrivacy(locale);
 const { Content: SiteContent } = await render(site);
@@ -27,6 +29,7 @@ const { data } = site;
   >
     <h1>{data.title}</h1>
     <p class="lead">{data.lead}</p>
+    <SlimeHost say={slime.privacy} />
     <p>
       {data.updatedLabel}
       <time datetime={data.updated}>{data.updated}</time>

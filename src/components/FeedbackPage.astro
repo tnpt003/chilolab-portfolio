@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import SlimeHost from './SlimeHost.astro';
 import { getUi, pathFor } from '../lib/content';
 import { listVersions } from '../lib/versions';
 interface Props {
@@ -42,6 +43,7 @@ const runtime = {
     <header class="detail-heading">
       <h1>{t.title}</h1>
       <p class="lead">{t.intro}</p>
+      <SlimeHost say={ui.slime.feedback} />
       <p class="feedback-public">
         {t.publicNote}{' '}
         <a href={`${pathFor(locale, data.slug)}#comments`}>{data.title}</a>.

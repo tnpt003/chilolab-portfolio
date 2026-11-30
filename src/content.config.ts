@@ -563,6 +563,19 @@ const ui = defineCollection({
         published: line,
         draft: line,
       }),
+      // The slime host's lines (SlimeHost.astro): alt text and one greeting per
+      // page. project: {title} is the project's name.
+      slime: z.object({
+        alt: line,
+        home: line,
+        about: line,
+        project: line,
+        notes: line,
+        note: line,
+        versions: line,
+        feedback: line,
+        privacy: line,
+      }),
     }),
 });
 

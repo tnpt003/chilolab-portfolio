@@ -232,6 +232,16 @@ notes:
   read: Read the note
   published: Published
   draft: Draft, shown only on a local run
+slime:
+  alt: "A lilac slime with a sprout on its head, ChiloLab's mascot, saying hello."
+  home: 'Welcome to ChiloLab!'
+  about: 'This is Phát, who made me!'
+  project: 'This is {title}!'
+  notes: "Phát's notes. Have a read!"
+  note: Take your time reading.
+  versions: "Here's what each version changed."
+  feedback: 'Feel free to say anything!'
+  privacy: A bit long, but it matters.
 menu:
   header:
     - label: Projects

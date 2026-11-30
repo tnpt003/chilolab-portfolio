@@ -232,6 +232,16 @@ notes:
   read: Đọc bài
   published: Ngày đăng
   draft: Bản nháp, chỉ hiện khi chạy trên máy
+slime:
+  alt: Slime tím có mầm cây trên đầu, linh vật của ChiloLab, đang nói lời chào.
+  home: 'Chào mừng bạn đến ChiloLab!'
+  about: 'Đây là Phát, người làm ra mình đó!'
+  project: 'Đây là {title} nè!'
+  notes: Ghi chép của Phát nè, đọc thử nha.
+  note: Đọc từ từ thôi nha.
+  versions: Mỗi bản mới có gì, xem ở đây nè.
+  feedback: 'Cứ góp ý thoải mái nha!'
+  privacy: Hơi dài, nhưng quan trọng lắm nè.
 menu:
   header:
     - label: Dự án

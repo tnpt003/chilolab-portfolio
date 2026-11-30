@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import ProjectVisual from './ProjectVisual.astro';
 import Icon from './Icon.astro';
 import WindowBar from './WindowBar.astro';
+import SlimeHost from './SlimeHost.astro';
 import Gallery from './Gallery.astro';
 import InstallSteps from './InstallSteps.astro';
 import { getUi, pathFor } from '../lib/content';
@@ -60,6 +61,7 @@ const poster =
     <header class="detail-heading" data-edit={editPage}>
       <h1>{data.title}</h1>
       <p class="lead">{data.description}</p>
+      <SlimeHost say={ui.slime.project.replace('{title}', data.title)} />
     </header>
     {latest ? (
       <section

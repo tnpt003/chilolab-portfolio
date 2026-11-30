@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Logo from './Logo.astro';
 import WindowBar from './WindowBar.astro';
+import SlimeHost from './SlimeHost.astro';
 import petOnDesktop from '../assets/pet-on-desktop.png';
 import {
   getProfile,
@@ -27,6 +28,7 @@ const { locale } = Astro.props;
 const p = await getProfile(locale);
 const portrait = p.portrait;
 const t = (await getUi(locale)).site;
+const slime = (await getUi(locale)).slime;
 // Which sections show, in which order (CMS: Chữ giao diện → Bố cục).
 const layout = (await getUi(locale)).layout;
 const projects = await listProjects(locale);
@@ -130,6 +132,12 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                   loading="eager"
                 />
               </figure>
+              <SlimeHost
+                size="sm"
+                stack
+                say={slime.about}
+                class="about-slime"
+              />
               <figure class="pet-polaroid">
                 <Image
                   src={petOnDesktop}

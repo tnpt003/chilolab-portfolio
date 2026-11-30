@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Image } from 'astro:assets';
 import ProjectVisual from './ProjectVisual.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import WalkingCat from './WalkingCat.astro';
+import SlimeHost from './SlimeHost.astro';
 import DownloadStat from './DownloadStat.astro';
 import { email } from '../lib/profile';
 import {
@@ -26,7 +26,7 @@ const layout = (await getUi(locale)).layout;
 const v = (await getUi(locale)).versions;
 const projects = await listProjects(locale);
 const me = await getProfile(locale);
-const portrait = me.portrait;
+const slime = (await getUi(locale)).slime;
 
 // Each row shows the project's real state, read from its newest version note.
 const rows = await Promise.all(
@@ -50,7 +50,7 @@ const rows = await Promise.all(
   description={t.metaDescription}
   locale={locale}
 >
-  {/* The hero is a desktop: the portrait window sits on it, and the
+  {/* The hero is a desktop: the ChiloLab slime greets on it, and the
       ChiloLab cat walks along the taskbar, as Pet Desktop does. */}
   {layout.home.map((part) => (
     <Fragment>
@@ -77,16 +77,14 @@ const rows = await Promise.all(
                 </a>
               </div>
             </div>
-            <figure class="cat-frame home-frame">
-              <Image
-                src={portrait}
-                alt={t.portraitAlt}
-                widths={[280, 390]}
-                sizes="(max-width: 720px) 70vw, 340px"
-                format="webp"
-                loading="eager"
+            <div class="home-frame home-slime">
+              <SlimeHost
+                size="lg"
+                look="front"
+                say={slime.home}
+                label={slime.alt}
               />
-            </figure>
+            </div>
           </div>
           <div class="wrap">
             <WalkingCat hello={t.hello} />

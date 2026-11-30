@@ -2591,6 +2591,65 @@ collections:
                     - { label: 'Mình tự làm', value: built }
                     - { label: 'Ngoại ngữ', value: languages }
                     - { label: 'Liên hệ', value: contact }
+          - label: 'Slime (lời chào)'
+            name: slime
+            widget: object
+            collapsed: true
+            fields:
+              - {
+                  label: 'Mô tả slime (alt, trang chủ)',
+                  name: 'alt',
+                  widget: string,
+                  hint: 'Mặc định: Slime tím có mầm cây trên đầu, linh vật của ChiloLab, đang nói lời chào.',
+                }
+              - {
+                  label: 'Lời chào ở trang chủ',
+                  name: 'home',
+                  widget: string,
+                  hint: 'Mặc định: Chào mừng bạn đến ChiloLab!',
+                }
+              - {
+                  label: 'Câu ở trang Về mình (cạnh ảnh)',
+                  name: 'about',
+                  widget: string,
+                  hint: 'Mặc định: Đây là Phát, người làm ra mình đó!',
+                }
+              - {
+                  label: 'Câu ở trang dự án ({title} là tên dự án)',
+                  name: 'project',
+                  widget: string,
+                  hint: 'Mặc định: Đây là {title} nè!',
+                }
+              - {
+                  label: 'Câu ở trang Ghi chép',
+                  name: 'notes',
+                  widget: string,
+                  hint: 'Mặc định: Ghi chép của Phát nè, đọc thử nha.',
+                }
+              - {
+                  label: 'Câu ở mỗi bài ghi chép',
+                  name: 'note',
+                  widget: string,
+                  hint: 'Mặc định: Đọc từ từ thôi nha.',
+                }
+              - {
+                  label: 'Câu ở trang phiên bản',
+                  name: 'versions',
+                  widget: string,
+                  hint: 'Mặc định: Mỗi bản mới có gì, xem ở đây nè.',
+                }
+              - {
+                  label: 'Câu ở trang góp ý',
+                  name: 'feedback',
+                  widget: string,
+                  hint: 'Mặc định: Cứ góp ý thoải mái nha!',
+                }
+              - {
+                  label: 'Câu ở trang Quyền riêng tư',
+                  name: 'privacy',
+                  widget: string,
+                  hint: 'Mặc định: Hơi dài, nhưng quan trọng lắm nè.',
+                }
           - label: 'Menu đầu trang và footer'
             name: menu
             widget: object
@@ -4038,6 +4097,65 @@ collections:
                     - { label: 'Mình tự làm', value: built }
                     - { label: 'Ngoại ngữ', value: languages }
                     - { label: 'Liên hệ', value: contact }
+          - label: 'Slime (lời chào)'
+            name: slime
+            widget: object
+            collapsed: true
+            fields:
+              - {
+                  label: 'Mô tả slime (alt, trang chủ)',
+                  name: 'alt',
+                  widget: string,
+                  hint: "Mặc định: A lilac slime with a sprout on its head, ChiloLab's mascot, saying hello.",
+                }
+              - {
+                  label: 'Lời chào ở trang chủ',
+                  name: 'home',
+                  widget: string,
+                  hint: 'Mặc định: Welcome to ChiloLab!',
+                }
+              - {
+                  label: 'Câu ở trang Về mình (cạnh ảnh)',
+                  name: 'about',
+                  widget: string,
+                  hint: 'Mặc định: This is Phát, who made me!',
+                }
+              - {
+                  label: 'Câu ở trang dự án ({title} là tên dự án)',
+                  name: 'project',
+                  widget: string,
+                  hint: 'Mặc định: This is {title}!',
+                }
+              - {
+                  label: 'Câu ở trang Ghi chép',
+                  name: 'notes',
+                  widget: string,
+                  hint: "Mặc định: Phát's notes. Have a read!",
+                }
+              - {
+                  label: 'Câu ở mỗi bài ghi chép',
+                  name: 'note',
+                  widget: string,
+                  hint: 'Mặc định: Take your time reading.',
+                }
+              - {
+                  label: 'Câu ở trang phiên bản',
+                  name: 'versions',
+                  widget: string,
+                  hint: "Mặc định: Here's what each version changed.",
+                }
+              - {
+                  label: 'Câu ở trang góp ý',
+                  name: 'feedback',
+                  widget: string,
+                  hint: 'Mặc định: Feel free to say anything!',
+                }
+              - {
+                  label: 'Câu ở trang Quyền riêng tư',
+                  name: 'privacy',
+                  widget: string,
+                  hint: 'Mặc định: A bit long, but it matters.',
+                }
           - label: 'Menu đầu trang và footer'
             name: menu
             widget: object

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import SlimeHost from './SlimeHost.astro';
 import VersionList from './VersionList.astro';
 import { getUi, pathFor } from '../lib/content';
 import { listVersions } from '../lib/versions';
@@ -9,6 +10,7 @@ interface Props {
 }
 const { data } = Astro.props.project;
 const t = (await getUi(data.locale)).versions;
+const slime = (await getUi(data.locale)).slime;
 const entries = await listVersions(data.locale, data.slug);
 ---
 
@@ -28,6 +30,7 @@ const entries = await listVersions(data.locale, data.slug);
       <p class="intro-label">{data.title}</p>
       <h1>{t.heading}</h1>
       <p class="lead">{t.intro}</p>
+      <SlimeHost say={slime.versions} />
     </header>
     <VersionList entries={entries} locale={data.locale} />
   </div>

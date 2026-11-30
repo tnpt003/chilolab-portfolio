@@ -2392,3 +2392,395 @@ a:has(> .icon),
     break-inside: avoid;
   }
 }
+
+/* The ChiloLab slime (SlimeHost.astro): drops in, squashes on landing,
+   wobbles back, says its line, then breathes, blinks and sways its sprout. */
+.slime-host {
+  --slime-body: var(--lavender);
+  --slime-shade: #c9c0ec;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.slime-stack {
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.slime {
+  display: block;
+  overflow: visible;
+}
+.slime-lg .slime {
+  width: min(100%, 250px);
+}
+.slime-sm .slime {
+  flex: none;
+  width: 104px;
+}
+.slime-body {
+  fill: var(--slime-body);
+  stroke: var(--ink);
+  stroke-width: 5.5;
+  stroke-linejoin: round;
+}
+.slime-shade {
+  fill: var(--slime-shade);
+  opacity: 0.75;
+}
+.slime-shine {
+  fill: white;
+  opacity: 0.85;
+}
+.slime-sprout {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.slime-blush {
+  fill: #ff9fb4;
+  opacity: 0.7;
+}
+.slime-eye {
+  fill: var(--ink);
+}
+.slime-glint {
+  fill: white;
+}
+.slime-mouth {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.slime-mouth-open {
+  fill: var(--ink);
+  opacity: 0;
+}
+.slime-shadow {
+  fill: var(--ink);
+  opacity: 0.14;
+}
+.slime-bubble {
+  position: relative;
+  max-width: 17rem;
+  margin: 0;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--window);
+  border: 3px solid var(--ink);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-window);
+  text-wrap: balance;
+}
+.slime-lg .slime-bubble {
+  max-width: 20rem;
+  padding: 0.75rem 1.2rem;
+  font-size: 1.2rem;
+  text-align: center;
+}
+/* The tail: an ink triangle with a white one inside, toward the slime. */
+.slime-bubble::before,
+.slime-bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  border: solid transparent;
+}
+.slime-bubble::before {
+  right: -15px;
+  margin-top: -10px;
+  border-width: 10px 0 10px 14px;
+  border-left-color: var(--ink);
+}
+.slime-bubble::after {
+  right: -9px;
+  margin-top: -6px;
+  border-width: 6px 0 6px 9px;
+  border-left-color: var(--window);
+}
+.slime-stack .slime-bubble::before {
+  top: auto;
+  right: auto;
+  bottom: -15px;
+  left: 50%;
+  margin: 0 0 0 -10px;
+  border-width: 14px 10px 0;
+  border-color: var(--ink) transparent transparent;
+}
+.slime-stack .slime-bubble::after {
+  top: auto;
+  right: auto;
+  bottom: -9px;
+  left: 50%;
+  margin: 0 0 0 -6px;
+  border-width: 9px 6px 0;
+  border-color: var(--window) transparent transparent;
+}
+/* Motion. Each layer scales from the slime's base, so it squashes onto
+   the floor. */
+.slime-drop,
+.slime-breathe,
+.slime-squish,
+.slime-sprout,
+.slime-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.slime-eye {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.slime-drop {
+  animation: slime-drop 1.15s cubic-bezier(0.45, 0, 0.6, 1) 0.2s both;
+}
+.slime-shadow {
+  animation: slime-shadow 1.15s ease-in 0.2s both;
+}
+.slime-breathe {
+  animation: slime-breathe 2.6s ease-in-out 1.4s infinite;
+}
+.slime-sprout {
+  animation:
+    slime-sprout-land 1.3s ease-out 0.45s both,
+    slime-sprout-sway 3.2s ease-in-out 1.75s infinite;
+}
+.slime-eye {
+  animation: slime-blink 4.4s linear 2s infinite;
+}
+.slime-bubble {
+  transform-origin: 100% 50%;
+  animation: slime-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 1s both;
+}
+.slime-stack .slime-bubble {
+  transform-origin: 50% 100%;
+}
+/* It "says" the line as the bubble opens: the mouth flaps a few times. */
+.slime-mouth-open {
+  animation: slime-talk 0.26s steps(1) 1.1s 5;
+}
+.slime-mouth {
+  animation: slime-talk-shut 0.26s steps(1) 1.1s 5;
+}
+.slime-host:hover .slime-squish {
+  animation: slime-wobble 0.8s ease-out;
+}
+@keyframes slime-drop {
+  0% {
+    transform: translateY(-160%) scale(0.88, 1.14);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(0) scale(0.88, 1.14);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: scale(1.18, 0.82);
+  }
+  54% {
+    transform: scale(0.93, 1.08);
+  }
+  68% {
+    transform: scale(1.05, 0.96);
+  }
+  82% {
+    transform: scale(0.99, 1.01);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes slime-shadow {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.04;
+  }
+  30% {
+    transform: scale(1);
+    opacity: 0.14;
+  }
+  40% {
+    transform: scale(1.12, 1);
+  }
+  100% {
+    transform: none;
+    opacity: 0.14;
+  }
+}
+@keyframes slime-breathe {
+  50% {
+    transform: scale(1.025, 0.975);
+  }
+}
+@keyframes slime-sprout-land {
+  0%,
+  10% {
+    transform: none;
+  }
+  28% {
+    transform: rotate(-20deg);
+  }
+  48% {
+    transform: rotate(13deg);
+  }
+  66% {
+    transform: rotate(-6deg);
+  }
+  84% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes slime-sprout-sway {
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes slime-blink {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes slime-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slime-talk {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes slime-talk-shut {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes slime-wobble {
+  20% {
+    transform: scale(1.14, 0.86);
+  }
+  40% {
+    transform: scale(0.93, 1.08);
+  }
+  60% {
+    transform: scale(1.05, 0.96);
+  }
+  80% {
+    transform: scale(0.99, 1.01);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slime-host *,
+  .slime-host *::before,
+  .slime-host *::after {
+    animation: none !important;
+  }
+}
+/* Where it sits. Homepage hero: in place of the portrait. */
+.home-slime {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+/* About page: at the portrait's lower right, introducing its owner; the
+   bubble leans out to the right so it stays off the face. */
+.about-slime {
+  position: absolute;
+  z-index: 2;
+  right: -6.5rem;
+  bottom: -1.5rem;
+  align-items: flex-end;
+}
+.about-slime .slime {
+  width: 120px;
+}
+.about-slime .slime-bubble {
+  max-width: 12rem;
+}
+.about-slime .slime-bubble::before {
+  left: 70%;
+}
+.about-slime .slime-bubble::after {
+  left: 70%;
+}
+/* Page titles: beside the heading on wide screens, under it on narrow ones. */
+.detail-heading:has(> .slime-host) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2.5rem;
+}
+.detail-heading > :not(.slime-host) {
+  grid-column: 1;
+}
+.detail-heading > .slime-host {
+  grid-column: 2;
+  grid-row: 1 / span 12;
+  align-self: center;
+}
+/* Privacy: in the margin beside the title when there is room, else under it. */
+.privacy-page {
+  position: relative;
+}
+.privacy-page > .slime-host {
+  margin-block: 0 1.5rem;
+}
+@media (min-width: 1440px) {
+  .privacy-page > .slime-host {
+    position: absolute;
+    top: 2.4rem;
+    left: 100%;
+    width: max-content;
+    margin: 0 0 0 1rem;
+  }
+  .privacy-page > .slime-host .slime-bubble {
+    max-width: 13rem;
+  }
+}
+@media (max-width: 860px) {
+  .detail-heading:has(> .slime-host) {
+    display: block;
+  }
+  .detail-heading > .slime-host {
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+  .slime-sm .slime {
+    width: 84px;
+  }
+  .about-slime {
+    right: -1.5rem;
+    bottom: -2rem;
+  }
+  .about-slime .slime {
+    width: 92px;
+  }
+}

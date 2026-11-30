@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import SlimeHost from './SlimeHost.astro';
 import { getUi } from '../lib/content';
 import { notePath } from '../lib/notes';
 import { editNote } from '../lib/edit';
@@ -10,6 +11,7 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 const t = (await getUi(data.locale)).notes;
+const slime = (await getUi(data.locale)).slime;
 const { Content } = await render(entry);
 const editPage = editNote(data.locale, data.slug);
 ---
@@ -38,6 +40,7 @@ const editPage = editNote(data.locale, data.slug);
       </div>
       <h1>{data.title}</h1>
       <p class="lead">{data.summary}</p>
+      <SlimeHost say={slime.note} />
     </header>
     <article class="prose version-article" data-edit={editPage}>
       <Content />

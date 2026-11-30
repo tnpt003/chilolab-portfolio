@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SlimeHost from './SlimeHost.astro';
 import { getUi, type Locale } from '../lib/content';
 import { listNotes, notePath } from '../lib/notes';
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = (await getUi(locale)).notes;
+const slime = (await getUi(locale)).slime;
 const notes = await listNotes(locale);
 ---
 
@@ -15,6 +17,7 @@ const notes = await listNotes(locale);
     <header class="detail-heading">
       <h1>{t.heading}</h1>
       <p class="lead">{t.intro}</p>
+      <SlimeHost say={slime.notes} />
     </header>
     {notes.length === 0 ? (
       <p class="lead">{t.empty}</p>
