@@ -95,3 +95,47 @@ export async function cmsAuth(request: Request, env: Env) {
     },
   });
 }
+
+/** The repository the CMS saves to (public/admin/config.yml, backend.repo). */
+const SITE_REPO = 'tnpt003/chilolab-portfolio';
+
+/**
+ * Deploy status for the owner bar: the commit the live site was built from
+ * (/build.json, written at build time) against the newest commit on main.
+ * When they differ, a CMS save is still building. Owner only, same origin.
+ */
+export async function cmsDeploy(request: Request, env: Env) {
+  const site = request.headers.get('Sec-Fetch-Site');
+  if (site && site !== 'same-origin') return json({ error: 'Forbidden' }, 403);
+  const user = await currentUser(request, env);
+  if (user?.role !== 'owner') return json({ error: 'Forbidden' }, 403);
+  const built = await env.ASSETS.fetch(new URL('/build.json', request.url));
+  const info = built.ok
+    ? ((await built.json().catch(() => null)) as { commit?: unknown } | null)
+    : null;
+  const live = typeof info?.commit === 'string' ? info.commit : null;
+  if (!env.CMS_GITHUB_TOKEN) return json({ live, latest: null });
+  const response = await fetch(
+    `https://api.github.com/repos/${SITE_REPO}/commits/main`,
+    {
+      headers: {
+        Authorization: `Bearer ${env.CMS_GITHUB_TOKEN}`,
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'chilolab-portfolio',
+      },
+    },
+  );
+  if (!response.ok) return json({ live, latest: null });
+  const commit = (await response.json()) as {
+    sha: string;
+    commit: { message: string; committer: { date: string } };
+  };
+  return json({
+    live,
+    latest: {
+      sha: commit.sha,
+      message: commit.commit.message.split('\n')[0].slice(0, 120),
+      date: commit.commit.committer.date,
+    },
+  });
+}

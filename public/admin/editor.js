@@ -448,12 +448,11 @@ function UiPreview({ entry }) {
   );
 }
 
-for (const locale of ['vi', 'en']) {
-  CMS.registerPreviewTemplate(`profile_${locale}`, ProfilePreview);
-  CMS.registerPreviewTemplate(`ui_${locale}`, UiPreview);
-  CMS.registerPreviewTemplate(`projects_${locale}`, ProjectPreview);
-  CMS.registerPreviewTemplate(`pet_versions_${locale}`, VersionPreview);
-  CMS.registerPreviewTemplate(`auditor_versions_${locale}`, VersionPreview);
-  CMS.registerPreviewTemplate(`privacy_site_${locale}`, PrivacyPreview);
-  CMS.registerPreviewTemplate(`privacy_app_${locale}`, PrivacyPreview);
-}
+// One entry holds both languages (config.yml i18n), so one template each.
+CMS.registerPreviewTemplate('profile', ProfilePreview);
+CMS.registerPreviewTemplate('ui', UiPreview);
+CMS.registerPreviewTemplate('projects', ProjectPreview);
+CMS.registerPreviewTemplate('pet_versions', VersionPreview);
+CMS.registerPreviewTemplate('auditor_versions', VersionPreview);
+CMS.registerPreviewTemplate('privacy_site', PrivacyPreview);
+CMS.registerPreviewTemplate('privacy_app', PrivacyPreview);

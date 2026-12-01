@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.264.0/schema/sveltia-cms.json
 # ChiloLab CMS (Sveltia CMS, git-based). Hướng dẫn: docs/CMS.md
-# Mỗi ngôn ngữ là một collection riêng; trường project/locale tự điền và ẩn.
+# VI và EN soạn chung một mục (i18n): trường có i18n: duplicate (ngày, trạng thái,
+# link, ảnh, thứ tự) chỉ nhập ở tiếng Việt và tự chép sang tiếng Anh; trường có
+# i18n: true dịch riêng từng ngôn ngữ. Trường locale tự điền và ẩn.
 
 backend:
   name: github
@@ -19,13 +21,19 @@ output:
   omit_empty_optional_fields: true
   yaml:
     quote: single
+i18n:
+  structure: multiple_folders
+  locales:
+    - vi
+    - en
+  default_locale: vi
 
 collections:
   # ---------- Pet Desktop: phiên bản ----------
-  - name: pet_versions_vi
-    label: Pet Desktop — Phiên bản (VI)
-    label_singular: Phiên bản Pet (VI)
-    folder: /src/content/versions/vi/pet-desktop
+  - name: pet_versions
+    label: Pet Desktop — Phiên bản
+    label_singular: Phiên bản Pet
+    folder: /src/content/versions/{{locale}}/pet-desktop
     extension: md
     format: frontmatter
     create: true
@@ -34,15 +42,16 @@ collections:
     summary: 'v{{version}} — {{title}}'
     sortable_fields: [order, version, releasedAt]
     fields:
-      - { name: project, widget: hidden, default: pet-desktop }
-      - { name: locale, widget: hidden, default: vi }
+      - { name: project, widget: hidden, default: pet-desktop, i18n: duplicate }
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
       - label: Phiên bản
         name: version
         widget: string
         hint: Dạng 1.5.1. Là tên file và đường dẫn /pet-desktop/versions/<phiên bản>. Không đổi sau khi đăng.
         pattern: ['^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$', 'Dạng x.y.z, ví dụ 1.5.1']
-      - { label: Tiêu đề, name: title, widget: string }
-      - { label: Tóm tắt, name: summary, widget: text }
+        i18n: duplicate
+      - { label: Tiêu đề, name: title, widget: string, i18n: true }
+      - { label: Tóm tắt, name: summary, widget: text, i18n: true }
       - label: Trạng thái sản phẩm
         name: status
         widget: select
@@ -52,17 +61,20 @@ collections:
           - { label: Xem trước, value: preview }
           - { label: Đã phát hành, value: released }
         hint: Chỉ bản "Đã phát hành" được có ngày phát hành và link tải.
+        i18n: duplicate
       - label: Thứ tự
         name: order
         widget: number
         value_type: int
         min: 0
         hint: Số lớn hơn hiện trước. Quy ước 1.5.0 → 150, 1.5.1 → 151.
+        i18n: duplicate
       - label: Nháp (ẩn khỏi website)
         name: draft
         widget: boolean
         default: false
         required: false
+        i18n: duplicate
       - label: Ngày phát hành
         name: releasedAt
         widget: datetime
@@ -70,88 +82,34 @@ collections:
         picker_utc: true
         required: false
         hint: Ngày thật trên trang Release/CHANGELOG. Bỏ trống nếu chưa phát hành.
+        i18n: duplicate
       - label: Link nguồn (release/changelog)
         name: sourceUrl
         widget: string
         required: false
         pattern: ['^https?://', 'Cần là URL http(s)']
+        i18n: duplicate
       - label: Link tải bộ cài (Setup.exe)
         name: downloadUrl
         widget: string
         required: false
         hint: Link cố định theo phiên bản, ví dụ https://github.com/tnpt003/Pet-Computer/releases/download/v1.5.2/PetComputer-win-Setup.exe. Không dùng releases/latest.
         pattern: ['^https?://', 'Cần là URL http(s)']
+        i18n: duplicate
       - label: Link bản Portable (.zip)
         name: portableUrl
         widget: string
         required: false
         pattern: ['^https?://', 'Cần là URL http(s)']
-      - { label: Nội dung, name: body, widget: markdown }
-
-  - name: pet_versions_en
-    label: Pet Desktop — Versions (EN)
-    label_singular: Pet version (EN)
-    folder: /src/content/versions/en/pet-desktop
-    extension: md
-    format: frontmatter
-    create: true
-    slug: '{{version}}'
-    identifier_field: version
-    summary: 'v{{version}} — {{title}}'
-    sortable_fields: [order, version, releasedAt]
-    fields:
-      - { name: project, widget: hidden, default: pet-desktop }
-      - { name: locale, widget: hidden, default: en }
-      - label: Version
-        name: version
-        widget: string
-        hint: Must match the Vietnamese post, e.g. 1.5.1.
-        pattern: ['^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$', 'Use x.y.z, e.g. 1.5.1']
-      - { label: Title, name: title, widget: string }
-      - { label: Summary, name: summary, widget: text }
-      - label: Product status
-        name: status
-        widget: select
-        default: development
-        options:
-          - { label: In development, value: development }
-          - { label: Preview, value: preview }
-          - { label: Released, value: released }
-        hint: Keep status, order and release date identical to the Vietnamese post.
-      - { label: Order, name: order, widget: number, value_type: int, min: 0 }
-      - label: Draft (hidden from the site)
-        name: draft
-        widget: boolean
-        default: false
-        required: false
-      - label: Release date
-        name: releasedAt
-        widget: datetime
-        type: date
-        picker_utc: true
-        required: false
-      - label: Source link (release/changelog)
-        name: sourceUrl
-        widget: string
-        required: false
-        pattern: ['^https?://', 'Must be an http(s) URL']
-      - label: Installer link (Setup.exe)
-        name: downloadUrl
-        widget: string
-        required: false
-        pattern: ['^https?://', 'Must be an http(s) URL']
-      - label: Portable link (.zip)
-        name: portableUrl
-        widget: string
-        required: false
-        pattern: ['^https?://', 'Must be an http(s) URL']
-      - { label: Body, name: body, widget: markdown }
+        i18n: duplicate
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true
 
   # ---------- PageSpeed-Auth-Auditor: phiên bản ----------
-  - name: auditor_versions_vi
-    label: Auditor — Phiên bản (VI)
-    label_singular: Phiên bản Auditor (VI)
-    folder: /src/content/versions/vi/pagespeed-auth-auditor
+  - name: auditor_versions
+    label: Auditor — Phiên bản
+    label_singular: Phiên bản Auditor
+    folder: /src/content/versions/{{locale}}/pagespeed-auth-auditor
     extension: md
     format: frontmatter
     create: true
@@ -159,14 +117,20 @@ collections:
     identifier_field: version
     summary: 'v{{version}} — {{title}} ({{status}})'
     fields:
-      - { name: project, widget: hidden, default: pagespeed-auth-auditor }
-      - { name: locale, widget: hidden, default: vi }
+      - {
+          name: project,
+          widget: hidden,
+          default: pagespeed-auth-auditor,
+          i18n: duplicate,
+        }
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
       - label: Phiên bản
         name: version
         widget: string
         pattern: ['^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$', 'Dạng x.y.z']
-      - { label: Tiêu đề, name: title, widget: string }
-      - { label: Tóm tắt, name: summary, widget: text }
+        i18n: duplicate
+      - { label: Tiêu đề, name: title, widget: string, i18n: true }
+      - { label: Tóm tắt, name: summary, widget: text, i18n: true }
       - label: Trạng thái sản phẩm
         name: status
         widget: select
@@ -175,13 +139,22 @@ collections:
           - { label: Đang phát triển, value: development }
           - { label: Xem trước, value: preview }
           - { label: Đã phát hành, value: released }
-      - { label: Thứ tự, name: order, widget: number, value_type: int, min: 0 }
+        i18n: duplicate
+      - {
+          label: Thứ tự,
+          name: order,
+          widget: number,
+          value_type: int,
+          min: 0,
+          i18n: duplicate,
+        }
       - {
           label: Nháp,
           name: draft,
           widget: boolean,
           default: false,
           required: false,
+          i18n: duplicate,
         }
       - {
           label: Ngày phát hành,
@@ -190,6 +163,7 @@ collections:
           type: date,
           picker_utc: true,
           required: false,
+          i18n: duplicate,
         }
       - {
           label: Link nguồn,
@@ -197,6 +171,7 @@ collections:
           widget: string,
           required: false,
           pattern: ['^https?://', 'URL http(s)'],
+          i18n: duplicate,
         }
       - {
           label: Link tải,
@@ -204,73 +179,16 @@ collections:
           widget: string,
           required: false,
           pattern: ['^https?://', 'URL http(s)'],
+          i18n: duplicate,
         }
-      - { label: Nội dung, name: body, widget: markdown }
-
-  - name: auditor_versions_en
-    label: Auditor — Versions (EN)
-    label_singular: Auditor version (EN)
-    folder: /src/content/versions/en/pagespeed-auth-auditor
-    extension: md
-    format: frontmatter
-    create: true
-    slug: '{{version}}'
-    identifier_field: version
-    summary: 'v{{version}} — {{title}} ({{status}})'
-    fields:
-      - { name: project, widget: hidden, default: pagespeed-auth-auditor }
-      - { name: locale, widget: hidden, default: en }
-      - label: Version
-        name: version
-        widget: string
-        pattern: ['^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$', 'Use x.y.z']
-      - { label: Title, name: title, widget: string }
-      - { label: Summary, name: summary, widget: text }
-      - label: Product status
-        name: status
-        widget: select
-        default: development
-        options:
-          - { label: In development, value: development }
-          - { label: Preview, value: preview }
-          - { label: Released, value: released }
-      - { label: Order, name: order, widget: number, value_type: int, min: 0 }
-      - {
-          label: Draft,
-          name: draft,
-          widget: boolean,
-          default: false,
-          required: false,
-        }
-      - {
-          label: Release date,
-          name: releasedAt,
-          widget: datetime,
-          type: date,
-          picker_utc: true,
-          required: false,
-        }
-      - {
-          label: Source link,
-          name: sourceUrl,
-          widget: string,
-          required: false,
-          pattern: ['^https?://', 'http(s) URL'],
-        }
-      - {
-          label: Download link,
-          name: downloadUrl,
-          widget: string,
-          required: false,
-          pattern: ['^https?://', 'http(s) URL'],
-        }
-      - { label: Body, name: body, widget: markdown }
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true
 
   # ---------- Trang dự án ----------
-  - name: projects_vi
-    label: Dự án (VI)
-    label_singular: Dự án (VI)
-    folder: /src/content/projects/vi
+  - name: projects
+    label: Dự án
+    label_singular: Dự án
+    folder: /src/content/projects/{{locale}}
     extension: md
     format: frontmatter
     create: false
@@ -278,76 +196,111 @@ collections:
     media_folder: /src/assets
     public_folder: ../../../assets
     fields:
-      - { name: locale, widget: hidden, default: vi }
-      - { label: Tên dự án, name: title, widget: string }
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+      - { label: Tên dự án, name: title, widget: string, i18n: true }
       - label: Slug
         name: slug
         widget: string
         hint: Đường dẫn /<slug>. Giữ cố định và giống bản tiếng Anh.
         pattern:
           ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chữ thường, số, dấu gạch ngang']
-      - { label: Mô tả ngắn, name: description, widget: text }
+        i18n: duplicate
+      - { label: Mô tả ngắn, name: description, widget: text, i18n: true }
       - label: Loại minh họa
         name: kind
         widget: select
         options: [pet, auditor, site]
-      - { label: Thứ tự, name: order, widget: number, value_type: int }
+        i18n: duplicate
+      - {
+          label: Thứ tự,
+          name: order,
+          widget: number,
+          value_type: int,
+          i18n: duplicate,
+        }
       - label: Công nghệ
         name: stack
         widget: list
         required: false
         hint: Mỗi dòng một công nghệ thật sự dùng trong dự án. Giữ giống bản tiếng Anh.
+        i18n: true
       - {
           label: Nháp,
           name: draft,
           widget: boolean,
           default: false,
           required: false,
+          i18n: duplicate,
         }
       - label: Ảnh xem trước
         name: preview
         widget: object
         required: false
         fields:
-          - { label: Ảnh, name: image, widget: image }
-          - { label: Mô tả ảnh (alt), name: alt, widget: string }
-          - { label: Chú thích, name: caption, widget: string, required: false }
+          - { label: Ảnh, name: image, widget: image, i18n: duplicate }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+          - {
+              label: Chú thích,
+              name: caption,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
+        i18n: true
       - label: Video (/media/ten-video.mp4)
         name: video
         widget: string
         required: false
         pattern: ['^/media/[a-z0-9-]+\.mp4$', 'Dạng /media/ten-video.mp4']
+        i18n: true
       - label: Chú thích video
         name: videoCaption
         widget: string
         required: false
         hint: Độ dài, có âm thanh hay không, quay từ bản nào.
+        i18n: true
       - label: Thư viện ảnh
         name: gallery
         widget: list
         required: false
         hint: Ảnh chụp ứng dụng thật, hiện thành lưới dưới video.
         fields:
-          - { label: Ảnh, name: image, widget: image }
-          - { label: Mô tả ảnh (alt), name: alt, widget: string }
-      - { label: Link dùng thử, name: demoUrl, widget: string, required: false }
-      - { label: Link mã nguồn, name: repoUrl, widget: string, required: false }
+          - { label: Ảnh, name: image, widget: image, i18n: true }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+        i18n: true
+      - {
+          label: Link dùng thử,
+          name: demoUrl,
+          widget: string,
+          required: false,
+          i18n: true,
+        }
+      - {
+          label: Link mã nguồn,
+          name: repoUrl,
+          widget: string,
+          required: false,
+          i18n: true,
+        }
       - label: Link tải (dự phòng)
         name: downloadUrl
         widget: string
         required: false
         hint: Nút tải trên trang dự án lấy từ phiên bản đã phát hành mới nhất; chỉ cần trường này khi dự án không có bài phiên bản.
+        i18n: true
       - label: Phiên bản hiển thị ở khối Tải xuống
         name: featuredVersion
         widget: string
         required: false
         pattern: ['^\d+\.\d+\.\d+(-[a-z0-9.-]+)?$', 'Dạng 1.5.0']
         hint: Bỏ trống để tự lấy bản đã phát hành mới nhất. Phải là phiên bản đã phát hành và có link tải. Đặt giống nhau ở bản VI và EN.
+        i18n: duplicate
       - label: Lưu ý dưới nút Tải
         name: downloadNote
         widget: string
         required: false
         hint: Một câu ngắn, ví dụ cách vượt cảnh báo SmartScreen.
+        i18n: true
       - label: Các bước cài đặt
         name: install
         widget: list
@@ -371,131 +324,18 @@ collections:
                 login,
                 image,
               ]
-          - { label: Tiêu đề, name: title, widget: string }
-          - { label: Nội dung, name: text, widget: text }
-      - { label: Nội dung, name: body, widget: markdown }
-
-  - name: projects_en
-    label: Projects (EN)
-    label_singular: Project (EN)
-    folder: /src/content/projects/en
-    extension: md
-    format: frontmatter
-    create: false
-    slug: '{{fields.slug}}'
-    media_folder: /src/assets
-    public_folder: ../../../assets
-    fields:
-      - { name: locale, widget: hidden, default: en }
-      - { label: Title, name: title, widget: string }
-      - label: Slug
-        name: slug
-        widget: string
-        hint: Must match the Vietnamese project.
-        pattern:
-          ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Lowercase letters, digits, hyphens']
-      - { label: Description, name: description, widget: text }
-      - {
-          label: Illustration kind,
-          name: kind,
-          widget: select,
-          options: [pet, auditor, site],
-        }
-      - { label: Order, name: order, widget: number, value_type: int }
-      - label: Stack
-        name: stack
-        widget: list
-        required: false
-        hint: One technology per line, actually used in the project. Keep it identical to the Vietnamese page.
-      - {
-          label: Draft,
-          name: draft,
-          widget: boolean,
-          default: false,
-          required: false,
-        }
-      - label: Preview image
-        name: preview
-        widget: object
-        required: false
-        fields:
-          - { label: Image, name: image, widget: image }
-          - { label: Alt text, name: alt, widget: string }
-          - { label: Caption, name: caption, widget: string, required: false }
-      - label: Video (/media/name.mp4)
-        name: video
-        widget: string
-        required: false
-        pattern: ['^/media/[a-z0-9-]+\.mp4$', 'Use /media/name.mp4']
-      - label: Video caption
-        name: videoCaption
-        widget: string
-        required: false
-        hint: Length, whether it has sound, which build it shows.
-      - label: Gallery
-        name: gallery
-        widget: list
-        required: false
-        hint: Real app captures, shown as a grid under the video.
-        fields:
-          - { label: Image, name: image, widget: image }
-          - { label: Alt text, name: alt, widget: string }
-      - { label: Demo link, name: demoUrl, widget: string, required: false }
-      - {
-          label: Repository link,
-          name: repoUrl,
-          widget: string,
-          required: false,
-        }
-      - {
-          label: Download link (fallback),
-          name: downloadUrl,
-          widget: string,
-          required: false,
-        }
-      - label: Version shown in the Download panel
-        name: featuredVersion
-        widget: string
-        required: false
-        pattern: ['^\d+\.\d+\.\d+(-[a-z0-9.-]+)?$', 'Format 1.5.0']
-        hint: Empty = newest release with a download. Keep it identical to the Vietnamese entry.
-      - label: Note under the Download button
-        name: downloadNote
-        widget: string
-        required: false
-        hint: One short sentence, for example how to get past SmartScreen.
-      - label: Install steps
-        name: install
-        widget: list
-        required: false
-        hint: Shown as icon cards. Use **bold** for button names and `code` for file names.
-        fields:
-          - label: Icon
-            name: icon
-            widget: select
-            options:
-              [
-                download,
-                archive,
-                shield,
-                cat,
-                folder,
-                sparkle,
-                history,
-                message,
-                user,
-                login,
-                image,
-              ]
-          - { label: Title, name: title, widget: string }
-          - { label: Text, name: text, widget: text }
-      - { label: Body, name: body, widget: markdown }
+            i18n: true
+          - { label: Tiêu đề, name: title, widget: string, i18n: true }
+          - { label: Nội dung, name: text, widget: text, i18n: true }
+        i18n: true
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true
 
   # ---------- Ghi chép (notes) ----------
-  - name: notes_vi
-    label: Ghi chép (VI)
-    label_singular: Ghi chép (VI)
-    folder: /src/content/notes/vi
+  - name: notes
+    label: Ghi chép
+    label_singular: Ghi chép
+    folder: /src/content/notes/{{locale}}
     extension: md
     format: frontmatter
     create: true
@@ -504,21 +344,23 @@ collections:
     summary: '{{title}}'
     sortable_fields: [publishedAt, title]
     fields:
-      - { name: locale, widget: hidden, default: vi }
-      - { label: Tiêu đề, name: title, widget: string }
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+      - { label: Tiêu đề, name: title, widget: string, i18n: true }
       - label: Slug
         name: slug
         widget: string
         hint: Đường dẫn /notes/<slug>. Giữ cố định và giống bản tiếng Anh.
         pattern:
           ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chữ thường, số, dấu gạch ngang']
-      - { label: Tóm tắt, name: summary, widget: text }
+        i18n: duplicate
+      - { label: Tóm tắt, name: summary, widget: text, i18n: true }
       - label: Nháp (chỉ hiện khi chạy trên máy)
         name: draft
         widget: boolean
         default: true
         required: false
         hint: Bỏ chọn ở cả hai bản để đăng.
+        i18n: duplicate
       - label: Ngày đăng
         name: publishedAt
         widget: datetime
@@ -526,70 +368,49 @@ collections:
         picker_utc: true
         required: false
         hint: Bắt buộc khi đăng; giống hệt bản tiếng Anh.
-      - { label: Nội dung, name: body, widget: markdown }
-
-  - name: notes_en
-    label: Notes (EN)
-    label_singular: Notes (EN)
-    folder: /src/content/notes/en
-    extension: md
-    format: frontmatter
-    create: true
-    slug: '{{fields.slug}}'
-    identifier_field: title
-    summary: '{{title}}'
-    sortable_fields: [publishedAt, title]
-    fields:
-      - { name: locale, widget: hidden, default: en }
-      - { label: Title, name: title, widget: string }
-      - label: Slug
-        name: slug
-        widget: string
-        hint: The /en/notes/<slug> path. Keep it fixed and identical to the Vietnamese note.
-        pattern:
-          ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Lowercase letters, digits, hyphens']
-      - { label: Summary, name: summary, widget: text }
-      - label: Draft (shown only on a local run)
-        name: draft
-        widget: boolean
-        default: true
-        required: false
-        hint: Untick in both languages to publish.
-      - label: Published
-        name: publishedAt
-        widget: datetime
-        type: date
-        picker_utc: true
-        required: false
-        hint: Required to publish; identical to the Vietnamese note.
-      - { label: Body, name: body, widget: markdown }
+        i18n: duplicate
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true
 
   # ---------- Trang Về mình (About) ----------
   - name: profile
     label: Về mình / About
     files:
-      - name: profile_vi
-        label: Về mình (VI)
-        file: /src/content/profile/vi.yml
+      - name: profile
+        label: Về mình
+        file: /src/content/profile/{{locale}}.yml
         fields:
-          - { name: locale, widget: hidden, default: vi }
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
           - {
               label: 'Tiêu đề trang (tab, menu)',
               name: pageTitle,
               widget: string,
+              i18n: true,
             }
           - {
               label: Mô tả cho Google (meta description),
               name: metaDescription,
               widget: text,
+              i18n: true,
             }
-          - { label: Lời chào (tiêu đề lớn), name: heading, widget: text }
-          - { label: Đoạn giới thiệu, name: lead, widget: text }
-          - { label: Đoạn ngắn ở trang chủ, name: teaser, widget: text }
+          - {
+              label: Lời chào (tiêu đề lớn),
+              name: heading,
+              widget: text,
+              i18n: true,
+            }
+          - { label: Đoạn giới thiệu, name: lead, widget: text, i18n: true }
+          - {
+              label: Đoạn ngắn ở trang chủ,
+              name: teaser,
+              widget: text,
+              i18n: true,
+            }
           - {
               label: Nút "tìm hiểu thêm" ở trang chủ,
               name: readMore,
               widget: string,
+              i18n: true,
             }
           - label: Ý chính (dưới lời chào)
             name: facts
@@ -627,47 +448,85 @@ collections:
                       login,
                       network,
                     ],
+                  i18n: true,
                 }
-              - { label: Nội dung, name: text, widget: string }
-          - { label: Nút gửi email, name: emailMe, widget: string }
-          - { label: Nút xem dự án, name: seeProjects, widget: string }
-          - { label: Nút GitHub, name: github, widget: string }
-          - { label: Mô tả ảnh Pet (alt), name: petAlt, widget: text }
+              - { label: Nội dung, name: text, widget: string, i18n: true }
+            i18n: true
+          - { label: Nút gửi email, name: emailMe, widget: string, i18n: true }
+          - {
+              label: Nút xem dự án,
+              name: seeProjects,
+              widget: string,
+              i18n: true,
+            }
+          - { label: Nút GitHub, name: github, widget: string, i18n: true }
+          - {
+              label: Mô tả ảnh Pet (alt),
+              name: petAlt,
+              widget: text,
+              i18n: true,
+            }
           - label: Ảnh chân dung
             name: portrait
             widget: image
             media_folder: /src/assets
             public_folder: ../../assets
             hint: 'Ảnh ở trang chủ và trang Về mình. Mô tả ảnh nằm ở Chữ giao diện → Mô tả ảnh chân dung.'
+            i18n: duplicate
           - {
               label: Tiêu đề mục Kinh nghiệm,
               name: experienceTitle,
               widget: string,
+              i18n: true,
             }
-          - { label: Vị trí, name: role, widget: string }
+          - { label: Vị trí, name: role, widget: string, i18n: true }
           - label: Công ty
             name: company
             widget: string
             hint: Chỉ tên công ty của bạn. Không ghi tên khách hàng (NDA).
-          - { label: Thời gian làm, name: jobPeriod, widget: string }
-          - { label: Nhãn "Hiện tại", name: current, widget: string }
+            i18n: true
+          - {
+              label: Thời gian làm,
+              name: jobPeriod,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Nhãn "Hiện tại",
+              name: current,
+              widget: string,
+              i18n: true,
+            }
           - label: Công việc
             name: duties
             widget: list
             required: false
             hint: Mỗi dòng một việc. Mô tả khách hàng theo loại, không nêu tên.
-          - { label: Tiêu đề mục Học vấn, name: educationTitle, widget: string }
-          - { label: Học vấn, name: education, widget: text }
+            i18n: true
+          - {
+              label: Tiêu đề mục Học vấn,
+              name: educationTitle,
+              widget: string,
+              i18n: true,
+            }
+          - { label: Học vấn, name: education, widget: text, i18n: true }
           - {
               label: Thời gian / tốt nghiệp,
               name: educationPeriod,
               widget: string,
+              i18n: true,
             }
-          - { label: Tiêu đề mục Cách làm việc, name: howTitle, widget: string }
+          - {
+              label: Tiêu đề mục Cách làm việc,
+              name: howTitle,
+              widget: string,
+              i18n: true,
+            }
           - {
               label: Giới thiệu mục Cách làm việc,
               name: howIntro,
               widget: text,
+              i18n: true,
             }
           - label: Các bước làm việc
             name: steps
@@ -706,11 +565,23 @@ collections:
                       login,
                       network,
                     ],
+                  i18n: true,
                 }
-              - { label: Tiêu đề, name: title, widget: string }
-              - { label: Nội dung, name: text, widget: text }
-          - { label: Tiêu đề mục Kỹ năng, name: skillsTitle, widget: string }
-          - { label: Giới thiệu mục Kỹ năng, name: skillsIntro, widget: text }
+              - { label: Tiêu đề, name: title, widget: string, i18n: true }
+              - { label: Nội dung, name: text, widget: text, i18n: true }
+            i18n: true
+          - {
+              label: Tiêu đề mục Kỹ năng,
+              name: skillsTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Giới thiệu mục Kỹ năng,
+              name: skillsIntro,
+              widget: text,
+              i18n: true,
+            }
           - label: Nhóm kỹ năng
             name: skills
             widget: list
@@ -749,21 +620,25 @@ collections:
                       login,
                       network,
                     ],
+                  i18n: true,
                 }
-              - { label: Tên nhóm, name: name, widget: string }
-              - { label: Các kỹ năng, name: items, widget: list }
+              - { label: Tên nhóm, name: name, widget: string, i18n: true }
+              - { label: Các kỹ năng, name: items, widget: list, i18n: true }
+            i18n: true
           - {
               label: Tiêu đề mục Hành trình,
               name: journeyTitle,
               widget: string,
+              i18n: true,
             }
           - label: Nhãn loại mốc
             name: journeyKinds
             widget: object
             fields:
-              - { label: Học, name: study, widget: string }
-              - { label: Công việc, name: work, widget: string }
-              - { label: Phát hành, name: release, widget: string }
+              - { label: Học, name: study, widget: string, i18n: true }
+              - { label: Công việc, name: work, widget: string, i18n: true }
+              - { label: Phát hành, name: release, widget: string, i18n: true }
+            i18n: true
           - label: Mốc hành trình
             name: journey
             widget: list
@@ -775,44 +650,84 @@ collections:
                   name: kind,
                   widget: select,
                   options: [study, work],
+                  i18n: true,
                 }
-              - { label: Năm, name: year, widget: number, value_type: int }
+              - {
+                  label: Năm,
+                  name: year,
+                  widget: number,
+                  value_type: int,
+                  i18n: true,
+                }
               - label: Tháng (YYYY-MM) hoặc ngày (YYYY-MM-DD)
                 name: date
                 widget: string
                 required: false
                 pattern: ['^d{4}-d{2}(-d{2})?$', 'Dạng 2025-08 hoặc 2025-08-15']
+                i18n: true
               - {
                   label: Nhãn thời gian hiển thị,
                   name: label,
                   widget: string,
                   required: false,
+                  i18n: true,
                 }
-              - { label: Tiêu đề, name: title, widget: string }
-              - { label: Nội dung, name: text, widget: text, required: false }
+              - { label: Tiêu đề, name: title, widget: string, i18n: true }
+              - {
+                  label: Nội dung,
+                  name: text,
+                  widget: text,
+                  required: false,
+                  i18n: true,
+                }
+            i18n: true
           - label: Mẫu tiêu đề mốc phát hành
             name: releaseTitle
             widget: string
             hint: Giữ nguyên {version} và {title}.
+            i18n: true
           - label: Mẫu câu đếm bản phát hành
             name: releaseCount
             widget: string
             hint: Giữ nguyên {count}.
-          - { label: Tiêu đề mục Khóa học, name: coursesTitle, widget: string }
+            i18n: true
+          - {
+              label: Tiêu đề mục Khóa học,
+              name: coursesTitle,
+              widget: string,
+              i18n: true,
+            }
           - label: Khóa học
             name: courses
             widget: list
             required: false
             hint: Khóa học hoàn thành tại Athena, không phải chứng chỉ Cisco/LPI. Không ghi ngày học.
-          - { label: Ghi chú khóa học, name: coursesNote, widget: text }
-          - { label: Tiêu đề mục Tự làm, name: builtTitle, widget: string }
-          - { label: Giới thiệu mục Tự làm, name: builtIntro, widget: text }
+            i18n: true
+          - {
+              label: Ghi chú khóa học,
+              name: coursesNote,
+              widget: text,
+              i18n: true,
+            }
+          - {
+              label: Tiêu đề mục Tự làm,
+              name: builtTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Giới thiệu mục Tự làm,
+              name: builtIntro,
+              widget: text,
+              i18n: true,
+            }
           - {
               label: Tiêu đề mục Ngoại ngữ,
               name: languagesTitle,
               widget: string,
+              i18n: true,
             }
-          - { label: Tiếng Anh, name: english, widget: text }
+          - { label: Tiếng Anh, name: english, widget: text, i18n: true }
           - label: Điểm TOEIC
             name: toeicScore
             widget: number
@@ -821,304 +736,66 @@ collections:
             min: 10
             max: 990
             hint: Chỉ điền điểm thật trên chứng chỉ. Giống hệt ở bản VI và EN.
+            i18n: duplicate
           - label: Năm thi TOEIC
             name: toeicYear
             widget: number
             value_type: int
             required: false
             hint: Giống hệt ở bản VI và EN.
-          - { label: Nhãn TOEIC, name: toeicLabel, widget: string }
-          - { label: Mô tả ảnh TOEIC (alt), name: toeicAlt, widget: string }
-          - { label: Chữ nút xem ảnh TOEIC, name: toeicOpen, widget: string }
-          - { label: Tiêu đề mục Liên hệ, name: contactTitle, widget: string }
-          - { label: Lời mời liên hệ, name: contactText, widget: text }
-      - name: profile_en
-        label: About (EN)
-        file: /src/content/profile/en.yml
-        fields:
-          - { name: locale, widget: hidden, default: en }
+            i18n: duplicate
+          - { label: Nhãn TOEIC, name: toeicLabel, widget: string, i18n: true }
           - {
-              label: 'Tiêu đề trang (tab, menu)',
-              name: pageTitle,
+              label: Mô tả ảnh TOEIC (alt),
+              name: toeicAlt,
               widget: string,
+              i18n: true,
             }
           - {
-              label: Mô tả cho Google (meta description),
-              name: metaDescription,
+              label: Chữ nút xem ảnh TOEIC,
+              name: toeicOpen,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Tiêu đề mục Liên hệ,
+              name: contactTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Lời mời liên hệ,
+              name: contactText,
               widget: text,
+              i18n: true,
             }
-          - { label: Lời chào (tiêu đề lớn), name: heading, widget: text }
-          - { label: Đoạn giới thiệu, name: lead, widget: text }
-          - { label: Đoạn ngắn ở trang chủ, name: teaser, widget: text }
-          - {
-              label: Nút "tìm hiểu thêm" ở trang chủ,
-              name: readMore,
-              widget: string,
-            }
-          - label: Ý chính (dưới lời chào)
-            name: facts
-            widget: list
-            fields:
-              - {
-                  label: Biểu tượng,
-                  name: icon,
-                  widget: select,
-                  options:
-                    [
-                      briefcase,
-                      graduation,
-                      testing,
-                      code,
-                      phone,
-                      database,
-                      braces,
-                      terminal,
-                      chip,
-                      globe,
-                      award,
-                      download,
-                      archive,
-                      history,
-                      message,
-                      shield,
-                      user,
-                      folder,
-                      sparkle,
-                      branch,
-                      cat,
-                      image,
-                      mail,
-                      login,
-                      network,
-                    ],
-                }
-              - { label: Nội dung, name: text, widget: string }
-          - { label: Nút gửi email, name: emailMe, widget: string }
-          - { label: Nút xem dự án, name: seeProjects, widget: string }
-          - { label: Nút GitHub, name: github, widget: string }
-          - { label: Mô tả ảnh Pet (alt), name: petAlt, widget: text }
-          - label: Ảnh chân dung
-            name: portrait
-            widget: image
-            media_folder: /src/assets
-            public_folder: ../../assets
-            hint: 'Ảnh ở trang chủ và trang Về mình. Mô tả ảnh nằm ở Chữ giao diện → Mô tả ảnh chân dung.'
-          - {
-              label: Tiêu đề mục Kinh nghiệm,
-              name: experienceTitle,
-              widget: string,
-            }
-          - { label: Vị trí, name: role, widget: string }
-          - label: Công ty
-            name: company
-            widget: string
-            hint: Chỉ tên công ty của bạn. Không ghi tên khách hàng (NDA).
-          - { label: Thời gian làm, name: jobPeriod, widget: string }
-          - { label: Nhãn "Hiện tại", name: current, widget: string }
-          - label: Công việc
-            name: duties
-            widget: list
-            required: false
-            hint: Mỗi dòng một việc. Mô tả khách hàng theo loại, không nêu tên.
-          - { label: Tiêu đề mục Học vấn, name: educationTitle, widget: string }
-          - { label: Học vấn, name: education, widget: text }
-          - {
-              label: Thời gian / tốt nghiệp,
-              name: educationPeriod,
-              widget: string,
-            }
-          - { label: Tiêu đề mục Cách làm việc, name: howTitle, widget: string }
-          - {
-              label: Giới thiệu mục Cách làm việc,
-              name: howIntro,
-              widget: text,
-            }
-          - label: Các bước làm việc
-            name: steps
-            widget: list
-            required: false
-            fields:
-              - {
-                  label: Biểu tượng,
-                  name: icon,
-                  widget: select,
-                  options:
-                    [
-                      briefcase,
-                      graduation,
-                      testing,
-                      code,
-                      phone,
-                      database,
-                      braces,
-                      terminal,
-                      chip,
-                      globe,
-                      award,
-                      download,
-                      archive,
-                      history,
-                      message,
-                      shield,
-                      user,
-                      folder,
-                      sparkle,
-                      branch,
-                      cat,
-                      image,
-                      mail,
-                      login,
-                      network,
-                    ],
-                }
-              - { label: Tiêu đề, name: title, widget: string }
-              - { label: Nội dung, name: text, widget: text }
-          - { label: Tiêu đề mục Kỹ năng, name: skillsTitle, widget: string }
-          - { label: Giới thiệu mục Kỹ năng, name: skillsIntro, widget: text }
-          - label: Nhóm kỹ năng
-            name: skills
-            widget: list
-            required: false
-            hint: Trang chủ hiện 3 mục đầu của mỗi nhóm.
-            fields:
-              - {
-                  label: Biểu tượng,
-                  name: icon,
-                  widget: select,
-                  options:
-                    [
-                      briefcase,
-                      graduation,
-                      testing,
-                      code,
-                      phone,
-                      database,
-                      braces,
-                      terminal,
-                      chip,
-                      globe,
-                      award,
-                      download,
-                      archive,
-                      history,
-                      message,
-                      shield,
-                      user,
-                      folder,
-                      sparkle,
-                      branch,
-                      cat,
-                      image,
-                      mail,
-                      login,
-                      network,
-                    ],
-                }
-              - { label: Tên nhóm, name: name, widget: string }
-              - { label: Các kỹ năng, name: items, widget: list }
-          - {
-              label: Tiêu đề mục Hành trình,
-              name: journeyTitle,
-              widget: string,
-            }
-          - label: Nhãn loại mốc
-            name: journeyKinds
-            widget: object
-            fields:
-              - { label: Học, name: study, widget: string }
-              - { label: Công việc, name: work, widget: string }
-              - { label: Phát hành, name: release, widget: string }
-          - label: Mốc hành trình
-            name: journey
-            widget: list
-            required: false
-            hint: Mốc phát hành Pet Desktop tự lấy từ ghi chú phiên bản, không cần thêm ở đây. Giữ năm và ngày giống bản kia.
-            fields:
-              - {
-                  label: Loại,
-                  name: kind,
-                  widget: select,
-                  options: [study, work],
-                }
-              - { label: Năm, name: year, widget: number, value_type: int }
-              - label: Tháng (YYYY-MM) hoặc ngày (YYYY-MM-DD)
-                name: date
-                widget: string
-                required: false
-                pattern: ['^d{4}-d{2}(-d{2})?$', 'Dạng 2025-08 hoặc 2025-08-15']
-              - {
-                  label: Nhãn thời gian hiển thị,
-                  name: label,
-                  widget: string,
-                  required: false,
-                }
-              - { label: Tiêu đề, name: title, widget: string }
-              - { label: Nội dung, name: text, widget: text, required: false }
-          - label: Mẫu tiêu đề mốc phát hành
-            name: releaseTitle
-            widget: string
-            hint: Giữ nguyên {version} và {title}.
-          - label: Mẫu câu đếm bản phát hành
-            name: releaseCount
-            widget: string
-            hint: Giữ nguyên {count}.
-          - { label: Tiêu đề mục Khóa học, name: coursesTitle, widget: string }
-          - label: Khóa học
-            name: courses
-            widget: list
-            required: false
-            hint: Khóa học hoàn thành tại Athena, không phải chứng chỉ Cisco/LPI. Không ghi ngày học.
-          - { label: Ghi chú khóa học, name: coursesNote, widget: text }
-          - { label: Tiêu đề mục Tự làm, name: builtTitle, widget: string }
-          - { label: Giới thiệu mục Tự làm, name: builtIntro, widget: text }
-          - {
-              label: Tiêu đề mục Ngoại ngữ,
-              name: languagesTitle,
-              widget: string,
-            }
-          - { label: Tiếng Anh, name: english, widget: text }
-          - label: Điểm TOEIC
-            name: toeicScore
-            widget: number
-            value_type: int
-            required: false
-            min: 10
-            max: 990
-            hint: Chỉ điền điểm thật trên chứng chỉ. Giống hệt ở bản VI và EN.
-          - label: Năm thi TOEIC
-            name: toeicYear
-            widget: number
-            value_type: int
-            required: false
-            hint: Giống hệt ở bản VI và EN.
-          - { label: Nhãn TOEIC, name: toeicLabel, widget: string }
-          - { label: Mô tả ảnh TOEIC (alt), name: toeicAlt, widget: string }
-          - { label: Chữ nút xem ảnh TOEIC, name: toeicOpen, widget: string }
-          - { label: Tiêu đề mục Liên hệ, name: contactTitle, widget: string }
-          - { label: Lời mời liên hệ, name: contactText, widget: text }
+        i18n: true
+    i18n: true
 
   # ---------- Chính sách quyền riêng tư (/privacy) ----------
   - name: privacy
     label: Quyền riêng tư / Privacy
     description: 'Trang /privacy và /en/privacy. Phần "Website" và phần "Ứng dụng" (hiện dưới mục #desktop-pet, nơi EULA của app trỏ tới). Sửa nội dung thì đổi "Ngày cập nhật" ở cả hai ngôn ngữ cho giống nhau. Thu thập loại dữ liệu mới thì cập nhật trang này trước (docs/DATA-ROADMAP.md).'
     files:
-      - name: privacy_site_vi
-        label: Website (VI)
-        file: /src/content/privacy/vi/site.md
+      - name: privacy_site
+        label: Website
+        file: /src/content/privacy/{{locale}}/site.md
         fields:
-          - { name: locale, widget: hidden, default: vi }
-          - { name: part, widget: hidden, default: site }
-          - { label: Tiêu đề trang, name: title, widget: string }
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+          - { name: part, widget: hidden, default: site, i18n: duplicate }
+          - { label: Tiêu đề trang, name: title, widget: string, i18n: true }
           - {
               label: Mô tả cho Google (meta description),
               name: description,
               widget: text,
+              i18n: true,
             }
-          - { label: Đoạn mở đầu, name: lead, widget: text }
+          - { label: Đoạn mở đầu, name: lead, widget: text, i18n: true }
           - {
               label: 'Chữ trước ngày cập nhật',
               name: updatedLabel,
               widget: string,
+              i18n: true,
             }
           - label: Ngày cập nhật
             name: updated
@@ -1126,65 +803,36 @@ collections:
             type: date
             picker_utc: true
             hint: Giống nhau ở bản VI và EN; build báo lỗi nếu khác.
-          - { label: Nội dung, name: body, widget: markdown }
-      - name: privacy_app_vi
-        label: Ứng dụng Desktop Pet (VI)
-        file: /src/content/privacy/vi/app.md
+            i18n: duplicate
+          - { label: Nội dung, name: body, widget: markdown, i18n: true }
+        i18n: true
+      - name: privacy_app
+        label: Ứng dụng Desktop Pet
+        file: /src/content/privacy/{{locale}}/app.md
         fields:
-          - { name: locale, widget: hidden, default: vi }
-          - { name: part, widget: hidden, default: app }
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+          - { name: part, widget: hidden, default: app, i18n: duplicate }
           - {
               label: Tiêu đề mục,
               name: title,
               widget: string,
               hint: 'Hiện như một mục lớn có neo #desktop-pet. Phần này phải khớp với EULA.txt trong app.',
+              i18n: true,
             }
-          - { label: Nội dung, name: body, widget: markdown }
-      - name: privacy_site_en
-        label: Website (EN)
-        file: /src/content/privacy/en/site.md
-        fields:
-          - { name: locale, widget: hidden, default: en }
-          - { name: part, widget: hidden, default: site }
-          - { label: Page title, name: title, widget: string }
-          - { label: Meta description, name: description, widget: text }
-          - { label: Intro, name: lead, widget: text }
-          - {
-              label: 'Text before the date',
-              name: updatedLabel,
-              widget: string,
-            }
-          - label: Last updated
-            name: updated
-            widget: datetime
-            type: date
-            picker_utc: true
-            hint: Same as the VI file; the build fails if they differ.
-          - { label: Body, name: body, widget: markdown }
-      - name: privacy_app_en
-        label: Desktop Pet app (EN)
-        file: /src/content/privacy/en/app.md
-        fields:
-          - { name: locale, widget: hidden, default: en }
-          - { name: part, widget: hidden, default: app }
-          - {
-              label: Section title,
-              name: title,
-              widget: string,
-              hint: 'Shown as a section with the #desktop-pet anchor. Must match EULA.txt in the app.',
-            }
-          - { label: Body, name: body, widget: markdown }
+          - { label: Nội dung, name: body, widget: markdown, i18n: true }
+        i18n: true
+    i18n: true
 
   # ---------- Chữ giao diện: trang chủ, menu, footer, bình luận, góp ý ----------
   - name: ui
     label: Chữ giao diện
     description: Chữ trên trang chủ, menu, footer, bình luận, form góp ý và đăng nhập. Giữ nguyên các chỗ {n}, {email}, {page}… trong câu mẫu.
     files:
-      - name: ui_vi
-        label: Chữ giao diện (VI)
-        file: /src/content/ui/vi.yml
+      - name: ui
+        label: Chữ giao diện
+        file: /src/content/ui/{{locale}}.yml
         fields:
-          - { name: locale, widget: hidden, default: vi }
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
           - label: 'Trang chủ, menu, footer'
             name: site
             widget: object
@@ -1195,151 +843,177 @@ collections:
                   name: 'projects',
                   widget: string,
                   hint: 'Mặc định: Dự án',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề mục Về mình (trang chủ)',
                   name: 'me',
                   widget: string,
                   hint: 'Mặc định: Về mình',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề mục Về ChiloLab',
                   name: 'about',
                   widget: string,
                   hint: 'Mặc định: Về ChiloLab',
+                  i18n: true,
                 }
               - {
                   label: 'Nút đổi ngôn ngữ',
                   name: 'switch',
                   widget: string,
                   hint: 'Mặc định: English',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề trang chủ (tab trình duyệt, Google)',
                   name: 'homeTitle',
                   widget: string,
                   hint: 'Mặc định: Nguyễn Tấn Phát, BA/QC và người làm phần mềm',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề lớn ở hero',
                   name: 'title',
                   widget: text,
                   hint: 'Mặc định: Chào bạn, mình là Phát. Mình kiểm thử phần mềm, và tự làm app của riêng mình.',
+                  i18n: true,
                 }
               - {
                   label: 'Đoạn giới thiệu ở hero',
                   name: 'intro',
                   widget: text,
                   hint: 'Mặc định: Mình đang làm BA/QC ở WeebPal và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Ở đây có hai app Windows mình tự viết và tự phát hành: một chú mèo sống ngay trên desktop của bạn, và một công cụ giúp kiểm tra website.',
+                  i18n: true,
                 }
               - {
                   label: 'Mô tả trang chủ cho Google',
                   name: 'metaDescription',
                   widget: text,
                   hint: 'Mặc định: Portfolio của Nguyễn Tấn Phát, BA/QC tại WeebPal, tốt nghiệp Công nghệ thông tin tại HUFLIT. Kinh nghiệm, kỹ năng và hai ứng dụng Windows tự làm: Pet Desktop và PageSpeed-Auth-Auditor.',
+                  i18n: true,
                 }
               - {
                   label: 'Nút "Xem dự án" ở hero',
                   name: 'explore',
                   widget: string,
                   hint: 'Mặc định: Xem dự án',
+                  i18n: true,
                 }
               - {
                   label: 'Nút "Về mình" ở hero',
                   name: 'aboutCta',
                   widget: string,
                   hint: 'Mặc định: Về mình',
+                  i18n: true,
                 }
               - {
                   label: 'Lời chào của mèo',
                   name: 'hello',
                   widget: string,
                   hint: 'Mặc định: Meo, chào bạn!',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn "Công nghệ" ở thẻ dự án',
                   name: 'stack',
                   widget: string,
                   hint: 'Mặc định: Công nghệ',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề kỹ năng (trang chủ)',
                   name: 'skillsHeading',
                   widget: string,
                   hint: 'Mặc định: Mình làm việc với',
+                  i18n: true,
                 }
               - {
                   label: 'Mô tả ảnh chân dung (alt)',
                   name: 'portraitAlt',
                   widget: string,
                   hint: 'Mặc định: Nguyễn Tấn Phát mặc áo khoác xám, đứng trước một bức tường treo ảnh.',
+                  i18n: true,
                 }
               - {
                   label: 'Câu dưới tiêu đề Dự án',
                   name: 'selected',
                   widget: string,
                   hint: 'Mặc định: Dự án nào cũng có trang riêng, lịch sử phiên bản và chỗ để bạn góp ý.',
+                  i18n: true,
                 }
               - {
                   label: 'Link "Xem dự án" ở thẻ dự án',
                   name: 'detail',
                   widget: string,
                   hint: 'Mặc định: Xem dự án',
+                  i18n: true,
                 }
               - {
                   label: 'Link quay lại danh sách dự án',
                   name: 'back',
                   widget: string,
                   hint: 'Mặc định: Tất cả dự án',
+                  i18n: true,
                 }
               - {
                   label: 'Đoạn Về ChiloLab',
                   name: 'aboutText',
                   widget: text,
                   hint: 'Mặc định: ChiloLab là góc nhỏ để mình thử ý tưởng. Ý tưởng nào làm được thì mình biến thành app chạy thật, phát hành từng bản và sửa dần theo góp ý của mọi người. Bạn có thể tải Pet Desktop về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ảnh minh họa ý tưởng',
                   name: 'preview',
                   widget: string,
                   hint: 'Mặc định: Minh họa ý tưởng, không phải ảnh sản phẩm',
+                  i18n: true,
                 }
               - {
                   label: 'Câu khẩu hiệu ở footer',
                   name: 'footer',
                   widget: string,
                   hint: 'Mặc định: Ý tưởng nhỏ, phát hành thật, sửa theo góp ý.',
+                  i18n: true,
                 }
               - {
                   label: 'Dòng bản quyền ở footer',
                   name: 'copyright',
                   widget: string,
                   hint: 'Mặc định: © {year} Nguyễn Tấn Phát, ChiloLab',
+                  i18n: true,
                 }
               - {
                   label: 'Chữ thương hiệu cạnh logo',
                   name: 'brand',
                   widget: string,
                   hint: 'Mặc định: ChiloLab',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Dùng thử',
                   name: 'demo',
                   widget: string,
                   hint: 'Mặc định: Dùng thử',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Xem mã nguồn',
                   name: 'repo',
                   widget: string,
                   hint: 'Mặc định: Xem mã nguồn',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Tải xuống',
                   name: 'download',
                   widget: string,
                   hint: 'Mặc định: Tải xuống',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Bình luận'
             name: comments
             widget: object
@@ -1350,301 +1024,352 @@ collections:
                   name: 'heading',
                   widget: string,
                   hint: 'Mặc định: Bình luận',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu (trang dự án)',
                   name: 'introProject',
                   widget: text,
                   hint: 'Mặc định: Bình luận của mọi phiên bản được gộp ở đây. Bình luận có ngôn từ xúc phạm sẽ được giữ lại để xem xét.',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu (trang phiên bản)',
                   name: 'introVersion',
                   widget: text,
                   hint: 'Mặc định: Bình luận về phiên bản này. Bình luận có ngôn từ xúc phạm sẽ được giữ lại để xem xét.',
+                  i18n: true,
                 }
               - {
                   label: 'Đang tải',
                   name: 'loading',
                   widget: string,
                   hint: 'Mặc định: Đang tải bình luận…',
+                  i18n: true,
                 }
               - {
                   label: 'Chưa có bình luận',
                   name: 'empty',
                   widget: string,
                   hint: 'Mặc định: Chưa có bình luận nào. Hãy là người đầu tiên!',
+                  i18n: true,
                 }
               - {
                   label: 'Lỗi tải bình luận',
                   name: 'loadFailed',
                   widget: string,
                   hint: 'Mặc định: Chưa tải được bình luận. Vui lòng thử lại sau.',
+                  i18n: true,
                 }
               - {
                   label: 'Nút đăng nhập để bình luận',
                   name: 'signIn',
                   widget: string,
                   hint: 'Mặc định: Đăng nhập để bình luận',
+                  i18n: true,
                 }
               - {
                   label: 'Đang bình luận với tên',
                   name: 'signedInAs',
                   widget: string,
                   hint: 'Mặc định: Đang bình luận với tên',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý trong ô bình luận',
                   name: 'placeholder',
                   widget: string,
                   hint: 'Mặc định: Viết bình luận…',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý trong ô trả lời',
                   name: 'replyPlaceholder',
                   widget: string,
                   hint: 'Mặc định: Viết phản hồi…',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Gửi',
                   name: 'post',
                   widget: string,
                   hint: 'Mặc định: Gửi',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Hủy',
                   name: 'cancel',
                   widget: string,
                   hint: 'Mặc định: Hủy',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Lưu',
                   name: 'save',
                   widget: string,
                   hint: 'Mặc định: Lưu',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Trả lời',
                   name: 'reply',
                   widget: string,
                   hint: 'Mặc định: Trả lời',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Sửa',
                   name: 'edit',
                   widget: string,
                   hint: 'Mặc định: Sửa',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Xóa',
                   name: 'remove',
                   widget: string,
                   hint: 'Mặc định: Xóa',
+                  i18n: true,
                 }
               - {
                   label: 'Hỏi lại trước khi xóa',
                   name: 'confirmRemove',
                   widget: string,
                   hint: 'Mặc định: Xóa bình luận này?',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn "đã sửa"',
                   name: 'edited',
                   widget: string,
                   hint: 'Mặc định: đã sửa',
+                  i18n: true,
                 }
               - {
                   label: 'Bình luận của bạn đang chờ duyệt',
                   name: 'held',
                   widget: string,
                   hint: 'Mặc định: Đang chờ duyệt — chỉ bạn thấy bình luận này.',
+                  i18n: true,
                 }
               - {
                   label: 'Bình luận đã bị xóa',
                   name: 'deleted',
                   widget: string,
                   hint: 'Mặc định: Bình luận này đã bị xóa.',
+                  i18n: true,
                 }
               - {
                   label: 'Bình luận bị quản trị viên gỡ',
                   name: 'removed',
                   widget: string,
                   hint: 'Mặc định: Bình luận này đã bị quản trị viên gỡ.',
+                  i18n: true,
                 }
               - {
                   label: 'Tên người dùng đã xóa tài khoản',
                   name: 'formerUser',
                   widget: string,
                   hint: 'Mặc định: Người dùng đã xóa tài khoản',
+                  i18n: true,
                 }
               - {
                   label: 'Xem thêm phản hồi ({n})',
                   name: 'showReplies',
                   widget: string,
                   hint: 'Mặc định: Xem thêm {n} phản hồi',
+                  i18n: true,
                 }
               - {
                   label: 'Thu gọn phản hồi',
                   name: 'hideReplies',
                   widget: string,
                   hint: 'Mặc định: Thu gọn phản hồi',
+                  i18n: true,
                 }
               - {
                   label: 'Trang trước',
                   name: 'previous',
                   widget: string,
                   hint: 'Mặc định: Trước',
+                  i18n: true,
                 }
               - {
                   label: 'Trang sau',
                   name: 'next',
                   widget: string,
                   hint: 'Mặc định: Sau',
+                  i18n: true,
                 }
               - {
                   label: 'Số trang ({page}/{pages})',
                   name: 'pageOf',
                   widget: string,
                   hint: 'Mặc định: Trang {page}/{pages}',
+                  i18n: true,
                 }
               - {
                   label: 'Tên vùng phân trang (trình đọc màn hình)',
                   name: 'pagination',
                   widget: string,
                   hint: 'Mặc định: Phân trang bình luận',
+                  i18n: true,
                 }
               - {
                   label: 'Số bình luận ({n})',
                   name: 'count',
                   widget: string,
                   hint: 'Mặc định: {n} bình luận',
+                  i18n: true,
                 }
               - {
                   label: 'Đang gửi',
                   name: 'sending',
                   widget: string,
                   hint: 'Mặc định: Đang gửi…',
+                  i18n: true,
                 }
               - {
                   label: 'Lỗi gửi',
                   name: 'failed',
                   widget: string,
                   hint: 'Mặc định: Chưa gửi được. Vui lòng thử lại.',
+                  i18n: true,
                 }
               - {
                   label: 'Gửi quá nhanh',
                   name: 'rateLimited',
                   widget: string,
                   hint: 'Mặc định: Bạn gửi hơi nhanh, đợi một phút rồi thử lại.',
+                  i18n: true,
                 }
               - {
                   label: 'Bình luận đang đóng',
                   name: 'closed',
                   widget: string,
                   hint: 'Mặc định: Bình luận mới đang tạm đóng.',
+                  i18n: true,
                 }
               - {
                   label: 'Bình luận quá dài ({n})',
                   name: 'tooLong',
                   widget: string,
                   hint: 'Mặc định: Bình luận dài quá, tối đa {n} ký tự.',
+                  i18n: true,
                 }
               - {
                   label: 'Quá số bình luận trong giờ',
                   name: 'hourlyLimit',
                   widget: string,
                   hint: 'Mặc định: Bạn đã bình luận nhiều trong giờ qua, vui lòng quay lại sau.',
+                  i18n: true,
                 }
               - {
                   label: 'Thông báo bình luận bị giữ',
                   name: 'heldNotice',
                   widget: string,
                   hint: 'Mặc định: Bình luận đang được giữ lại để xem xét và sẽ hiện sau khi được duyệt.',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn phiên bản',
                   name: 'versionLabel',
                   widget: string,
                   hint: 'Mặc định: Phiên bản',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn trang dự án',
                   name: 'projectLabel',
                   widget: string,
                   hint: 'Mặc định: Trang dự án',
+                  i18n: true,
                 }
               - {
                   label: 'Huy hiệu Tác giả',
                   name: 'authorBadge',
                   widget: string,
                   hint: 'Mặc định: Tác giả',
+                  i18n: true,
                 }
               - {
                   label: 'Bình luận người khác chờ duyệt',
                   name: 'heldOther',
                   widget: string,
                   hint: 'Mặc định: Đang bị giữ chờ duyệt',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Duyệt',
                   name: 'approve',
                   widget: string,
                   hint: 'Mặc định: Duyệt',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Gỡ',
                   name: 'removeOther',
                   widget: string,
                   hint: 'Mặc định: Gỡ',
+                  i18n: true,
                 }
               - {
                   label: 'Hỏi lại trước khi gỡ',
                   name: 'confirmRemoveOther',
                   widget: string,
                   hint: 'Mặc định: Gỡ bình luận này của người khác?',
+                  i18n: true,
                 }
               - {
                   label: 'Lý do giữ: ngôn từ thô tục',
                   name: 'reason_profanity',
                   widget: string,
                   hint: 'Mặc định: chửi thề',
+                  i18n: true,
                 }
               - {
                   label: 'Lý do giữ: xúc phạm',
                   name: 'reason_insult',
                   widget: string,
                   hint: 'Mặc định: xúc phạm',
+                  i18n: true,
                 }
               - {
                   label: 'Lý do giữ: thù ghét',
                   name: 'reason_hate',
                   widget: string,
                   hint: 'Mặc định: thù ghét',
+                  i18n: true,
                 }
               - {
                   label: 'Lý do giữ: nội dung tình dục',
                   name: 'reason_sexual',
                   widget: string,
                   hint: 'Mặc định: tình dục',
+                  i18n: true,
                 }
               - {
                   label: 'Lý do giữ: đe dọa',
                   name: 'reason_threat',
                   widget: string,
                   hint: 'Mặc định: đe dọa',
+                  i18n: true,
                 }
               - {
                   label: 'Lý do giữ: spam',
                   name: 'reason_spam',
                   widget: string,
                   hint: 'Mặc định: spam',
+                  i18n: true,
                 }
               - {
                   label: 'Lý do giữ: chứa link',
                   name: 'reason_link',
                   widget: string,
                   hint: 'Mặc định: có đường link',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Form góp ý'
             name: feedback
             widget: object
@@ -1655,24 +1380,28 @@ collections:
                   name: 'title',
                   widget: string,
                   hint: 'Mặc định: Góp ý và báo lỗi',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu',
                   name: 'intro',
                   widget: text,
                   hint: 'Mặc định: Những gì bạn gửi ở đây chỉ mình đọc, không hiện công khai. Không cần đăng nhập.',
+                  i18n: true,
                 }
               - {
                   label: 'Ghi chú thảo luận công khai',
                   name: 'publicNote',
                   widget: string,
                   hint: 'Mặc định: Muốn thảo luận công khai? Hãy dùng phần bình luận ở',
+                  i18n: true,
                 }
               - {
                   label: 'Câu hỏi loại góp ý',
                   name: 'kind',
                   widget: string,
                   hint: 'Mặc định: Bạn muốn gửi gì?',
+                  i18n: true,
                 }
               - label: 'Các loại góp ý'
                 name: 'kinds'
@@ -1683,157 +1412,185 @@ collections:
                       name: 'bug',
                       widget: string,
                       hint: 'Mặc định: Báo lỗi',
+                      i18n: true,
                     }
                   - {
                       label: 'Ý tưởng',
                       name: 'idea',
                       widget: string,
                       hint: 'Mặc định: Góp ý / ý tưởng',
+                      i18n: true,
                     }
                   - {
                       label: 'Khác',
                       name: 'other',
                       widget: string,
                       hint: 'Mặc định: Khác',
+                      i18n: true,
                     }
+                i18n: true
               - {
                   label: 'Nhãn ô tiêu đề',
                   name: 'summary',
                   widget: string,
                   hint: 'Mặc định: Tiêu đề ngắn',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý ô tiêu đề',
                   name: 'summaryHint',
                   widget: string,
                   hint: 'Mặc định: Ví dụ: Mèo đứng yên sau khi mở máy lại',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ô chi tiết',
                   name: 'message',
                   widget: string,
                   hint: 'Mặc định: Chi tiết',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý chi tiết (báo lỗi)',
                   name: 'messageHintBug',
                   widget: text,
                   hint: 'Mặc định: Bạn đã làm gì? Bạn mong đợi điều gì? Thực tế xảy ra gì? Lỗi có lặp lại không?',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý chi tiết (ý tưởng)',
                   name: 'messageHintIdea',
                   widget: string,
                   hint: 'Mặc định: Mô tả ý tưởng và vì sao nó hữu ích với bạn.',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ô phiên bản',
                   name: 'version',
                   widget: string,
                   hint: 'Mặc định: Phiên bản đang dùng',
+                  i18n: true,
                 }
               - {
                   label: 'Lựa chọn "Không rõ"',
                   name: 'versionUnknown',
                   widget: string,
                   hint: 'Mặc định: Không rõ / khác',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ô Windows',
                   name: 'os',
                   widget: string,
                   hint: 'Mặc định: Phiên bản Windows (không bắt buộc)',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý ô Windows',
                   name: 'osHint',
                   widget: string,
                   hint: 'Mặc định: Ví dụ: Windows 11 23H2',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ô liên hệ',
                   name: 'contact',
                   widget: string,
                   hint: 'Mặc định: Email hoặc cách liên hệ (không bắt buộc)',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý ô liên hệ',
                   name: 'contactHint',
                   widget: string,
                   hint: 'Mặc định: Chỉ dùng để hỏi thêm về nội dung này.',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Gửi',
                   name: 'send',
                   widget: string,
                   hint: 'Mặc định: Gửi',
+                  i18n: true,
                 }
               - {
                   label: 'Đang gửi',
                   name: 'sending',
                   widget: string,
                   hint: 'Mặc định: Đang gửi…',
+                  i18n: true,
                 }
               - {
                   label: 'Gửi thành công',
                   name: 'sent',
                   widget: string,
                   hint: 'Mặc định: Cảm ơn bạn! Mình đã nhận được rồi nhé.',
+                  i18n: true,
                 }
               - {
                   label: 'Đang xác minh chống spam',
                   name: 'verifying',
                   widget: string,
                   hint: 'Mặc định: Đang xác minh chống spam, vui lòng đợi vài giây rồi bấm gửi lại.',
+                  i18n: true,
                 }
               - {
                   label: 'Lỗi gửi',
                   name: 'failed',
                   widget: string,
                   hint: 'Mặc định: Gửi chưa được. Kiểm tra nội dung rồi thử lại.',
+                  i18n: true,
                 }
               - {
                   label: 'Gửi quá nhanh',
                   name: 'rateLimited',
                   widget: string,
                   hint: 'Mặc định: Bạn gửi hơi nhanh, đợi một phút rồi thử lại.',
+                  i18n: true,
                 }
               - {
                   label: 'Form đang đóng',
                   name: 'closed',
                   widget: string,
                   hint: 'Mặc định: Form góp ý đang tạm đóng. Vui lòng quay lại sau.',
+                  i18n: true,
                 }
               - {
                   label: 'Cần bật JavaScript',
                   name: 'noscript',
                   widget: string,
                   hint: 'Mặc định: Cần bật JavaScript để gửi góp ý.',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ô ảnh chụp',
                   name: 'screenshot',
                   widget: string,
                   hint: 'Mặc định: Ảnh chụp màn hình (không bắt buộc)',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý ô ảnh chụp',
                   name: 'screenshotHint',
                   widget: text,
                   hint: 'Mặc định: PNG, JPEG hoặc WebP, tối đa 3 MB. Chỉ chủ website xem được. Hãy che thông tin cá nhân trong ảnh trước khi gửi.',
+                  i18n: true,
                 }
               - {
                   label: 'Ảnh quá lớn',
                   name: 'fileTooLarge',
                   widget: string,
                   hint: 'Mặc định: Ảnh lớn hơn 3 MB. Hãy chọn ảnh nhỏ hơn hoặc cắt bớt.',
+                  i18n: true,
                 }
               - {
                   label: 'Sai loại ảnh',
                   name: 'fileType',
                   widget: string,
                   hint: 'Mặc định: Chỉ nhận ảnh PNG, JPEG hoặc WebP.',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Đăng nhập và tài khoản'
             name: user
             widget: object
@@ -1844,90 +1601,105 @@ collections:
                   name: 'loginTitle',
                   widget: string,
                   hint: 'Mặc định: Đăng nhập',
+                  i18n: true,
                 }
               - {
                   label: 'Lời chào trang đăng nhập',
                   name: 'loginHeading',
                   widget: string,
                   hint: 'Mặc định: Chào mừng đến ChiloLab',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu trang đăng nhập',
                   name: 'loginIntro',
                   widget: string,
                   hint: 'Mặc định: Đăng nhập để bình luận và trả lời về các dự án, phiên bản.',
+                  i18n: true,
                 }
               - {
                   label: 'Nút đăng nhập Google',
                   name: 'google',
                   widget: string,
                   hint: 'Mặc định: Tiếp tục với Google',
+                  i18n: true,
                 }
               - {
                   label: 'Chữ "hoặc"',
                   name: 'or',
                   widget: string,
                   hint: 'Mặc định: hoặc',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ô email',
                   name: 'emailLabel',
                   widget: string,
                   hint: 'Mặc định: Email',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý ô email',
                   name: 'emailPlaceholder',
                   widget: string,
                   hint: 'Mặc định: user@example.com',
+                  i18n: true,
                 }
               - {
                   label: 'Nút gửi mã',
                   name: 'sendCode',
                   widget: string,
                   hint: 'Mặc định: Gửi mã đăng nhập',
+                  i18n: true,
                 }
               - {
                   label: 'Đã gửi mã ({email})',
                   name: 'codeSent',
                   widget: string,
                   hint: 'Mặc định: Đã gửi mã 6 số tới {email}. Kiểm tra cả hộp thư Spam.',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ô mã',
                   name: 'codeLabel',
                   widget: string,
                   hint: 'Mặc định: Mã 6 số',
+                  i18n: true,
                 }
               - {
                   label: 'Nút xác nhận mã',
                   name: 'verify',
                   widget: string,
                   hint: 'Mặc định: Đăng nhập',
+                  i18n: true,
                 }
               - {
                   label: 'Dùng email khác',
                   name: 'changeEmail',
                   widget: string,
                   hint: 'Mặc định: Dùng email khác',
+                  i18n: true,
                 }
               - {
                   label: 'Gửi lại mã',
                   name: 'resend',
                   widget: string,
                   hint: 'Mặc định: Gửi lại mã',
+                  i18n: true,
                 }
               - {
                   label: 'Đang gửi',
                   name: 'sending',
                   widget: string,
                   hint: 'Mặc định: Đang gửi…',
+                  i18n: true,
                 }
               - {
                   label: 'Đang xác minh chống spam',
                   name: 'verifying',
                   widget: string,
                   hint: 'Mặc định: Đang xác minh chống spam, vui lòng đợi vài giây rồi bấm lại.',
+                  i18n: true,
                 }
               - label: 'Lỗi đăng nhập bằng email'
                 name: 'emailErrors'
@@ -1938,78 +1710,92 @@ collections:
                       name: 'invalid_email',
                       widget: string,
                       hint: 'Mặc định: Email không hợp lệ.',
+                      i18n: true,
                     }
                   - {
                       label: 'Mã sai hoặc hết hạn',
                       name: 'invalid_code',
                       widget: string,
                       hint: 'Mặc định: Mã không đúng hoặc đã hết hạn.',
+                      i18n: true,
                     }
                   - {
                       label: 'Nhập sai quá nhiều lần',
                       name: 'too_many_attempts',
                       widget: string,
                       hint: 'Mặc định: Nhập sai quá nhiều lần. Hãy gửi mã mới.',
+                      i18n: true,
                     }
                   - {
                       label: 'Yêu cầu mã quá nhanh',
                       name: 'rate_limited',
                       widget: string,
                       hint: 'Mặc định: Bạn yêu cầu mã hơi nhanh, đợi một phút rồi thử lại.',
+                      i18n: true,
                     }
                   - {
                       label: 'Không xác minh được chống spam',
                       name: 'verification_failed',
                       widget: string,
                       hint: 'Mặc định: Không xác minh được chống spam, vui lòng thử lại.',
+                      i18n: true,
                     }
                   - {
                       label: 'Chức năng chưa bật',
                       name: 'unavailable',
                       widget: string,
                       hint: 'Mặc định: Đăng nhập bằng email chưa được bật.',
+                      i18n: true,
                     }
                   - {
                       label: 'Không gửi được email',
                       name: 'mail_failed',
                       widget: string,
                       hint: 'Mặc định: Chưa gửi được email, vui lòng thử lại sau.',
+                      i18n: true,
                     }
                   - {
                       label: 'Không nhận tài khoản mới',
                       name: 'registration_closed',
                       widget: string,
                       hint: 'Mặc định: Hiện không nhận tài khoản mới; chỉ tài khoản đã có đăng nhập được.',
+                      i18n: true,
                     }
                   - {
                       label: 'Tài khoản bị khóa',
                       name: 'blocked',
                       widget: string,
                       hint: 'Mặc định: Tài khoản này đã bị khóa.',
+                      i18n: true,
                     }
+                i18n: true
               - {
                   label: 'Ghi chú tài khoản mới',
                   name: 'newAccount',
                   widget: string,
                   hint: 'Mặc định: Chưa có tài khoản? Lần đầu đăng nhập sẽ tự tạo tài khoản.',
+                  i18n: true,
                 }
               - {
                   label: 'Câu đồng ý điều khoản',
                   name: 'agree',
                   widget: string,
                   hint: 'Mặc định: Khi tiếp tục, bạn đồng ý với',
+                  i18n: true,
                 }
               - {
                   label: 'Link chính sách quyền riêng tư',
                   name: 'privacy',
                   widget: string,
                   hint: 'Mặc định: Chính sách quyền riêng tư',
+                  i18n: true,
                 }
               - {
                   label: 'Chức năng chưa bật',
                   name: 'unavailable',
                   widget: string,
                   hint: 'Mặc định: Đăng nhập bằng Google chưa được bật. Vui lòng quay lại sau.',
+                  i18n: true,
                 }
               - label: 'Lỗi đăng nhập Google'
                 name: 'errors'
@@ -2020,121 +1806,143 @@ collections:
                       name: 'cancelled',
                       widget: string,
                       hint: 'Mặc định: Bạn đã hủy đăng nhập.',
+                      i18n: true,
                     }
                   - {
                       label: 'Phiên hết hạn',
                       name: 'expired',
                       widget: string,
                       hint: 'Mặc định: Phiên đăng nhập đã hết hạn, vui lòng thử lại.',
+                      i18n: true,
                     }
                   - {
                       label: 'Nút đăng nhập Google',
                       name: 'google',
                       widget: string,
                       hint: 'Mặc định: Google không xác nhận được tài khoản, vui lòng thử lại.',
+                      i18n: true,
                     }
                   - {
                       label: 'Chức năng chưa bật',
                       name: 'unavailable',
                       widget: string,
                       hint: 'Mặc định: Đăng nhập bằng Google chưa được bật.',
+                      i18n: true,
                     }
                   - {
                       label: 'Không nhận tài khoản mới',
                       name: 'registration_closed',
                       widget: string,
                       hint: 'Mặc định: Hiện không nhận tài khoản mới; chỉ tài khoản đã có đăng nhập được.',
+                      i18n: true,
                     }
                   - {
                       label: 'Tài khoản bị khóa',
                       name: 'blocked',
                       widget: string,
                       hint: 'Mặc định: Tài khoản này đã bị khóa.',
+                      i18n: true,
                     }
+                i18n: true
               - {
                   label: 'Tiêu đề trang tài khoản',
                   name: 'accountTitle',
                   widget: string,
                   hint: 'Mặc định: Tài khoản',
+                  i18n: true,
                 }
               - {
                   label: 'Đang đăng nhập với',
                   name: 'signedInAs',
                   widget: string,
                   hint: 'Mặc định: Đăng nhập với',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn tên hiển thị',
                   name: 'displayName',
                   widget: string,
                   hint: 'Mặc định: Tên hiển thị',
+                  i18n: true,
                 }
               - {
                   label: 'Gợi ý tên hiển thị',
                   name: 'displayNameHint',
                   widget: string,
                   hint: 'Mặc định: Tên này hiện cạnh bình luận của bạn (2–40 ký tự).',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Lưu',
                   name: 'save',
                   widget: string,
                   hint: 'Mặc định: Lưu',
+                  i18n: true,
                 }
               - {
                   label: 'Đã lưu',
                   name: 'saved',
                   widget: string,
                   hint: 'Mặc định: Đã lưu.',
+                  i18n: true,
                 }
               - {
                   label: 'Nút Đăng xuất',
                   name: 'signOut',
                   widget: string,
                   hint: 'Mặc định: Đăng xuất',
+                  i18n: true,
                 }
               - {
                   label: 'Link trang quản trị',
                   name: 'adminLink',
                   widget: string,
                   hint: 'Mặc định: Vào trang quản trị',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề xóa tài khoản',
                   name: 'deleteTitle',
                   widget: string,
                   hint: 'Mặc định: Xóa tài khoản',
+                  i18n: true,
                 }
               - {
                   label: 'Giải thích xóa tài khoản',
                   name: 'deleteIntro',
                   widget: text,
                   hint: 'Mặc định: Xóa tài khoản sẽ xóa vĩnh viễn tên, email và nội dung mọi bình luận của bạn. Bình luận có người trả lời sẽ chỉ còn dòng "đã bị xóa".',
+                  i18n: true,
                 }
               - {
                   label: 'Nút xóa tài khoản',
                   name: 'deleteButton',
                   widget: string,
                   hint: 'Mặc định: Xóa tài khoản của tôi',
+                  i18n: true,
                 }
               - {
                   label: 'Hỏi lại trước khi xóa tài khoản',
                   name: 'deleteConfirm',
                   widget: string,
                   hint: 'Mặc định: Xóa vĩnh viễn tài khoản và mọi bình luận của bạn?',
+                  i18n: true,
                 }
               - {
                   label: 'Đã xóa tài khoản',
                   name: 'deleted',
                   widget: string,
                   hint: 'Mặc định: Tài khoản đã được xóa.',
+                  i18n: true,
                 }
               - {
                   label: 'Lỗi chung',
                   name: 'failed',
                   widget: string,
                   hint: 'Mặc định: Chưa thực hiện được, vui lòng thử lại.',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Email báo bản mới'
             name: updates
             widget: object
@@ -2145,73 +1953,86 @@ collections:
                   name: 'projectLink',
                   widget: string,
                   hint: 'Mặc định: Nhận email khi có bản mới',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề phần email bản mới',
                   name: 'title',
                   widget: string,
                   hint: 'Mặc định: Email báo bản mới',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu',
                   name: 'intro',
                   widget: text,
                   hint: 'Mặc định: Chọn dự án bạn muốn nhận email khi có bản phát hành mới. Email gửi tới địa chỉ của tài khoản này, bằng ngôn ngữ của trang bạn đang xem lúc chọn.',
+                  i18n: true,
                 }
               - {
                   label: 'Ghi chú hủy nhận',
                   name: 'note',
                   widget: text,
                   hint: 'Mặc định: Mỗi email có link hủy nhận. Bỏ chọn ở đây cũng hủy ngay.',
+                  i18n: true,
                 }
               - {
                   label: 'Đã lưu',
                   name: 'saved',
                   widget: string,
                   hint: 'Mặc định: Đã lưu lựa chọn.',
+                  i18n: true,
                 }
               - {
                   label: 'Lỗi lưu',
                   name: 'failed',
                   widget: string,
                   hint: 'Mặc định: Chưa lưu được, vui lòng thử lại.',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề trang hủy nhận',
                   name: 'unsubscribeTitle',
                   widget: string,
                   hint: 'Mặc định: Hủy nhận email bản mới',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu trang hủy nhận',
                   name: 'unsubscribeIntro',
                   widget: text,
                   hint: 'Mặc định: Bấm nút dưới đây để không nhận email báo bản mới của dự án trong email bạn vừa nhận nữa.',
+                  i18n: true,
                 }
               - {
                   label: 'Nút hủy nhận',
                   name: 'unsubscribeButton',
                   widget: string,
                   hint: 'Mặc định: Hủy nhận email',
+                  i18n: true,
                 }
               - {
                   label: 'Đã hủy nhận',
                   name: 'unsubscribed',
                   widget: text,
                   hint: 'Mặc định: Đã hủy. Bạn sẽ không nhận email báo bản mới của {project} nữa.',
+                  i18n: true,
                 }
               - {
                   label: 'Link hủy sai',
                   name: 'unsubscribeInvalid',
                   widget: string,
                   hint: 'Mặc định: Link hủy không đúng hoặc đã được dùng rồi.',
+                  i18n: true,
                 }
               - {
                   label: 'Link quản lý email',
                   name: 'manage',
                   widget: string,
                   hint: 'Mặc định: Quản lý email bản mới trong trang tài khoản',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Số lượt tải'
             name: downloads
             widget: object
@@ -2222,13 +2043,16 @@ collections:
                   name: 'count',
                   widget: string,
                   hint: 'Mặc định: {n} lượt tải',
+                  i18n: true,
                 }
               - {
                   label: 'Giải thích nguồn số lượt tải',
                   name: 'source',
                   widget: text,
                   hint: 'Mặc định: Số lần tải bộ cài và bản portable từ GitHub Releases, cập nhật mỗi phút.',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Dải chủ site và nút sửa'
             name: owner
             widget: object
@@ -2239,43 +2063,79 @@ collections:
                   name: 'mode',
                   widget: string,
                   hint: 'Mặc định: Chế độ chủ site',
+                  i18n: true,
                 }
               - {
                   label: 'Ghi chú dải chủ site',
                   name: 'note',
                   widget: string,
                   hint: 'Mặc định: Khách không thấy dải này.',
+                  i18n: true,
                 }
               - {
                   label: 'Việc chờ xử lý ({held}, {feedback})',
                   name: 'pending',
                   widget: string,
                   hint: 'Mặc định: {held} bình luận chờ duyệt · {feedback} góp ý mới',
+                  i18n: true,
                 }
               - {
                   label: 'Link trang quản trị',
                   name: 'manage',
                   widget: string,
                   hint: 'Mặc định: Mở trang quản trị',
+                  i18n: true,
                 }
               - {
                   label: 'Link mở CMS',
                   name: 'cms',
                   widget: string,
                   hint: 'Mặc định: Mở CMS',
+                  i18n: true,
                 }
               - {
                   label: 'Link sửa trang này',
                   name: 'editPage',
                   widget: string,
                   hint: 'Mặc định: Sửa trang này',
+                  i18n: true,
                 }
               - {
                   label: 'Chữ trên nút ✎',
                   name: 'edit',
                   widget: string,
                   hint: 'Mặc định: Sửa',
+                  i18n: true,
                 }
+              - {
+                  label: 'Trạng thái: đang build (giữ {minutes})',
+                  name: 'deployBuilding',
+                  widget: string,
+                  hint: 'Mặc định: Đang build bản mới ({minutes} phút)…',
+                  i18n: true,
+                }
+              - {
+                  label: 'Trạng thái: đã lên site',
+                  name: 'deployDone',
+                  widget: string,
+                  hint: 'Mặc định: Bản mới đã lên site.',
+                  i18n: true,
+                }
+              - {
+                  label: 'Nút tải lại trang',
+                  name: 'deployReload',
+                  widget: string,
+                  hint: 'Mặc định: Tải lại trang',
+                  i18n: true,
+                }
+              - {
+                  label: 'Trạng thái: build quá lâu (giữ {minutes})',
+                  name: 'deploySlow',
+                  widget: string,
+                  hint: 'Mặc định: Build đã quá {minutes} phút, có thể bị lỗi. Xem Workers Builds trên Cloudflare.',
+                  i18n: true,
+                }
+            i18n: true
           - label: 'Chữ phụ (skip link, 404, ảnh, video)'
             name: chrome
             widget: object
@@ -2287,108 +2147,127 @@ collections:
                 media_folder: /src/assets
                 public_folder: ../../assets
                 hint: 'Ảnh hiện khi chia sẻ link một trang không có ảnh riêng. Nên rộng ít nhất 1200 px.'
+                i18n: duplicate
               - {
                   label: 'Link "Đến nội dung" (bàn phím)',
                   name: 'skip',
                   widget: string,
                   hint: 'Mặc định: Đến nội dung',
+                  i18n: true,
                 }
               - {
                   label: 'Tên menu chính (trình đọc màn hình)',
                   name: 'mainNav',
                   widget: string,
                   hint: 'Mặc định: Điều hướng chính',
+                  i18n: true,
                 }
               - {
                   label: 'Tên RSS ghi chú phiên bản',
                   name: 'feedTitle',
                   widget: string,
                   hint: 'Mặc định: ChiloLab: ghi chú phiên bản',
+                  i18n: true,
                 }
               - {
                   label: 'Mô tả ảnh chia sẻ mặc định (alt)',
                   name: 'shareAlt',
                   widget: string,
                   hint: 'Mặc định: Giao diện Pet Desktop trên desktop Windows',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề trang 404',
                   name: 'notFoundTitle',
                   widget: string,
                   hint: 'Mặc định: Không tìm thấy trang',
+                  i18n: true,
                 }
               - {
                   label: 'Câu chính trang 404',
                   name: 'notFound',
                   widget: string,
                   hint: 'Mặc định: Trang này chưa có ở đây.',
+                  i18n: true,
                 }
               - {
                   label: 'Mô tả trang 404',
                   name: 'notFoundDescription',
                   widget: string,
                   hint: 'Mặc định: Trang bạn tìm không tồn tại.',
+                  i18n: true,
                 }
               - {
                   label: 'Nút về trang chủ (404)',
                   name: 'notFoundHome',
                   widget: string,
                   hint: 'Mặc định: Về trang chủ',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề thư viện ảnh',
                   name: 'gallery',
                   widget: string,
                   hint: 'Mặc định: Hình trong app',
+                  i18n: true,
                 }
               - {
                   label: 'Tên khung xem ảnh',
                   name: 'galleryViewer',
                   widget: string,
                   hint: 'Mặc định: Xem ảnh lớn',
+                  i18n: true,
                 }
               - {
                   label: 'Nút ảnh trước',
                   name: 'galleryPrevious',
                   widget: string,
                   hint: 'Mặc định: Ảnh trước',
+                  i18n: true,
                 }
               - {
                   label: 'Nút ảnh sau',
                   name: 'galleryNext',
                   widget: string,
                   hint: 'Mặc định: Ảnh sau',
+                  i18n: true,
                 }
               - {
                   label: 'Nút đóng ảnh',
                   name: 'galleryClose',
                   widget: string,
                   hint: 'Mặc định: Đóng',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề cài đặt ({n} bước)',
                   name: 'install',
                   widget: string,
                   hint: 'Mặc định: Cài đặt trong {n} bước',
+                  i18n: true,
                 }
               - {
                   label: 'Link "Xem từng bước"',
                   name: 'installSteps',
                   widget: string,
                   hint: 'Mặc định: Xem từng bước',
+                  i18n: true,
                 }
               - {
                   label: 'Tên video ({project})',
                   name: 'video',
                   widget: string,
                   hint: 'Mặc định: Video giới thiệu {project}',
+                  i18n: true,
                 }
               - {
                   label: 'Link mở video',
                   name: 'openVideo',
                   widget: string,
                   hint: 'Mặc định: Mở video',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Trang phiên bản'
             name: versions
             widget: object
@@ -2399,115 +2278,135 @@ collections:
                   name: 'heading',
                   widget: string,
                   hint: 'Mặc định: Phiên bản',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu trang phiên bản',
                   name: 'intro',
                   widget: string,
                   hint: 'Mặc định: Mỗi bản cập nhật có gì mới, sửa gì, mình ghi lại ở đây.',
+                  i18n: true,
                 }
               - {
                   label: 'Link Tất cả phiên bản',
                   name: 'all',
                   widget: string,
                   hint: 'Mặc định: Tất cả phiên bản',
+                  i18n: true,
                 }
               - {
                   label: 'Link Xem chi tiết',
                   name: 'read',
                   widget: string,
                   hint: 'Mặc định: Xem chi tiết phiên bản',
+                  i18n: true,
                 }
               - {
                   label: 'Chưa có phiên bản',
                   name: 'empty',
                   widget: text,
                   hint: 'Mặc định: Chưa có bài nào về phiên bản. Có bản cập nhật là mình đăng ở đây.',
+                  i18n: true,
                 }
               - {
                   label: 'Link về trang sản phẩm',
                   name: 'back',
                   widget: string,
                   hint: 'Mặc định: Về trang sản phẩm',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn tài liệu nguồn',
                   name: 'source',
                   widget: string,
                   hint: 'Mặc định: Tài liệu nguồn',
+                  i18n: true,
                 }
               - {
                   label: 'Nút tải bản mới nhất',
                   name: 'downloadLatest',
                   widget: string,
                   hint: 'Mặc định: Tải bản mới nhất',
+                  i18n: true,
                 }
               - {
                   label: 'Nút bản Portable',
                   name: 'portable',
                   widget: string,
                   hint: 'Mặc định: Bản Portable',
+                  i18n: true,
                 }
               - {
                   label: 'Tiêu đề khung Tải xuống',
                   name: 'latestHeading',
                   widget: string,
                   hint: 'Mặc định: Tải xuống',
+                  i18n: true,
                 }
               - {
                   label: 'Nút tải bộ cài ({project})',
                   name: 'latestInstaller',
                   widget: string,
                   hint: 'Mặc định: Tải {project} bản mới nhất cho Windows',
+                  i18n: true,
                 }
               - {
                   label: 'Link báo lỗi / góp ý',
                   name: 'feedback',
                   widget: string,
                   hint: 'Mặc định: Báo lỗi / góp ý',
+                  i18n: true,
                 }
               - {
                   label: 'Link bình luận phiên bản',
                   name: 'discuss',
                   widget: string,
                   hint: 'Mặc định: Bình luận về phiên bản này',
+                  i18n: true,
                 }
               - {
                   label: 'Link xem có gì mới',
                   name: 'latestNotes',
                   widget: string,
                   hint: 'Mặc định: Xem có gì mới',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ngày phát hành',
                   name: 'date',
                   widget: string,
                   hint: 'Mặc định: Ngày phát hành',
+                  i18n: true,
                 }
               - {
                   label: 'Ghi chú bản chưa phát hành',
                   name: 'pending',
                   widget: text,
                   hint: 'Mặc định: Đây là ghi chú về phiên bản đang phát triển hoặc xem trước, chưa phải thông báo phát hành công khai.',
+                  i18n: true,
                 }
               - {
                   label: 'Trạng thái Đã phát hành',
                   name: 'released',
                   widget: string,
                   hint: 'Mặc định: Đã phát hành',
+                  i18n: true,
                 }
               - {
                   label: 'Trạng thái Bản xem trước',
                   name: 'preview',
                   widget: string,
                   hint: 'Mặc định: Bản xem trước',
+                  i18n: true,
                 }
               - {
                   label: 'Trạng thái Đang phát triển',
                   name: 'development',
                   widget: string,
                   hint: 'Mặc định: Đang phát triển',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Ghi chép'
             name: notes
             widget: object
@@ -2518,43 +2417,51 @@ collections:
                   name: 'heading',
                   widget: string,
                   hint: 'Mặc định: Ghi chép',
+                  i18n: true,
                 }
               - {
                   label: 'Giới thiệu trang Ghi chép',
                   name: 'intro',
                   widget: string,
                   hint: 'Mặc định: Những điều mình học được khi tự làm và tự phát hành phần mềm, ghi lại ngắn gọn.',
+                  i18n: true,
                 }
               - {
                   label: 'Chưa có bài',
                   name: 'empty',
                   widget: string,
                   hint: 'Mặc định: Chưa có bài nào. Viết xong bài đầu tiên là mình đăng ở đây.',
+                  i18n: true,
                 }
               - {
                   label: 'Link Tất cả ghi chép',
                   name: 'all',
                   widget: string,
                   hint: 'Mặc định: Tất cả ghi chép',
+                  i18n: true,
                 }
               - {
                   label: 'Link Đọc bài',
                   name: 'read',
                   widget: string,
                   hint: 'Mặc định: Đọc bài',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn ngày đăng',
                   name: 'published',
                   widget: string,
                   hint: 'Mặc định: Ngày đăng',
+                  i18n: true,
                 }
               - {
                   label: 'Nhãn bản nháp',
                   name: 'draft',
                   widget: string,
                   hint: 'Mặc định: Bản nháp, chỉ hiện khi chạy trên máy',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Bố cục: thứ tự và ẩn/hiện các phần'
             name: layout
             widget: object
@@ -2573,6 +2480,8 @@ collections:
                     - { label: 'Dự án', value: projects }
                     - { label: 'Về mình (tóm tắt)', value: me }
                     - { label: 'Về ChiloLab', value: about }
+                  i18n: true
+                i18n: true
               - label: 'Trang Về mình'
                 name: about
                 widget: list
@@ -2591,6 +2500,9 @@ collections:
                     - { label: 'Mình tự làm', value: built }
                     - { label: 'Ngoại ngữ', value: languages }
                     - { label: 'Liên hệ', value: contact }
+                  i18n: true
+                i18n: true
+            i18n: true
           - label: 'Slime (lời chào)'
             name: slime
             widget: object
@@ -2601,55 +2513,65 @@ collections:
                   name: 'alt',
                   widget: string,
                   hint: 'Mặc định: Slime tím có mầm cây trên đầu, linh vật của ChiloLab, đang nói lời chào.',
+                  i18n: true,
                 }
               - {
                   label: 'Lời chào ở trang chủ',
                   name: 'home',
                   widget: string,
                   hint: 'Mặc định: Chào mừng bạn đến ChiloLab!',
+                  i18n: true,
                 }
               - {
                   label: 'Câu ở trang Về mình (cạnh ảnh)',
                   name: 'about',
                   widget: string,
                   hint: 'Mặc định: Đây là Phát, người làm ra mình đó!',
+                  i18n: true,
                 }
               - {
                   label: 'Câu ở trang dự án ({title} là tên dự án)',
                   name: 'project',
                   widget: string,
                   hint: 'Mặc định: Đây là {title} nè!',
+                  i18n: true,
                 }
               - {
                   label: 'Câu ở trang Ghi chép',
                   name: 'notes',
                   widget: string,
                   hint: 'Mặc định: Ghi chép của Phát nè, đọc thử nha.',
+                  i18n: true,
                 }
               - {
                   label: 'Câu ở mỗi bài ghi chép',
                   name: 'note',
                   widget: string,
                   hint: 'Mặc định: Đọc từ từ thôi nha.',
+                  i18n: true,
                 }
               - {
                   label: 'Câu ở trang phiên bản',
                   name: 'versions',
                   widget: string,
                   hint: 'Mặc định: Mỗi bản mới có gì, xem ở đây nè.',
+                  i18n: true,
                 }
               - {
                   label: 'Câu ở trang góp ý',
                   name: 'feedback',
                   widget: string,
                   hint: 'Mặc định: Cứ góp ý thoải mái nha!',
+                  i18n: true,
                 }
               - {
                   label: 'Câu ở trang Quyền riêng tư',
                   name: 'privacy',
                   widget: string,
                   hint: 'Mặc định: Hơi dài, nhưng quan trọng lắm nè.',
+                  i18n: true,
                 }
+            i18n: true
           - label: 'Menu đầu trang và footer'
             name: menu
             widget: object
@@ -2661,1534 +2583,52 @@ collections:
                 summary: '{{fields.label}} → {{fields.href}}'
                 hint: 'Nút đổi ngôn ngữ luôn nằm cuối, tự thêm.'
                 fields:
-                  - { label: 'Chữ hiển thị', name: label, widget: string }
+                  - {
+                      label: 'Chữ hiển thị',
+                      name: label,
+                      widget: string,
+                      i18n: true,
+                    }
                   - label: 'Đường dẫn'
                     name: href
                     widget: string
                     hint: 'Đường dẫn trong site bắt đầu bằng / (bản tiếng Anh: /en/...), hoặc link ngoài https://...'
+                    i18n: true
+                i18n: true
               - label: 'Tiêu đề cột dự án (footer)'
                 name: projectsTitle
                 widget: string
                 hint: 'Cột này tự liệt kê các dự án.'
+                i18n: true
               - label: 'Các cột footer'
                 name: footer
                 widget: list
                 summary: '{{fields.title}}'
                 fields:
-                  - { label: 'Tiêu đề cột', name: title, widget: string }
+                  - {
+                      label: 'Tiêu đề cột',
+                      name: title,
+                      widget: string,
+                      i18n: true,
+                    }
                   - label: 'Link'
                     name: links
                     widget: list
                     summary: '{{fields.label}} → {{fields.href}}'
                     fields:
-                      - { label: 'Chữ hiển thị', name: label, widget: string }
+                      - {
+                          label: 'Chữ hiển thị',
+                          name: label,
+                          widget: string,
+                          i18n: true,
+                        }
                       - label: 'Đường dẫn'
                         name: href
                         widget: string
                         hint: 'Đường dẫn trong site bắt đầu bằng / (bản tiếng Anh: /en/...), hoặc link ngoài https://...'
-      - name: ui_en
-        label: Interface text (EN)
-        file: /src/content/ui/en.yml
-        fields:
-          - { name: locale, widget: hidden, default: en }
-          - label: 'Trang chủ, menu, footer'
-            name: site
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Tiêu đề mục Dự án (trang chủ)',
-                  name: 'projects',
-                  widget: string,
-                  hint: 'Mặc định: Projects',
-                }
-              - {
-                  label: 'Tiêu đề mục Về mình (trang chủ)',
-                  name: 'me',
-                  widget: string,
-                  hint: 'Mặc định: About me',
-                }
-              - {
-                  label: 'Tiêu đề mục Về ChiloLab',
-                  name: 'about',
-                  widget: string,
-                  hint: 'Mặc định: About ChiloLab',
-                }
-              - {
-                  label: 'Nút đổi ngôn ngữ',
-                  name: 'switch',
-                  widget: string,
-                  hint: 'Mặc định: Tiếng Việt',
-                }
-              - {
-                  label: 'Tiêu đề trang chủ (tab trình duyệt, Google)',
-                  name: 'homeTitle',
-                  widget: string,
-                  hint: 'Mặc định: Nguyễn Tấn Phát, BA/QC and software maker',
-                }
-              - {
-                  label: 'Tiêu đề lớn ở hero',
-                  name: 'title',
-                  widget: text,
-                  hint: 'Mặc định: Hi, I’m Phát. I test software for a living, and build my own apps on the side.',
-                }
-              - {
-                  label: 'Đoạn giới thiệu ở hero',
-                  name: 'intro',
-                  widget: text,
-                  hint: 'Mặc định: I’m a BA/QC at WeebPal and an Information Technology graduate from HUFLIT. Here you’ll find two Windows apps I wrote and release myself: a cat that lives right on your desktop, and a tool for checking websites.',
-                }
-              - {
-                  label: 'Mô tả trang chủ cho Google',
-                  name: 'metaDescription',
-                  widget: text,
-                  hint: 'Mặc định: Portfolio of Nguyễn Tấn Phát, BA/QC at WeebPal and Information Technology graduate of HUFLIT. Experience, skills and two self-made Windows apps: Pet Desktop and PageSpeed-Auth-Auditor.',
-                }
-              - {
-                  label: 'Nút "Xem dự án" ở hero',
-                  name: 'explore',
-                  widget: string,
-                  hint: 'Mặc định: See my projects',
-                }
-              - {
-                  label: 'Nút "Về mình" ở hero',
-                  name: 'aboutCta',
-                  widget: string,
-                  hint: 'Mặc định: About me',
-                }
-              - {
-                  label: 'Lời chào của mèo',
-                  name: 'hello',
-                  widget: string,
-                  hint: 'Mặc định: Meow, hello!',
-                }
-              - {
-                  label: 'Nhãn "Công nghệ" ở thẻ dự án',
-                  name: 'stack',
-                  widget: string,
-                  hint: 'Mặc định: Built with',
-                }
-              - {
-                  label: 'Tiêu đề kỹ năng (trang chủ)',
-                  name: 'skillsHeading',
-                  widget: string,
-                  hint: 'Mặc định: What I work with',
-                }
-              - {
-                  label: 'Mô tả ảnh chân dung (alt)',
-                  name: 'portraitAlt',
-                  widget: string,
-                  hint: 'Mặc định: Nguyễn Tấn Phát in a grey jacket, standing in front of a wall of framed photos.',
-                }
-              - {
-                  label: 'Câu dưới tiêu đề Dự án',
-                  name: 'selected',
-                  widget: string,
-                  hint: 'Mặc định: Each project has its own page, a version history and a place for your feedback.',
-                }
-              - {
-                  label: 'Link "Xem dự án" ở thẻ dự án',
-                  name: 'detail',
-                  widget: string,
-                  hint: 'Mặc định: Explore project',
-                }
-              - {
-                  label: 'Link quay lại danh sách dự án',
-                  name: 'back',
-                  widget: string,
-                  hint: 'Mặc định: All projects',
-                }
-              - {
-                  label: 'Đoạn Về ChiloLab',
-                  name: 'aboutText',
-                  widget: text,
-                  hint: 'Mặc định: ChiloLab is my little corner for trying out ideas. The ones that work become real apps, released version by version and improved from what people tell me. Download Pet Desktop to play, see what’s new in each version, or sign in to comment and report bugs.',
-                }
-              - {
-                  label: 'Nhãn ảnh minh họa ý tưởng',
-                  name: 'preview',
-                  widget: string,
-                  hint: 'Mặc định: Concept illustration, not a product screenshot',
-                }
-              - {
-                  label: 'Câu khẩu hiệu ở footer',
-                  name: 'footer',
-                  widget: string,
-                  hint: 'Mặc định: Small ideas, real releases, shaped by feedback.',
-                }
-              - {
-                  label: 'Dòng bản quyền ở footer',
-                  name: 'copyright',
-                  widget: string,
-                  hint: 'Mặc định: © {year} Nguyễn Tấn Phát, ChiloLab',
-                }
-              - {
-                  label: 'Chữ thương hiệu cạnh logo',
-                  name: 'brand',
-                  widget: string,
-                  hint: 'Mặc định: ChiloLab',
-                }
-              - {
-                  label: 'Nút Dùng thử',
-                  name: 'demo',
-                  widget: string,
-                  hint: 'Mặc định: Try it',
-                }
-              - {
-                  label: 'Nút Xem mã nguồn',
-                  name: 'repo',
-                  widget: string,
-                  hint: 'Mặc định: Source code',
-                }
-              - {
-                  label: 'Nút Tải xuống',
-                  name: 'download',
-                  widget: string,
-                  hint: 'Mặc định: Download',
-                }
-          - label: 'Bình luận'
-            name: comments
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Tiêu đề phần bình luận',
-                  name: 'heading',
-                  widget: string,
-                  hint: 'Mặc định: Comments',
-                }
-              - {
-                  label: 'Giới thiệu (trang dự án)',
-                  name: 'introProject',
-                  widget: text,
-                  hint: 'Mặc định: Comments from every version are gathered here. Comments with abusive language are held for review.',
-                }
-              - {
-                  label: 'Giới thiệu (trang phiên bản)',
-                  name: 'introVersion',
-                  widget: text,
-                  hint: 'Mặc định: Comments about this version. Comments with abusive language are held for review.',
-                }
-              - {
-                  label: 'Đang tải',
-                  name: 'loading',
-                  widget: string,
-                  hint: 'Mặc định: Loading comments…',
-                }
-              - {
-                  label: 'Chưa có bình luận',
-                  name: 'empty',
-                  widget: string,
-                  hint: 'Mặc định: No comments yet. Be the first!',
-                }
-              - {
-                  label: 'Lỗi tải bình luận',
-                  name: 'loadFailed',
-                  widget: string,
-                  hint: 'Mặc định: Comments could not be loaded. Please try again later.',
-                }
-              - {
-                  label: 'Nút đăng nhập để bình luận',
-                  name: 'signIn',
-                  widget: string,
-                  hint: 'Mặc định: Sign in to comment',
-                }
-              - {
-                  label: 'Đang bình luận với tên',
-                  name: 'signedInAs',
-                  widget: string,
-                  hint: 'Mặc định: Commenting as',
-                }
-              - {
-                  label: 'Gợi ý trong ô bình luận',
-                  name: 'placeholder',
-                  widget: string,
-                  hint: 'Mặc định: Write a comment…',
-                }
-              - {
-                  label: 'Gợi ý trong ô trả lời',
-                  name: 'replyPlaceholder',
-                  widget: string,
-                  hint: 'Mặc định: Write a reply…',
-                }
-              - {
-                  label: 'Nút Gửi',
-                  name: 'post',
-                  widget: string,
-                  hint: 'Mặc định: Post',
-                }
-              - {
-                  label: 'Nút Hủy',
-                  name: 'cancel',
-                  widget: string,
-                  hint: 'Mặc định: Cancel',
-                }
-              - {
-                  label: 'Nút Lưu',
-                  name: 'save',
-                  widget: string,
-                  hint: 'Mặc định: Save',
-                }
-              - {
-                  label: 'Nút Trả lời',
-                  name: 'reply',
-                  widget: string,
-                  hint: 'Mặc định: Reply',
-                }
-              - {
-                  label: 'Nút Sửa',
-                  name: 'edit',
-                  widget: string,
-                  hint: 'Mặc định: Edit',
-                }
-              - {
-                  label: 'Nút Xóa',
-                  name: 'remove',
-                  widget: string,
-                  hint: 'Mặc định: Delete',
-                }
-              - {
-                  label: 'Hỏi lại trước khi xóa',
-                  name: 'confirmRemove',
-                  widget: string,
-                  hint: 'Mặc định: Delete this comment?',
-                }
-              - {
-                  label: 'Nhãn "đã sửa"',
-                  name: 'edited',
-                  widget: string,
-                  hint: 'Mặc định: edited',
-                }
-              - {
-                  label: 'Bình luận của bạn đang chờ duyệt',
-                  name: 'held',
-                  widget: string,
-                  hint: 'Mặc định: Awaiting review — only you can see this comment.',
-                }
-              - {
-                  label: 'Bình luận đã bị xóa',
-                  name: 'deleted',
-                  widget: string,
-                  hint: 'Mặc định: This comment was deleted.',
-                }
-              - {
-                  label: 'Bình luận bị quản trị viên gỡ',
-                  name: 'removed',
-                  widget: string,
-                  hint: 'Mặc định: This comment was removed by a moderator.',
-                }
-              - {
-                  label: 'Tên người dùng đã xóa tài khoản',
-                  name: 'formerUser',
-                  widget: string,
-                  hint: 'Mặc định: Deleted account',
-                }
-              - {
-                  label: 'Xem thêm phản hồi ({n})',
-                  name: 'showReplies',
-                  widget: string,
-                  hint: 'Mặc định: Show {n} more replies',
-                }
-              - {
-                  label: 'Thu gọn phản hồi',
-                  name: 'hideReplies',
-                  widget: string,
-                  hint: 'Mặc định: Hide replies',
-                }
-              - {
-                  label: 'Trang trước',
-                  name: 'previous',
-                  widget: string,
-                  hint: 'Mặc định: Previous',
-                }
-              - {
-                  label: 'Trang sau',
-                  name: 'next',
-                  widget: string,
-                  hint: 'Mặc định: Next',
-                }
-              - {
-                  label: 'Số trang ({page}/{pages})',
-                  name: 'pageOf',
-                  widget: string,
-                  hint: 'Mặc định: Page {page} of {pages}',
-                }
-              - {
-                  label: 'Tên vùng phân trang (trình đọc màn hình)',
-                  name: 'pagination',
-                  widget: string,
-                  hint: 'Mặc định: Comment pages',
-                }
-              - {
-                  label: 'Số bình luận ({n})',
-                  name: 'count',
-                  widget: string,
-                  hint: 'Mặc định: {n} comments',
-                }
-              - {
-                  label: 'Đang gửi',
-                  name: 'sending',
-                  widget: string,
-                  hint: 'Mặc định: Sending…',
-                }
-              - {
-                  label: 'Lỗi gửi',
-                  name: 'failed',
-                  widget: string,
-                  hint: 'Mặc định: Could not send. Please try again.',
-                }
-              - {
-                  label: 'Gửi quá nhanh',
-                  name: 'rateLimited',
-                  widget: string,
-                  hint: 'Mặc định: You are posting quickly; wait a minute and try again.',
-                }
-              - {
-                  label: 'Bình luận đang đóng',
-                  name: 'closed',
-                  widget: string,
-                  hint: 'Mặc định: New comments are closed for now.',
-                }
-              - {
-                  label: 'Bình luận quá dài ({n})',
-                  name: 'tooLong',
-                  widget: string,
-                  hint: 'Mặc định: That comment is too long; the limit is {n} characters.',
-                }
-              - {
-                  label: 'Quá số bình luận trong giờ',
-                  name: 'hourlyLimit',
-                  widget: string,
-                  hint: 'Mặc định: You have posted a lot in the last hour. Please come back later.',
-                }
-              - {
-                  label: 'Thông báo bình luận bị giữ',
-                  name: 'heldNotice',
-                  widget: string,
-                  hint: 'Mặc định: Your comment is being held for review and will appear once approved.',
-                }
-              - {
-                  label: 'Nhãn phiên bản',
-                  name: 'versionLabel',
-                  widget: string,
-                  hint: 'Mặc định: Version',
-                }
-              - {
-                  label: 'Nhãn trang dự án',
-                  name: 'projectLabel',
-                  widget: string,
-                  hint: 'Mặc định: Project page',
-                }
-              - {
-                  label: 'Huy hiệu Tác giả',
-                  name: 'authorBadge',
-                  widget: string,
-                  hint: 'Mặc định: Author',
-                }
-              - {
-                  label: 'Bình luận người khác chờ duyệt',
-                  name: 'heldOther',
-                  widget: string,
-                  hint: 'Mặc định: Held for review',
-                }
-              - {
-                  label: 'Nút Duyệt',
-                  name: 'approve',
-                  widget: string,
-                  hint: 'Mặc định: Approve',
-                }
-              - {
-                  label: 'Nút Gỡ',
-                  name: 'removeOther',
-                  widget: string,
-                  hint: 'Mặc định: Remove',
-                }
-              - {
-                  label: 'Hỏi lại trước khi gỡ',
-                  name: 'confirmRemoveOther',
-                  widget: string,
-                  hint: "Mặc định: Remove this person's comment?",
-                }
-              - {
-                  label: 'Lý do giữ: ngôn từ thô tục',
-                  name: 'reason_profanity',
-                  widget: string,
-                  hint: 'Mặc định: profanity',
-                }
-              - {
-                  label: 'Lý do giữ: xúc phạm',
-                  name: 'reason_insult',
-                  widget: string,
-                  hint: 'Mặc định: insult',
-                }
-              - {
-                  label: 'Lý do giữ: thù ghét',
-                  name: 'reason_hate',
-                  widget: string,
-                  hint: 'Mặc định: hate',
-                }
-              - {
-                  label: 'Lý do giữ: nội dung tình dục',
-                  name: 'reason_sexual',
-                  widget: string,
-                  hint: 'Mặc định: sexual content',
-                }
-              - {
-                  label: 'Lý do giữ: đe dọa',
-                  name: 'reason_threat',
-                  widget: string,
-                  hint: 'Mặc định: threat',
-                }
-              - {
-                  label: 'Lý do giữ: spam',
-                  name: 'reason_spam',
-                  widget: string,
-                  hint: 'Mặc định: spam',
-                }
-              - {
-                  label: 'Lý do giữ: chứa link',
-                  name: 'reason_link',
-                  widget: string,
-                  hint: 'Mặc định: contains a link',
-                }
-          - label: 'Form góp ý'
-            name: feedback
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Tiêu đề trang góp ý',
-                  name: 'title',
-                  widget: string,
-                  hint: 'Mặc định: Feedback and bug reports',
-                }
-              - {
-                  label: 'Giới thiệu',
-                  name: 'intro',
-                  widget: text,
-                  hint: 'Mặc định: Only the maker of ChiloLab reads what you send here; it is not shown publicly. No account needed.',
-                }
-              - {
-                  label: 'Ghi chú thảo luận công khai',
-                  name: 'publicNote',
-                  widget: string,
-                  hint: 'Mặc định: Want a public discussion? Use the comments on',
-                }
-              - {
-                  label: 'Câu hỏi loại góp ý',
-                  name: 'kind',
-                  widget: string,
-                  hint: 'Mặc định: What would you like to send?',
-                }
-              - label: 'Các loại góp ý'
-                name: 'kinds'
-                widget: object
-                fields:
-                  - {
-                      label: 'Báo lỗi',
-                      name: 'bug',
-                      widget: string,
-                      hint: 'Mặc định: Bug report',
-                    }
-                  - {
-                      label: 'Ý tưởng',
-                      name: 'idea',
-                      widget: string,
-                      hint: 'Mặc định: Suggestion / idea',
-                    }
-                  - {
-                      label: 'Khác',
-                      name: 'other',
-                      widget: string,
-                      hint: 'Mặc định: Other',
-                    }
-              - {
-                  label: 'Nhãn ô tiêu đề',
-                  name: 'summary',
-                  widget: string,
-                  hint: 'Mặc định: Short title',
-                }
-              - {
-                  label: 'Gợi ý ô tiêu đề',
-                  name: 'summaryHint',
-                  widget: string,
-                  hint: 'Mặc định: Example: The cat stops moving after a restart',
-                }
-              - {
-                  label: 'Nhãn ô chi tiết',
-                  name: 'message',
-                  widget: string,
-                  hint: 'Mặc định: Details',
-                }
-              - {
-                  label: 'Gợi ý chi tiết (báo lỗi)',
-                  name: 'messageHintBug',
-                  widget: text,
-                  hint: 'Mặc định: What did you do? What did you expect? What happened instead? Does it happen again?',
-                }
-              - {
-                  label: 'Gợi ý chi tiết (ý tưởng)',
-                  name: 'messageHintIdea',
-                  widget: string,
-                  hint: 'Mặc định: Describe the idea and why it would help you.',
-                }
-              - {
-                  label: 'Nhãn ô phiên bản',
-                  name: 'version',
-                  widget: string,
-                  hint: 'Mặc định: Version you use',
-                }
-              - {
-                  label: 'Lựa chọn "Không rõ"',
-                  name: 'versionUnknown',
-                  widget: string,
-                  hint: 'Mặc định: Not sure / other',
-                }
-              - {
-                  label: 'Nhãn ô Windows',
-                  name: 'os',
-                  widget: string,
-                  hint: 'Mặc định: Windows version (optional)',
-                }
-              - {
-                  label: 'Gợi ý ô Windows',
-                  name: 'osHint',
-                  widget: string,
-                  hint: 'Mặc định: Example: Windows 11 23H2',
-                }
-              - {
-                  label: 'Nhãn ô liên hệ',
-                  name: 'contact',
-                  widget: string,
-                  hint: 'Mặc định: Email or other contact (optional)',
-                }
-              - {
-                  label: 'Gợi ý ô liên hệ',
-                  name: 'contactHint',
-                  widget: string,
-                  hint: 'Mặc định: Only used to follow up on this message.',
-                }
-              - {
-                  label: 'Nút Gửi',
-                  name: 'send',
-                  widget: string,
-                  hint: 'Mặc định: Send',
-                }
-              - {
-                  label: 'Đang gửi',
-                  name: 'sending',
-                  widget: string,
-                  hint: 'Mặc định: Sending…',
-                }
-              - {
-                  label: 'Gửi thành công',
-                  name: 'sent',
-                  widget: string,
-                  hint: 'Mặc định: Thank you! I’ve got your message.',
-                }
-              - {
-                  label: 'Đang xác minh chống spam',
-                  name: 'verifying',
-                  widget: string,
-                  hint: 'Mặc định: Checking for spam, please wait a few seconds and send again.',
-                }
-              - {
-                  label: 'Lỗi gửi',
-                  name: 'failed',
-                  widget: string,
-                  hint: 'Mặc định: Could not send. Check your message and try again.',
-                }
-              - {
-                  label: 'Gửi quá nhanh',
-                  name: 'rateLimited',
-                  widget: string,
-                  hint: 'Mặc định: You are sending quickly; wait a minute and try again.',
-                }
-              - {
-                  label: 'Form đang đóng',
-                  name: 'closed',
-                  widget: string,
-                  hint: 'Mặc định: The feedback form is closed for now. Please check back later.',
-                }
-              - {
-                  label: 'Cần bật JavaScript',
-                  name: 'noscript',
-                  widget: string,
-                  hint: 'Mặc định: JavaScript is needed to send feedback.',
-                }
-              - {
-                  label: 'Nhãn ô ảnh chụp',
-                  name: 'screenshot',
-                  widget: string,
-                  hint: 'Mặc định: Screenshot (optional)',
-                }
-              - {
-                  label: 'Gợi ý ô ảnh chụp',
-                  name: 'screenshotHint',
-                  widget: text,
-                  hint: 'Mặc định: PNG, JPEG or WebP, up to 3 MB. Only the site owner can see it. Please hide any personal details in the picture before sending.',
-                }
-              - {
-                  label: 'Ảnh quá lớn',
-                  name: 'fileTooLarge',
-                  widget: string,
-                  hint: 'Mặc định: The picture is over 3 MB. Please pick a smaller one or crop it.',
-                }
-              - {
-                  label: 'Sai loại ảnh',
-                  name: 'fileType',
-                  widget: string,
-                  hint: 'Mặc định: Only PNG, JPEG or WebP pictures are accepted.',
-                }
-          - label: 'Đăng nhập và tài khoản'
-            name: user
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Tiêu đề trang đăng nhập',
-                  name: 'loginTitle',
-                  widget: string,
-                  hint: 'Mặc định: Sign in',
-                }
-              - {
-                  label: 'Lời chào trang đăng nhập',
-                  name: 'loginHeading',
-                  widget: string,
-                  hint: 'Mặc định: Welcome to ChiloLab',
-                }
-              - {
-                  label: 'Giới thiệu trang đăng nhập',
-                  name: 'loginIntro',
-                  widget: string,
-                  hint: 'Mặc định: Sign in to comment on projects and versions and reply.',
-                }
-              - {
-                  label: 'Nút đăng nhập Google',
-                  name: 'google',
-                  widget: string,
-                  hint: 'Mặc định: Continue with Google',
-                }
-              - {
-                  label: 'Chữ "hoặc"',
-                  name: 'or',
-                  widget: string,
-                  hint: 'Mặc định: or',
-                }
-              - {
-                  label: 'Nhãn ô email',
-                  name: 'emailLabel',
-                  widget: string,
-                  hint: 'Mặc định: Email',
-                }
-              - {
-                  label: 'Gợi ý ô email',
-                  name: 'emailPlaceholder',
-                  widget: string,
-                  hint: 'Mặc định: user@example.com',
-                }
-              - {
-                  label: 'Nút gửi mã',
-                  name: 'sendCode',
-                  widget: string,
-                  hint: 'Mặc định: Email me a sign-in code',
-                }
-              - {
-                  label: 'Đã gửi mã ({email})',
-                  name: 'codeSent',
-                  widget: string,
-                  hint: 'Mặc định: We sent a 6-digit code to {email}. Check your spam folder too.',
-                }
-              - {
-                  label: 'Nhãn ô mã',
-                  name: 'codeLabel',
-                  widget: string,
-                  hint: 'Mặc định: 6-digit code',
-                }
-              - {
-                  label: 'Nút xác nhận mã',
-                  name: 'verify',
-                  widget: string,
-                  hint: 'Mặc định: Sign in',
-                }
-              - {
-                  label: 'Dùng email khác',
-                  name: 'changeEmail',
-                  widget: string,
-                  hint: 'Mặc định: Use another email',
-                }
-              - {
-                  label: 'Gửi lại mã',
-                  name: 'resend',
-                  widget: string,
-                  hint: 'Mặc định: Send a new code',
-                }
-              - {
-                  label: 'Đang gửi',
-                  name: 'sending',
-                  widget: string,
-                  hint: 'Mặc định: Sending…',
-                }
-              - {
-                  label: 'Đang xác minh chống spam',
-                  name: 'verifying',
-                  widget: string,
-                  hint: 'Mặc định: Checking for spam, please wait a few seconds and try again.',
-                }
-              - label: 'Lỗi đăng nhập bằng email'
-                name: 'emailErrors'
-                widget: object
-                fields:
-                  - {
-                      label: 'Email không hợp lệ',
-                      name: 'invalid_email',
-                      widget: string,
-                      hint: 'Mặc định: That email address is not valid.',
-                    }
-                  - {
-                      label: 'Mã sai hoặc hết hạn',
-                      name: 'invalid_code',
-                      widget: string,
-                      hint: 'Mặc định: The code is wrong or has expired.',
-                    }
-                  - {
-                      label: 'Nhập sai quá nhiều lần',
-                      name: 'too_many_attempts',
-                      widget: string,
-                      hint: 'Mặc định: Too many wrong attempts. Request a new code.',
-                    }
-                  - {
-                      label: 'Yêu cầu mã quá nhanh',
-                      name: 'rate_limited',
-                      widget: string,
-                      hint: 'Mặc định: You are requesting codes quickly; wait a minute and try again.',
-                    }
-                  - {
-                      label: 'Không xác minh được chống spam',
-                      name: 'verification_failed',
-                      widget: string,
-                      hint: 'Mặc định: Spam check failed, please try again.',
-                    }
-                  - {
-                      label: 'Chức năng chưa bật',
-                      name: 'unavailable',
-                      widget: string,
-                      hint: 'Mặc định: Email sign-in is not enabled yet.',
-                    }
-                  - {
-                      label: 'Không gửi được email',
-                      name: 'mail_failed',
-                      widget: string,
-                      hint: 'Mặc định: The email could not be sent, please try again later.',
-                    }
-                  - {
-                      label: 'Không nhận tài khoản mới',
-                      name: 'registration_closed',
-                      widget: string,
-                      hint: 'Mặc định: New accounts are not accepted right now; only existing accounts can sign in.',
-                    }
-                  - {
-                      label: 'Tài khoản bị khóa',
-                      name: 'blocked',
-                      widget: string,
-                      hint: 'Mặc định: This account has been blocked.',
-                    }
-              - {
-                  label: 'Ghi chú tài khoản mới',
-                  name: 'newAccount',
-                  widget: string,
-                  hint: 'Mặc định: No account yet? Your first sign-in creates one.',
-                }
-              - {
-                  label: 'Câu đồng ý điều khoản',
-                  name: 'agree',
-                  widget: string,
-                  hint: 'Mặc định: By continuing you accept the',
-                }
-              - {
-                  label: 'Link chính sách quyền riêng tư',
-                  name: 'privacy',
-                  widget: string,
-                  hint: 'Mặc định: Privacy policy',
-                }
-              - {
-                  label: 'Chức năng chưa bật',
-                  name: 'unavailable',
-                  widget: string,
-                  hint: 'Mặc định: Google sign-in is not enabled yet. Please check back later.',
-                }
-              - label: 'Lỗi đăng nhập Google'
-                name: 'errors'
-                widget: object
-                fields:
-                  - {
-                      label: 'Đã hủy đăng nhập',
-                      name: 'cancelled',
-                      widget: string,
-                      hint: 'Mặc định: You cancelled the sign-in.',
-                    }
-                  - {
-                      label: 'Phiên hết hạn',
-                      name: 'expired',
-                      widget: string,
-                      hint: 'Mặc định: The sign-in expired, please try again.',
-                    }
-                  - {
-                      label: 'Nút đăng nhập Google',
-                      name: 'google',
-                      widget: string,
-                      hint: 'Mặc định: Google could not confirm the account, please try again.',
-                    }
-                  - {
-                      label: 'Chức năng chưa bật',
-                      name: 'unavailable',
-                      widget: string,
-                      hint: 'Mặc định: Google sign-in is not enabled yet.',
-                    }
-                  - {
-                      label: 'Không nhận tài khoản mới',
-                      name: 'registration_closed',
-                      widget: string,
-                      hint: 'Mặc định: New accounts are not accepted right now; only existing accounts can sign in.',
-                    }
-                  - {
-                      label: 'Tài khoản bị khóa',
-                      name: 'blocked',
-                      widget: string,
-                      hint: 'Mặc định: This account has been blocked.',
-                    }
-              - {
-                  label: 'Tiêu đề trang tài khoản',
-                  name: 'accountTitle',
-                  widget: string,
-                  hint: 'Mặc định: Account',
-                }
-              - {
-                  label: 'Đang đăng nhập với',
-                  name: 'signedInAs',
-                  widget: string,
-                  hint: 'Mặc định: Signed in as',
-                }
-              - {
-                  label: 'Nhãn tên hiển thị',
-                  name: 'displayName',
-                  widget: string,
-                  hint: 'Mặc định: Display name',
-                }
-              - {
-                  label: 'Gợi ý tên hiển thị',
-                  name: 'displayNameHint',
-                  widget: string,
-                  hint: 'Mặc định: Shown next to your comments (2–40 characters).',
-                }
-              - {
-                  label: 'Nút Lưu',
-                  name: 'save',
-                  widget: string,
-                  hint: 'Mặc định: Save',
-                }
-              - {
-                  label: 'Đã lưu',
-                  name: 'saved',
-                  widget: string,
-                  hint: 'Mặc định: Saved.',
-                }
-              - {
-                  label: 'Nút Đăng xuất',
-                  name: 'signOut',
-                  widget: string,
-                  hint: 'Mặc định: Sign out',
-                }
-              - {
-                  label: 'Link trang quản trị',
-                  name: 'adminLink',
-                  widget: string,
-                  hint: 'Mặc định: Open the admin panel',
-                }
-              - {
-                  label: 'Tiêu đề xóa tài khoản',
-                  name: 'deleteTitle',
-                  widget: string,
-                  hint: 'Mặc định: Delete account',
-                }
-              - {
-                  label: 'Giải thích xóa tài khoản',
-                  name: 'deleteIntro',
-                  widget: text,
-                  hint: 'Mặc định: Deleting your account permanently removes your name, email and the text of all your comments. Comments with replies keep only a "deleted" line.',
-                }
-              - {
-                  label: 'Nút xóa tài khoản',
-                  name: 'deleteButton',
-                  widget: string,
-                  hint: 'Mặc định: Delete my account',
-                }
-              - {
-                  label: 'Hỏi lại trước khi xóa tài khoản',
-                  name: 'deleteConfirm',
-                  widget: string,
-                  hint: 'Mặc định: Permanently delete your account and all your comments?',
-                }
-              - {
-                  label: 'Đã xóa tài khoản',
-                  name: 'deleted',
-                  widget: string,
-                  hint: 'Mặc định: Your account was deleted.',
-                }
-              - {
-                  label: 'Lỗi chung',
-                  name: 'failed',
-                  widget: string,
-                  hint: 'Mặc định: That did not work, please try again.',
-                }
-          - label: 'Email báo bản mới'
-            name: updates
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Link nhận email (trang dự án)',
-                  name: 'projectLink',
-                  widget: string,
-                  hint: 'Mặc định: Email me about new versions',
-                }
-              - {
-                  label: 'Tiêu đề phần email bản mới',
-                  name: 'title',
-                  widget: string,
-                  hint: 'Mặc định: New version emails',
-                }
-              - {
-                  label: 'Giới thiệu',
-                  name: 'intro',
-                  widget: text,
-                  hint: "Mặc định: Choose the projects you want an email about when a new version is released. Emails go to this account's address, in the language of the page you are on when you choose.",
-                }
-              - {
-                  label: 'Ghi chú hủy nhận',
-                  name: 'note',
-                  widget: text,
-                  hint: 'Mặc định: Every email has an unsubscribe link. Unticking a project here also stops them at once.',
-                }
-              - {
-                  label: 'Đã lưu',
-                  name: 'saved',
-                  widget: string,
-                  hint: 'Mặc định: Saved.',
-                }
-              - {
-                  label: 'Lỗi lưu',
-                  name: 'failed',
-                  widget: string,
-                  hint: 'Mặc định: That did not save, please try again.',
-                }
-              - {
-                  label: 'Tiêu đề trang hủy nhận',
-                  name: 'unsubscribeTitle',
-                  widget: string,
-                  hint: 'Mặc định: Stop new version emails',
-                }
-              - {
-                  label: 'Giới thiệu trang hủy nhận',
-                  name: 'unsubscribeIntro',
-                  widget: text,
-                  hint: 'Mặc định: Press the button below to stop getting new version emails for the project in the email you received.',
-                }
-              - {
-                  label: 'Nút hủy nhận',
-                  name: 'unsubscribeButton',
-                  widget: string,
-                  hint: 'Mặc định: Unsubscribe',
-                }
-              - {
-                  label: 'Đã hủy nhận',
-                  name: 'unsubscribed',
-                  widget: text,
-                  hint: 'Mặc định: Done. You will not get new version emails for {project} any more.',
-                }
-              - {
-                  label: 'Link hủy sai',
-                  name: 'unsubscribeInvalid',
-                  widget: string,
-                  hint: 'Mặc định: This unsubscribe link is wrong or has already been used.',
-                }
-              - {
-                  label: 'Link quản lý email',
-                  name: 'manage',
-                  widget: string,
-                  hint: 'Mặc định: Manage new version emails on your account page',
-                }
-          - label: 'Số lượt tải'
-            name: downloads
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Số lượt tải ({n})',
-                  name: 'count',
-                  widget: string,
-                  hint: 'Mặc định: {n} downloads',
-                }
-              - {
-                  label: 'Giải thích nguồn số lượt tải',
-                  name: 'source',
-                  widget: text,
-                  hint: 'Mặc định: Installer and portable downloads from GitHub Releases, updated every minute.',
-                }
-          - label: 'Dải chủ site và nút sửa'
-            name: owner
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Tên dải chủ site',
-                  name: 'mode',
-                  widget: string,
-                  hint: 'Mặc định: Owner mode',
-                }
-              - {
-                  label: 'Ghi chú dải chủ site',
-                  name: 'note',
-                  widget: string,
-                  hint: 'Mặc định: Visitors do not see this bar.',
-                }
-              - {
-                  label: 'Việc chờ xử lý ({held}, {feedback})',
-                  name: 'pending',
-                  widget: string,
-                  hint: 'Mặc định: {held} held comments · {feedback} new feedback',
-                }
-              - {
-                  label: 'Link trang quản trị',
-                  name: 'manage',
-                  widget: string,
-                  hint: 'Mặc định: Open the admin panel',
-                }
-              - {
-                  label: 'Link mở CMS',
-                  name: 'cms',
-                  widget: string,
-                  hint: 'Mặc định: Open the CMS',
-                }
-              - {
-                  label: 'Link sửa trang này',
-                  name: 'editPage',
-                  widget: string,
-                  hint: 'Mặc định: Edit this page',
-                }
-              - {
-                  label: 'Chữ trên nút ✎',
-                  name: 'edit',
-                  widget: string,
-                  hint: 'Mặc định: Edit',
-                }
-          - label: 'Chữ phụ (skip link, 404, ảnh, video)'
-            name: chrome
-            widget: object
-            collapsed: true
-            fields:
-              - label: 'Ảnh chia sẻ link mặc định (Facebook, Zalo…)'
-                name: shareImage
-                widget: image
-                media_folder: /src/assets
-                public_folder: ../../assets
-                hint: 'Ảnh hiện khi chia sẻ link một trang không có ảnh riêng. Nên rộng ít nhất 1200 px.'
-              - {
-                  label: 'Link "Đến nội dung" (bàn phím)',
-                  name: 'skip',
-                  widget: string,
-                  hint: 'Mặc định: Skip to content',
-                }
-              - {
-                  label: 'Tên menu chính (trình đọc màn hình)',
-                  name: 'mainNav',
-                  widget: string,
-                  hint: 'Mặc định: Main navigation',
-                }
-              - {
-                  label: 'Tên RSS ghi chú phiên bản',
-                  name: 'feedTitle',
-                  widget: string,
-                  hint: 'Mặc định: ChiloLab: version notes',
-                }
-              - {
-                  label: 'Mô tả ảnh chia sẻ mặc định (alt)',
-                  name: 'shareAlt',
-                  widget: string,
-                  hint: 'Mặc định: Pet Desktop on a Windows desktop',
-                }
-              - {
-                  label: 'Tiêu đề trang 404',
-                  name: 'notFoundTitle',
-                  widget: string,
-                  hint: 'Mặc định: Page not found',
-                }
-              - {
-                  label: 'Câu chính trang 404',
-                  name: 'notFound',
-                  widget: string,
-                  hint: "Mặc định: This page doesn't exist.",
-                }
-              - {
-                  label: 'Mô tả trang 404',
-                  name: 'notFoundDescription',
-                  widget: string,
-                  hint: 'Mặc định: This page does not exist.',
-                }
-              - {
-                  label: 'Nút về trang chủ (404)',
-                  name: 'notFoundHome',
-                  widget: string,
-                  hint: 'Mặc định: Home in English',
-                }
-              - {
-                  label: 'Tiêu đề thư viện ảnh',
-                  name: 'gallery',
-                  widget: string,
-                  hint: 'Mặc định: In the app',
-                }
-              - {
-                  label: 'Tên khung xem ảnh',
-                  name: 'galleryViewer',
-                  widget: string,
-                  hint: 'Mặc định: Picture viewer',
-                }
-              - {
-                  label: 'Nút ảnh trước',
-                  name: 'galleryPrevious',
-                  widget: string,
-                  hint: 'Mặc định: Previous picture',
-                }
-              - {
-                  label: 'Nút ảnh sau',
-                  name: 'galleryNext',
-                  widget: string,
-                  hint: 'Mặc định: Next picture',
-                }
-              - {
-                  label: 'Nút đóng ảnh',
-                  name: 'galleryClose',
-                  widget: string,
-                  hint: 'Mặc định: Close',
-                }
-              - {
-                  label: 'Tiêu đề cài đặt ({n} bước)',
-                  name: 'install',
-                  widget: string,
-                  hint: 'Mặc định: Install in {n} steps',
-                }
-              - {
-                  label: 'Link "Xem từng bước"',
-                  name: 'installSteps',
-                  widget: string,
-                  hint: 'Mặc định: See each step',
-                }
-              - {
-                  label: 'Tên video ({project})',
-                  name: 'video',
-                  widget: string,
-                  hint: 'Mặc định: {project} introduction video',
-                }
-              - {
-                  label: 'Link mở video',
-                  name: 'openVideo',
-                  widget: string,
-                  hint: 'Mặc định: Open video',
-                }
-          - label: 'Trang phiên bản'
-            name: versions
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Tiêu đề Phiên bản',
-                  name: 'heading',
-                  widget: string,
-                  hint: 'Mặc định: Versions',
-                }
-              - {
-                  label: 'Giới thiệu trang phiên bản',
-                  name: 'intro',
-                  widget: string,
-                  hint: 'Mặc định: What’s new and what’s fixed in each update, written down here.',
-                }
-              - {
-                  label: 'Link Tất cả phiên bản',
-                  name: 'all',
-                  widget: string,
-                  hint: 'Mặc định: All versions',
-                }
-              - {
-                  label: 'Link Xem chi tiết',
-                  name: 'read',
-                  widget: string,
-                  hint: 'Mặc định: Read version details',
-                }
-              - {
-                  label: 'Chưa có phiên bản',
-                  name: 'empty',
-                  widget: text,
-                  hint: 'Mặc định: No version posts yet. I’ll post here when an update comes out.',
-                }
-              - {
-                  label: 'Link về trang sản phẩm',
-                  name: 'back',
-                  widget: string,
-                  hint: 'Mặc định: Back to product',
-                }
-              - {
-                  label: 'Nhãn tài liệu nguồn',
-                  name: 'source',
-                  widget: string,
-                  hint: 'Mặc định: Source documentation',
-                }
-              - {
-                  label: 'Nút tải bản mới nhất',
-                  name: 'downloadLatest',
-                  widget: string,
-                  hint: 'Mặc định: Download the latest version',
-                }
-              - {
-                  label: 'Nút bản Portable',
-                  name: 'portable',
-                  widget: string,
-                  hint: 'Mặc định: Portable build',
-                }
-              - {
-                  label: 'Tiêu đề khung Tải xuống',
-                  name: 'latestHeading',
-                  widget: string,
-                  hint: 'Mặc định: Download',
-                }
-              - {
-                  label: 'Nút tải bộ cài ({project})',
-                  name: 'latestInstaller',
-                  widget: string,
-                  hint: 'Mặc định: Download the latest {project} for Windows',
-                }
-              - {
-                  label: 'Link báo lỗi / góp ý',
-                  name: 'feedback',
-                  widget: string,
-                  hint: 'Mặc định: Report a bug / suggest',
-                }
-              - {
-                  label: 'Link bình luận phiên bản',
-                  name: 'discuss',
-                  widget: string,
-                  hint: 'Mặc định: Comment on this version',
-                }
-              - {
-                  label: 'Link xem có gì mới',
-                  name: 'latestNotes',
-                  widget: string,
-                  hint: 'Mặc định: See what’s new',
-                }
-              - {
-                  label: 'Nhãn ngày phát hành',
-                  name: 'date',
-                  widget: string,
-                  hint: 'Mặc định: Release date',
-                }
-              - {
-                  label: 'Ghi chú bản chưa phát hành',
-                  name: 'pending',
-                  widget: text,
-                  hint: 'Mặc định: These notes describe a development or preview version, not a public release announcement.',
-                }
-              - {
-                  label: 'Trạng thái Đã phát hành',
-                  name: 'released',
-                  widget: string,
-                  hint: 'Mặc định: Released',
-                }
-              - {
-                  label: 'Trạng thái Bản xem trước',
-                  name: 'preview',
-                  widget: string,
-                  hint: 'Mặc định: Preview',
-                }
-              - {
-                  label: 'Trạng thái Đang phát triển',
-                  name: 'development',
-                  widget: string,
-                  hint: 'Mặc định: In development',
-                }
-          - label: 'Ghi chép'
-            name: notes
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Tiêu đề trang Ghi chép',
-                  name: 'heading',
-                  widget: string,
-                  hint: 'Mặc định: Notes',
-                }
-              - {
-                  label: 'Giới thiệu trang Ghi chép',
-                  name: 'intro',
-                  widget: string,
-                  hint: 'Mặc định: Short write-ups of what I learn while building and releasing software on my own.',
-                }
-              - {
-                  label: 'Chưa có bài',
-                  name: 'empty',
-                  widget: string,
-                  hint: 'Mặc định: No notes yet. The first one will appear here once it is written.',
-                }
-              - {
-                  label: 'Link Tất cả ghi chép',
-                  name: 'all',
-                  widget: string,
-                  hint: 'Mặc định: All notes',
-                }
-              - {
-                  label: 'Link Đọc bài',
-                  name: 'read',
-                  widget: string,
-                  hint: 'Mặc định: Read the note',
-                }
-              - {
-                  label: 'Nhãn ngày đăng',
-                  name: 'published',
-                  widget: string,
-                  hint: 'Mặc định: Published',
-                }
-              - {
-                  label: 'Nhãn bản nháp',
-                  name: 'draft',
-                  widget: string,
-                  hint: 'Mặc định: Draft, shown only on a local run',
-                }
-          - label: 'Bố cục: thứ tự và ẩn/hiện các phần'
-            name: layout
-            widget: object
-            collapsed: true
-            fields:
-              - label: 'Trang chủ'
-                name: home
-                widget: list
-                hint: 'Kéo để đổi thứ tự, xóa để ẩn phần đó. Phần đầu trang (hero) phải giữ lại; mỗi phần chỉ một lần.'
-                field:
-                  label: 'Phần'
-                  name: part
-                  widget: select
-                  options:
-                    - { label: 'Đầu trang (hero)', value: hero }
-                    - { label: 'Dự án', value: projects }
-                    - { label: 'Về mình (tóm tắt)', value: me }
-                    - { label: 'Về ChiloLab', value: about }
-              - label: 'Trang Về mình'
-                name: about
-                widget: list
-                hint: 'Kéo để đổi thứ tự, xóa để ẩn phần đó. Phần đầu trang (hero) phải giữ lại; mỗi phần chỉ một lần.'
-                field:
-                  label: 'Phần'
-                  name: part
-                  widget: select
-                  options:
-                    - { label: 'Đầu trang (hero)', value: hero }
-                    - { label: 'Kinh nghiệm', value: experience }
-                    - { label: 'Mình làm việc thế nào', value: how }
-                    - { label: 'Kỹ năng', value: skills }
-                    - { label: 'Nhật ký', value: journey }
-                    - { label: 'Khóa học', value: courses }
-                    - { label: 'Mình tự làm', value: built }
-                    - { label: 'Ngoại ngữ', value: languages }
-                    - { label: 'Liên hệ', value: contact }
-          - label: 'Slime (lời chào)'
-            name: slime
-            widget: object
-            collapsed: true
-            fields:
-              - {
-                  label: 'Mô tả slime (alt, trang chủ)',
-                  name: 'alt',
-                  widget: string,
-                  hint: "Mặc định: A lilac slime with a sprout on its head, ChiloLab's mascot, saying hello.",
-                }
-              - {
-                  label: 'Lời chào ở trang chủ',
-                  name: 'home',
-                  widget: string,
-                  hint: 'Mặc định: Welcome to ChiloLab!',
-                }
-              - {
-                  label: 'Câu ở trang Về mình (cạnh ảnh)',
-                  name: 'about',
-                  widget: string,
-                  hint: 'Mặc định: This is Phát, who made me!',
-                }
-              - {
-                  label: 'Câu ở trang dự án ({title} là tên dự án)',
-                  name: 'project',
-                  widget: string,
-                  hint: 'Mặc định: This is {title}!',
-                }
-              - {
-                  label: 'Câu ở trang Ghi chép',
-                  name: 'notes',
-                  widget: string,
-                  hint: "Mặc định: Phát's notes. Have a read!",
-                }
-              - {
-                  label: 'Câu ở mỗi bài ghi chép',
-                  name: 'note',
-                  widget: string,
-                  hint: 'Mặc định: Take your time reading.',
-                }
-              - {
-                  label: 'Câu ở trang phiên bản',
-                  name: 'versions',
-                  widget: string,
-                  hint: "Mặc định: Here's what each version changed.",
-                }
-              - {
-                  label: 'Câu ở trang góp ý',
-                  name: 'feedback',
-                  widget: string,
-                  hint: 'Mặc định: Feel free to say anything!',
-                }
-              - {
-                  label: 'Câu ở trang Quyền riêng tư',
-                  name: 'privacy',
-                  widget: string,
-                  hint: 'Mặc định: A bit long, but it matters.',
-                }
-          - label: 'Menu đầu trang và footer'
-            name: menu
-            widget: object
-            collapsed: true
-            fields:
-              - label: 'Menu đầu trang'
-                name: header
-                widget: list
-                summary: '{{fields.label}} → {{fields.href}}'
-                hint: 'Nút đổi ngôn ngữ luôn nằm cuối, tự thêm.'
-                fields:
-                  - { label: 'Chữ hiển thị', name: label, widget: string }
-                  - label: 'Đường dẫn'
-                    name: href
-                    widget: string
-                    hint: 'Đường dẫn trong site bắt đầu bằng / (bản tiếng Anh: /en/...), hoặc link ngoài https://...'
-              - label: 'Tiêu đề cột dự án (footer)'
-                name: projectsTitle
-                widget: string
-                hint: 'Cột này tự liệt kê các dự án.'
-              - label: 'Các cột footer'
-                name: footer
-                widget: list
-                summary: '{{fields.title}}'
-                fields:
-                  - { label: 'Tiêu đề cột', name: title, widget: string }
-                  - label: 'Link'
-                    name: links
-                    widget: list
-                    summary: '{{fields.label}} → {{fields.href}}'
-                    fields:
-                      - { label: 'Chữ hiển thị', name: label, widget: string }
-                      - label: 'Đường dẫn'
-                        name: href
-                        widget: string
-                        hint: 'Đường dẫn trong site bắt đầu bằng / (bản tiếng Anh: /en/...), hoặc link ngoài https://...'
+                        i18n: true
+                    i18n: true
+                i18n: true
+            i18n: true
+        i18n: true
+    i18n: true

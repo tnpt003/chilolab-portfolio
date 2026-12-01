@@ -2014,6 +2014,23 @@ a:has(> .icon),
 .owner-bar-note {
   margin-right: auto;
 }
+.owner-bar-deploy:empty {
+  display: none;
+}
+.owner-bar-reload {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid #1b1400;
+  border-radius: 6px;
+  background: transparent;
+  color: #1b1400;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.owner-bar-reload[hidden] {
+  display: none;
+}
+.owner-bar-reload:focus-visible,
 .owner-bar a:focus-visible {
   outline: 3px solid #184b58;
   outline-offset: 2px;

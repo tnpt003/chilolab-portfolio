@@ -483,6 +483,11 @@ const ui = defineCollection({
         cms: line,
         editPage: line,
         edit: line,
+        /** Deploy status after a CMS save; {minutes} since the commit. */
+        deployBuilding: line,
+        deployDone: line,
+        deployReload: line,
+        deploySlow: line,
       }),
       // Small interface text: skip link, 404, gallery, install steps, video.
       chrome: z.object({

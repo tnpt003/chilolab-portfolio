@@ -185,6 +185,10 @@ owner:
   cms: Open the CMS
   editPage: Edit this page
   edit: Edit
+  deployBuilding: 'Building the new version ({minutes} min)…'
+  deployDone: The new version is live.
+  deployReload: Reload the page
+  deploySlow: 'The build has taken over {minutes} min and may have failed. Check Workers Builds on Cloudflare.'
 chrome:
   shareImage: ../../assets/pet-battle-hub.png
   skip: Skip to content

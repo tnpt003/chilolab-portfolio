@@ -18,10 +18,24 @@ Cần trình duyệt Chromium (Chrome, Edge). Firefox/Safari không hỗ trợ c
 
 Sau khi đổi `config.yml` hoặc pull thay đổi mới, tải lại trang CMS.
 
+## Hai ngôn ngữ trong một mục
+
+Từ 2026-12-01, mỗi mục (một phiên bản, một dự án, một ghi chép, trang Về mình, chữ giao diện, quyền riêng tư) chứa cả tiếng Việt và tiếng Anh, thay vì hai collection (VI) và (EN) riêng. File vẫn nằm đúng chỗ cũ (`src/content/<loại>/vi/...` và `.../en/...`); CMS dùng chế độ i18n của Sveltia (`i18n` trong `config.yml`).
+
+- Mở một mục là thấy tiếng Việt; chọn **English** ở đầu trình soạn (hoặc bật hiện hai ngôn ngữ cạnh nhau) để sửa bản tiếng Anh. Save lưu cả hai file trong một commit.
+- Trường dùng chung (`i18n: duplicate`): trạng thái, thứ tự, nháp, ngày phát hành, link nguồn và link tải, slug, ảnh minh họa dự án, ngày đăng ghi chép, điểm và năm TOEIC, ngày cập nhật quyền riêng tư. Chỉ nhập ở tiếng Việt; bản tiếng Anh tự nhận cùng giá trị và không sửa được ở đó, nên hai bên không còn lệch nhau.
+- Trường cần dịch (`i18n: true`): mọi chữ hiển thị, các danh sách (kỹ năng, hành trình, menu, bước cài đặt…) và link menu (bản tiếng Anh dùng `/en/...`). Sửa chữ tiếng Việt thì nhớ sửa bản tiếng Anh tương ứng.
+- Trường `locale` ẩn, tự điền `vi` hoặc `en` theo ngôn ngữ.
+- Thêm trường mới vào `config.yml`: chữ thì đặt `i18n: true`; giá trị phải giống nhau ở hai ngôn ngữ thì đặt `i18n: duplicate`. Trong một danh sách (`list`), mọi trường con dùng `i18n: true`.
+
+### Dịch máy (tùy chọn)
+
+Bên cạnh ô chữ ở bản tiếng Anh có nút dịch từ tiếng Việt. Sveltia hỗ trợ Google Cloud Translation (miễn phí 500.000 ký tự/tháng) và một số mô hình AI (Anthropic, OpenAI, Google Gemini, Mistral…); không còn hỗ trợ DeepL. API key nhập trong CMS (menu tài khoản → Settings, hoặc khi bấm dịch lần đầu) và chỉ lưu trong trình duyệt đó, không vào mã nguồn hay repo. Bản dịch máy luôn cần đọc lại trước khi Save. Chọn dịch vụ có thể phát sinh phí là quyết định của chủ site.
+
 ## Đăng phiên bản mới cho Pet Desktop
 
-1. Mở **Pet Desktop — Phiên bản (VI)** → New. Điền phiên bản (ví dụ `1.5.1`), tiêu đề, tóm tắt, trạng thái, thứ tự (`151`) và nội dung.
-2. Mở **Pet Desktop — Versions (EN)** và tạo bản dịch cùng phiên bản. Giữ trạng thái, thứ tự và ngày phát hành giống hệt bản tiếng Việt. Build sẽ báo lỗi nếu thiếu bản dịch hoặc dữ liệu lệch nhau.
+1. Mở **Pet Desktop — Phiên bản** → New. Điền phiên bản (ví dụ `1.5.1`), tiêu đề, tóm tắt, trạng thái, thứ tự (`151`) và nội dung bằng tiếng Việt.
+2. Chuyển sang **English** trong cùng mục và dịch tiêu đề, tóm tắt, nội dung. Phiên bản, trạng thái, thứ tự, ngày phát hành và link tự chép từ bản tiếng Việt. Build vẫn báo lỗi nếu thiếu bản dịch.
 3. Khi bản đã thật sự lên GitHub Releases: chọn **Đã phát hành**, nhập ngày phát hành thật, link Setup.exe và Portable theo đúng tag, ví dụ:
    - `https://github.com/tnpt003/Pet-Computer/releases/download/v1.5.2/PetComputer-win-Setup.exe`
    - `https://github.com/tnpt003/Pet-Computer/releases/download/v1.5.2/PetComputer-win-Portable.zip`
@@ -31,31 +45,31 @@ Chưa muốn công khai thì bật **Nháp**. Muốn viết trước về bản 
 
 ## Sửa trang dự án
 
-Collection **Dự án (VI)** và **Projects (EN)** sửa mô tả, ảnh, video và nội dung `/pet-desktop`. Ảnh tải lên được lưu vào `src/assets/`. Tạo dự án mới vẫn làm bằng file (xem [EDITING.md](EDITING.md)) vì cần thêm loại minh họa trong code.
+Collection **Dự án** (hai ngôn ngữ trong một mục) sửa mô tả, ảnh, video và nội dung `/pet-desktop`. Ảnh tải lên được lưu vào `src/assets/`. Tạo dự án mới vẫn làm bằng file (xem [EDITING.md](EDITING.md)) vì cần thêm loại minh họa trong code.
 
 ## Sửa trang Về mình
 
-Collection **Về mình / About** có hai form: **Về mình (VI)** và **About (EN)**. Mọi chữ trên trang `/about` (lời chào, kinh nghiệm, cách làm việc, kỹ năng, hành trình, khóa học, ngoại ngữ, liên hệ) và đoạn giới thiệu ngắn ở trang chủ đều nằm ở đây; file thật là `src/content/profile/vi.yml` và `en.yml`.
+Collection **Về mình / About** có một form chứa cả hai ngôn ngữ. Mọi chữ trên trang `/about` (lời chào, kinh nghiệm, cách làm việc, kỹ năng, hành trình, khóa học, ngoại ngữ, liên hệ) và đoạn giới thiệu ngắn ở trang chủ đều nằm ở đây; file thật là `src/content/profile/vi.yml` và `en.yml`.
 
-- Sửa cả hai form để hai ngôn ngữ nói cùng một điều.
-- Điểm và năm TOEIC phải giống hệt ở hai bản; build báo lỗi nếu khác. Ảnh chứng chỉ (đã che thông tin cá nhân) vẫn đặt bằng file, xem `src/assets/certificates/README.md`.
+- Sửa cả hai ngôn ngữ để chúng nói cùng một điều.
+- Điểm và năm TOEIC chỉ nhập ở tiếng Việt và tự chép sang tiếng Anh; build vẫn báo lỗi nếu hai file khác nhau. Ảnh chứng chỉ (đã che thông tin cá nhân) vẫn đặt bằng file, xem `src/assets/certificates/README.md`.
 - Mốc phát hành Pet Desktop trong hành trình tự lấy từ ghi chú phiên bản, không thêm tay.
 - Không ghi tên khách hàng (NDA) và không ghi ngày học khóa Athena.
 
 ## Sửa chữ giao diện (trang chủ, menu, footer, bình luận, góp ý)
 
-Collection **Chữ giao diện** có hai form **Chữ giao diện (VI)** và **Interface text (EN)**, mỗi form chia nhóm: Trang chủ, menu, footer · Bình luận · Form góp ý · Đăng nhập & tài khoản · Email báo bản mới, hủy nhận · Số lượt tải. File thật là `src/content/ui/vi.yml` và `en.yml`.
+Collection **Chữ giao diện** có một form chứa cả hai ngôn ngữ, chia nhóm: Trang chủ, menu, footer · Bình luận · Form góp ý · Đăng nhập & tài khoản · Email báo bản mới, hủy nhận · Số lượt tải. File thật là `src/content/ui/vi.yml` và `en.yml`.
 
 - Mỗi ô có gợi ý "VD (VI): …" là câu tiếng Việt lúc chuyển sang CMS, để biết ô đó hiện ở đâu.
 - Giữ nguyên các chỗ trong ngoặc nhọn như `{n}`, `{email}`, `{page}`: web thay chúng bằng số hoặc email thật. Build báo lỗi nếu bản VI và EN khác nhau ở các chỗ này, hoặc nếu một ô bị để trống.
 
 ## Sửa trang Quyền riêng tư (/privacy)
 
-Collection **Quyền riêng tư / Privacy** có bốn form, mỗi ngôn ngữ hai phần. File thật nằm ở `src/content/privacy/<vi|en>/`.
+Collection **Quyền riêng tư / Privacy** có hai form (Website, Ứng dụng Desktop Pet), mỗi form chứa cả hai ngôn ngữ. File thật nằm ở `src/content/privacy/<vi|en>/`.
 
 - **Website** (`site.md`): tiêu đề, mô tả cho Google, đoạn mở đầu, ngày cập nhật và phần nói về dữ liệu website lưu.
 - **Ứng dụng Desktop Pet** (`app.md`): hiện thành một mục có neo `#desktop-pet`, nơi EULA.txt của app trỏ tới. Phần này phải nói đúng như EULA của bản app đang phát hành; sửa một bên thì sửa cả bên kia.
-- Có thay đổi thì đổi **Ngày cập nhật** ở cả VI và EN cho giống nhau; build báo lỗi nếu khác.
+- Có thay đổi thì đổi **Ngày cập nhật** ở tiếng Việt; bản tiếng Anh tự nhận cùng ngày.
 - Website sắp thu thập loại dữ liệu mới thì cập nhật trang này **trước** khi bật tính năng (docs/DATA-ROADMAP.md). Bản nháp cho phần báo lỗi app nằm ở docs/CRASH-REPORTS.md, chỉ dán vào khi app thật sự có tính năng đó.
 
 ## Dùng CMS online bằng tài khoản owner (Gmail)
@@ -72,7 +86,7 @@ Dùng hằng ngày:
 
 1. Đăng nhập tại `/user/login` bằng Gmail owner (hoặc mã email).
 2. Mở `https://chilolab.com/admin`: CMS tự đăng nhập. `public/admin/boot.js` lấy token từ `/api/cms/token` (chỉ trả cho phiên owner), lưu vào `localStorage["sveltia-cms.user"]` rồi mới nạp Sveltia. Nếu bước này lỗi, trang vẫn hiện nút **Sign In with GitHub** như cũ: cửa sổ nhỏ mở `/api/cms/auth`, kiểm tra phiên owner và trả token; không có trang đăng nhập GitHub nào.
-3. Soạn và Save: mỗi lần Save là một commit lên `main`, Workers Builds build lại website.
+3. Soạn và Save: mỗi lần Save là một commit lên `main`, Workers Builds build lại website (thường 1–3 phút). Trong lúc đó, dải vàng của owner trên website hiện **Đang build bản mới (n phút)…**, rồi **Bản mới đã lên site** kèm nút **Tải lại trang**. Quá 15 phút mà chưa xong thì dải vàng báo có thể bị lỗi: xem Workers Builds trong Cloudflare dashboard. Cách hoạt động: lúc build, site ghi commit của mình vào `/build.json`; `/api/cms/deploy` (chỉ owner) so commit đó với commit mới nhất trên `main` bằng `CMS_GITHUB_TOKEN`.
 
 Trình soạn: mỗi mục mở ra dạng một trang form (không chia đôi). Nút **Xem trước** cạnh **Save** thay form bằng bản xem trước dùng CSS thật của site, gồm cả thay đổi chưa lưu; bấm **Quay lại sửa** để về form. Dự án, ghi chú phiên bản và quyền riêng tư có template giống trang public (`public/admin/editor.js`); các mục khác dùng preview mặc định của Sveltia. Nếu tắt **Show Preview** trong menu ⋮, nút Xem trước ẩn đi và trình soạn trở về bố cục gốc của Sveltia.
 

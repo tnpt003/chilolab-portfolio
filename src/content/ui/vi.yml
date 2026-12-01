@@ -185,6 +185,10 @@ owner:
   cms: Mở CMS
   editPage: Sửa trang này
   edit: Sửa
+  deployBuilding: 'Đang build bản mới ({minutes} phút)…'
+  deployDone: Bản mới đã lên site.
+  deployReload: Tải lại trang
+  deploySlow: 'Build đã quá {minutes} phút, có thể bị lỗi. Xem Workers Builds trên Cloudflare.'
 chrome:
   shareImage: ../../assets/pet-battle-hub.png
   skip: Đến nội dung

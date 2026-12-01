@@ -1,6 +1,6 @@
 import { devIdentity } from './access';
 import { auth } from './auth';
-import { cmsAuth, cmsPage, cmsToken } from './cms';
+import { cmsAuth, cmsDeploy, cmsPage, cmsToken } from './cms';
 import { comments } from './comments';
 import { addCrashReport } from './crashes';
 import {
@@ -228,6 +228,8 @@ export default {
       return cmsAuth(request, env);
     if (path === '/api/cms/token' && request.method === 'GET')
       return cmsToken(request, env);
+    if (path === '/api/cms/deploy' && request.method === 'GET')
+      return cmsDeploy(request, env);
 
     // Answered before the same-origin check: the desktop app has no Origin,
     // and mail apps post one-click unsubscribes from their own servers.

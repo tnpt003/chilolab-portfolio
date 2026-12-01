@@ -95,3 +95,64 @@ test('/api/cms/auth: the popup carries the token for the owner only', async () =
   assert.ok(nonce, csp);
   assert.match(html, new RegExp(`<script nonce="${nonce}">`));
 });
+
+test('/api/cms/deploy: owner only, compares the live build with main', async () => {
+  const { t, member, owner } = await people();
+  assert.equal((await t.call('/api/cms/deploy')).status, 403);
+  assert.equal(
+    (await t.call('/api/cms/deploy', { cookie: member })).status,
+    403,
+  );
+  assert.equal(
+    (
+      await t.call('/api/cms/deploy', {
+        cookie: owner,
+        headers: { 'Sec-Fetch-Site': 'cross-site' },
+      })
+    ).status,
+    403,
+  );
+
+  t.env.ASSETS.fetch = async () => Response.json({ commit: 'aaa111' });
+  const stubbed = globalThis.fetch;
+  let auth = '';
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    auth = new Headers(init?.headers).get('Authorization') ?? '';
+    assert.equal(
+      String(input),
+      'https://api.github.com/repos/tnpt003/chilolab-portfolio/commits/main',
+    );
+    return Response.json({
+      sha: 'bbb222',
+      commit: {
+        message: 'Update Dự án “pet-desktop”\n\nbody',
+        committer: { date: '2026-12-01T10:00:00Z' },
+      },
+    });
+  }) as typeof fetch;
+  try {
+    const response = await t.call('/api/cms/deploy', { cookie: owner });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      live: 'aaa111',
+      latest: {
+        sha: 'bbb222',
+        message: 'Update Dự án “pet-desktop”',
+        date: '2026-12-01T10:00:00Z',
+      },
+    });
+    assert.equal(auth, `Bearer ${SECRET}`);
+  } finally {
+    globalThis.fetch = stubbed;
+  }
+});
+
+test('/api/cms/deploy: GitHub unreachable gives no latest commit, not an error', async () => {
+  const { t, owner } = await people();
+  const response = await t.call('/api/cms/deploy', { cookie: owner });
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as { latest: unknown };
+  assert.equal(body.latest, null);
+  const text = JSON.stringify(body);
+  assert.ok(!text.includes(SECRET));
+});
