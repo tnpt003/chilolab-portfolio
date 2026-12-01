@@ -677,7 +677,7 @@ a:has(> .icon),
 }
 .pet-polaroid {
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   bottom: 0;
   left: -3rem;
   width: 200px;
