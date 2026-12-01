@@ -26,6 +26,7 @@ import { downloadStats } from './github';
 import { notifyFeedback } from './mail';
 import { manage } from './manage';
 import { scheduled } from './maintenance';
+import { page } from './locale';
 import { media } from './media';
 import { subscriptions } from './releases';
 import { human } from './turnstile';
@@ -278,7 +279,7 @@ export default {
       return json({ error: 'server_error' }, 500);
     }
     if (path.startsWith('/api/')) return json({ error: 'not_found' }, 404);
-    return env.ASSETS.fetch(request);
+    return page(request, env);
   },
   // Daily upkeep: cleanup, plus a weekly backup (worker/maintenance.ts).
   scheduled(controller, env, ctx) {

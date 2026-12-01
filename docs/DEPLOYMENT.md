@@ -20,6 +20,8 @@ Workers Builds (dashboard → chilolab-portfolio → Settings → Build):
 
 Thử cấu hình Worker trên máy, không cần đăng nhập: `npm run build` rồi `npx wrangler dev`. Deploy tay (`npx wrangler deploy`) cần `wrangler login` với tài khoản Cloudflare của chủ sở hữu.
 
+Ngôn ngữ theo vùng (`worker/locale.ts`): Worker chạy trước mọi trang (trừ `/_astro/*`). Khách vào từ ngoài site (gõ địa chỉ, Google, link chia sẻ) mà trang đang ở ngôn ngữ khác thì được chuyển 302 sang cùng trang ở ngôn ngữ của mình: Việt Nam (`request.cf.country = VN`) → tiếng Việt, nơi khác → tiếng Anh. Khi khách đi lại trong site (kể cả bấm nút đổi ngôn ngữ), cookie `chilolab_lang` (1 năm) ghi nhớ ngôn ngữ đang xem và thắng phỏng đoán theo quốc gia. Bot tìm kiếm và trình xem trước link không bị chuyển, nên cả hai ngôn ngữ vẫn được Google lập chỉ mục (trang có hreflang). Trang chưa có bản dịch (ví dụ nháp) thì không chuyển. Mỗi lượt xem trang giờ tính một request Worker (gói miễn phí: 100.000/ngày).
+
 Canonical và sitemap nhắm domain đích https://chilolab.com; URL workers.dev không phải production canonical.
 
 ## Sau khi mua domain ở Porkbun

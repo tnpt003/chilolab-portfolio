@@ -1,6 +1,7 @@
 // Cloudflare Worker for ChiloLab. Pages are answered from ./dist (including
-// _headers and _redirects); worker/index.ts only runs for /api/*, /admin/manage*, /manage*
-// and the /user redirects. Setup steps: docs/DATABASE.md.
+// _headers and _redirects); worker/index.ts runs first for every page (language
+// choice, worker/locale.ts) and handles /api/*, /admin, /manage* and /user.
+// Setup steps: docs/DATABASE.md.
 {
   "name": "chilolab-portfolio",
   "main": "worker/index.ts",
@@ -16,21 +17,11 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash",
-    "run_worker_first": [
-      "/api/*",
-      // Videos need byte ranges to seek and replay (worker/media.ts).
-      "/media/*",
-      // Sveltia CMS: owner session only (worker/cms.ts).
-      "/admin",
-      "/admin/index.html",
-      "/admin/config.yml",
-      "/admin/manage",
-      "/admin/manage/*",
-      "/manage",
-      "/manage/*",
-      "/user",
-      "/en/user",
-    ],
+    // The Worker answers every page so it can pick the visitor's language
+    // (worker/locale.ts); it also guards /api/*, /media/* (byte ranges), the
+    // CMS at /admin, /admin/manage and the /user redirects. Hashed build
+    // files skip it.
+    "run_worker_first": ["/*", "!/_astro/*", "!/favicon.svg"],
   },
   "d1_databases": [
     {

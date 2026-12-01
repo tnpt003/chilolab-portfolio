@@ -5,7 +5,7 @@ title: Privacy policy
 description: What ChiloLab and the Desktop Pet app collect, why, where it is stored and how to delete it.
 lead: ChiloLab is the personal website of Nguyễn Tấn Phát. This page describes exactly what the website stores, and how the Desktop Pet app handles data.
 updatedLabel: 'Last updated:'
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 ## What is stored
@@ -19,7 +19,7 @@ updated: 2026-11-26
 
 ## Cookies
 
-Cookies are used only to keep you signed in: a session cookie (30 days) once you sign in and a temporary cookie (10 minutes) during Google sign-in. There are no advertising or tracking cookies.
+Cookies keep you signed in: a session cookie (30 days) once you sign in and a temporary cookie (10 minutes) during Google sign-in. When you browse in Vietnamese or English, a language cookie (1 year) remembers that language so the site opens in it next time; it holds only `vi` or `en`. There are no advertising or tracking cookies.
 
 ## Automatic moderation
 
@@ -31,7 +31,7 @@ Comment text is checked automatically (a word list and an AI model on Cloudflare
 - **Google:** confirms your identity when you choose “Continue with Google”.
 - **Resend:** delivers the email with your sign-in code to the address you enter, and new version emails if you signed up for them.
 
-IP addresses are used briefly to limit how often you can post and to stop spam; ChiloLab does not store IP addresses in its database.
+IP addresses are used briefly to limit how often you can post and to stop spam. When you first open the site, Cloudflare tells it which country you are in (estimated from your IP address) so it shows Vietnamese in Vietnam and English elsewhere; this is not stored. ChiloLab does not store IP addresses in its database.
 
 ## Retention and deletion
 
