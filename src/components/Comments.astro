@@ -1,6 +1,7 @@
 ---
-import { userPath } from '../lib/community';
+import { feedbackPath, userPath } from '../lib/community';
 import { getUi, pathFor, type Locale } from '../lib/content';
+import { field, uiFile } from '../lib/edit';
 interface Props {
   locale: Locale;
   project: string;
@@ -8,7 +9,9 @@ interface Props {
   version?: string;
 }
 const { locale, project, version } = Astro.props;
-const t = (await getUi(locale)).comments;
+const ui = await getUi(locale);
+const t = ui.comments;
+const file = uiFile(locale);
 ---
 
 <section
@@ -23,22 +26,55 @@ const t = (await getUi(locale)).comments;
   data-version-base={pathFor(locale, `${project}/versions/`)}
   data-copy={JSON.stringify(t)}
 >
-  <div class="comments-head">
-    <h2 id="comments-heading" tabindex="-1">
-      {t.heading}
-    </h2>
-    <span class="comments-count" data-count></span>
+  <div class="comments-main">
+    <div class="comments-head">
+      <h2 id="comments-heading" tabindex="-1">
+        {t.heading}
+      </h2>
+      <span class="comments-count" data-count></span>
+    </div>
+    <p class="comments-intro">{version ? t.introVersion : t.introProject}</p>
+    <div data-composer></div>
+    <p class="comments-state" data-state role="status">
+      {t.loading}
+    </p>
+    <ol class="comment-list" data-list></ol>
+    <nav
+      class="comment-pages"
+      data-pages
+      aria-label={t.pagination}
+      hidden
+    ></nav>
+    <noscript>
+      <p class="comments-intro">{t.loadFailed}</p>
+    </noscript>
   </div>
-  <p class="comments-intro">{version ? t.introVersion : t.introProject}</p>
-  <div data-composer></div>
-  <p class="comments-state" data-state role="status">
-    {t.loading}
-  </p>
-  <ol class="comment-list" data-list></ol>
-  <nav class="comment-pages" data-pages aria-label={t.pagination} hidden></nav>
-  <noscript>
-    <p class="comments-intro">{t.loadFailed}</p>
-  </noscript>
+  {/* Beside the thread on wide screens: the private ways to reach the
+      maker, so the column to the right of the comments is not left empty. */}
+  <aside class="comments-aside" aria-labelledby="comments-aside-heading">
+    <h3 id="comments-aside-heading" {...field(file, 'comments.asideTitle')}>
+      {t.asideTitle}
+    </h3>
+    <p {...field(file, 'comments.asideText')}>{t.asideText}</p>
+    <ul>
+      <li>
+        <a
+          href={feedbackPath(locale, project)}
+          {...field(file, 'versions.feedback')}
+        >
+          {ui.versions.feedback}
+        </a>
+      </li>
+      <li>
+        <a
+          href={`${userPath(locale, 'account')}#updates`}
+          {...field(file, 'updates.projectLink')}
+        >
+          {ui.updates.projectLink}
+        </a>
+      </li>
+    </ul>
+  </aside>
 </section>
 
 <script>
@@ -401,7 +437,9 @@ const t = (await getUi(locale)).comments;
           return load();
         }
         count.textContent = data.total
-          ? fill(copy.count, { n: data.total })
+          ? fill(data.total === 1 ? copy.countOne : copy.count, {
+              n: data.total,
+            })
           : '';
         list.replaceChildren(
           ...data.comments.map((thread) => {

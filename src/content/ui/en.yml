@@ -58,6 +58,7 @@ comments:
   pageOf: Page {page} of {pages}
   pagination: Comment pages
   count: '{n} comments'
+  countOne: '{n} comment'
   sending: Sending…
   failed: Could not send. Please try again.
   rateLimited: You are posting quickly; wait a minute and try again.
@@ -79,6 +80,8 @@ comments:
   reason_threat: threat
   reason_spam: spam
   reason_link: contains a link
+  asideTitle: Rather say it privately?
+  asideText: Bug reports and ideas sent through the feedback form are read only by me and never shown here. No account needed.
 feedback:
   title: Feedback and bug reports
   intro: Only the maker of ChiloLab reads what you send here; it is not shown publicly. No account needed.

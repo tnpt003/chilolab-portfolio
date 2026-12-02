@@ -439,6 +439,8 @@ const ui = defineCollection({
         pageOf: line,
         pagination: line,
         count: line,
+        /** The count when there is exactly one comment. */
+        countOne: line,
         sending: line,
         failed: line,
         rateLimited: line,
@@ -460,6 +462,9 @@ const ui = defineCollection({
         reason_threat: line,
         reason_spam: line,
         reason_link: line,
+        /** Box beside the comments: feedback form and new version emails. */
+        asideTitle: line,
+        asideText: line,
       }),
       feedback: z.object({
         title: line,

@@ -1292,6 +1292,13 @@ collections:
                   i18n: true,
                 }
               - {
+                  label: 'Số bình luận khi chỉ có 1 ({n})',
+                  name: 'countOne',
+                  widget: string,
+                  hint: 'Mặc định: {n} bình luận',
+                  i18n: true,
+                }
+              - {
                   label: 'Đang gửi',
                   name: 'sending',
                   widget: string,
@@ -1436,6 +1443,20 @@ collections:
                   name: 'reason_link',
                   widget: string,
                   hint: 'Mặc định: có đường link',
+                  i18n: true,
+                }
+              - {
+                  label: 'Khung cạnh bình luận: tiêu đề',
+                  name: 'asideTitle',
+                  widget: string,
+                  hint: 'Mặc định: Muốn nói riêng với mình?',
+                  i18n: true,
+                }
+              - {
+                  label: 'Khung cạnh bình luận: lời dẫn',
+                  name: 'asideText',
+                  widget: text,
+                  hint: 'Mặc định: Báo lỗi hay góp ý gửi qua form chỉ mình đọc, không hiện ở đây. Không cần đăng nhập.',
                   i18n: true,
                 }
             i18n: true

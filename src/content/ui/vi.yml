@@ -58,6 +58,7 @@ comments:
   pageOf: Trang {page}/{pages}
   pagination: Phân trang bình luận
   count: '{n} bình luận'
+  countOne: '{n} bình luận'
   sending: Đang gửi…
   failed: Chưa gửi được. Vui lòng thử lại.
   rateLimited: Bạn gửi hơi nhanh, đợi một phút rồi thử lại.
@@ -79,6 +80,8 @@ comments:
   reason_threat: đe dọa
   reason_spam: spam
   reason_link: có đường link
+  asideTitle: Muốn nói riêng với mình?
+  asideText: Báo lỗi hay góp ý gửi qua form chỉ mình đọc, không hiện ở đây. Không cần đăng nhập.
 feedback:
   title: Góp ý và báo lỗi
   intro: Những gì bạn gửi ở đây chỉ mình đọc, không hiện công khai. Không cần đăng nhập.
