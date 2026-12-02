@@ -1,13 +1,28 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import Icon, { type IconName } from './Icon.astro';
 import { getUi } from '../lib/content';
 
-interface Props {
-  steps: { icon: IconName; title: string; text: string }[];
-  locale: 'vi' | 'en';
+interface Step {
+  icon: IconName;
+  title: string;
+  text: string;
+  /** A drawing of the warning this step is about. */
+  shot?: 'keep' | 'smartscreen';
+  /** A real screenshot; replaces the drawing. */
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
-const { steps, locale } = Astro.props;
+interface Props {
+  steps: Step[];
+  locale: 'vi' | 'en';
+  /** The installer's file name, shown in the drawings. */
+  file?: string;
+}
+const { steps, locale, file = 'Setup.exe' } = Astro.props;
 const c = (await getUi(locale)).chrome;
+const s = c.shots;
 
 // Step text is plain, with **bold** for button names and `code` for files.
 const escape = (value: string) =>
@@ -20,13 +35,20 @@ const format = (value: string) =>
   escape(value)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/`(.+?)`/g, '<code>$1</code>');
+
+const pictures = steps
+  .map((step, index) => ({ ...step, number: index + 1 }))
+  .filter((step) => step.image || step.shot);
+for (const step of pictures)
+  if (step.image && !step.imageAlt)
+    throw new Error(`Install step "${step.title}": a picture needs imageAlt.`);
 ---
 
 <section class="install" aria-labelledby="install-heading">
   <h2 id="install-heading">{c.install.replace('{n}', String(steps.length))}</h2>
   <ol class="steps install-steps">
     {steps.map((step, index) => (
-      <li>
+      <li id={`install-step-${index + 1}`}>
         <span class="install-icon">
           <Icon name={step.icon} size={26} />
         </span>
@@ -37,4 +59,80 @@ const format = (value: string) =>
       </li>
     ))}
   </ol>
+  {pictures.length > 0 && (
+    <div class="install-shots">
+      {pictures.map((step) => (
+        <figure class="install-shot">
+          {step.image ? (
+            <Image
+              src={step.image}
+              alt={step.imageAlt!}
+              widths={[480, 960]}
+              sizes="(min-width: 52rem) 45vw, 92vw"
+              loading="lazy"
+            />
+          ) : step.shot === 'keep' ? (
+            <div class="shot shot-browser" role="img" aria-label={s.keepLabel}>
+              <div class="shot-tabs" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <i class="shot-download">
+                  <Icon name="download" size={16} />
+                </i>
+              </div>
+              <div class="shot-bubble" aria-hidden="true">
+                <p class="shot-file">
+                  <Icon name="shield" size={18} />
+                  <span>{s.keepWarning.replace('{file}', file)}</span>
+                </p>
+                <div class="shot-buttons">
+                  <span class="shot-button">{s.delete}</span>
+                  <span class="shot-button shot-target">{s.keep}</span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div
+              class="shot shot-smartscreen"
+              role="img"
+              aria-label={s.smartLabel}
+            >
+              <div class="shot-dialog" aria-hidden="true">
+                <p class="shot-title">{s.smartTitle}</p>
+                <p>{s.smartText}</p>
+                <p>
+                  <span class="shot-link shot-target">{s.moreInfo}</span>
+                </p>
+                <div class="shot-buttons">
+                  <span class="shot-button">{s.dontRun}</span>
+                </div>
+              </div>
+              <span class="shot-arrow" aria-hidden="true">
+                →
+              </span>
+              <div class="shot-dialog" aria-hidden="true">
+                <p class="shot-title">{s.smartTitle}</p>
+                <p>
+                  {s.app} <strong>{file}</strong>
+                  <br />
+                  {s.publisher} {s.unknown}
+                </p>
+                <div class="shot-buttons">
+                  <span class="shot-button shot-target">{s.runAnyway}</span>
+                  <span class="shot-button">{s.dontRun}</span>
+                </div>
+              </div>
+            </div>
+          )}
+          <figcaption>
+            <a href={`#install-step-${step.number}`}>
+              {step.number}. {step.title}
+            </a>
+            {!step.image && <span>{c.shots.note}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
 </section>

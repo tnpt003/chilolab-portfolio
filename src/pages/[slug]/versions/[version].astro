@@ -1,10 +1,10 @@
 ---
-import { listProjects } from '../../../lib/content';
+import { listApps } from '../../../lib/content';
 import { listVersions } from '../../../lib/versions';
 import VersionPage from '../../../components/VersionPage.astro';
 export async function getStaticPaths() {
   const paths = await Promise.all(
-    (await listProjects('vi')).map(async (project) =>
+    (await listApps('vi')).map(async (project) =>
       (await listVersions('vi', project.data.slug)).map((entry) => ({
         params: { slug: project.data.slug, version: entry.data.version },
         props: { project, entry },

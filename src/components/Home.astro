@@ -12,7 +12,8 @@ import {
   getProfile,
   getUi,
   listBlocks,
-  listProjects,
+  listApps,
+  projectPath,
   pathFor,
   type Locale,
 } from '../lib/content';
@@ -36,7 +37,7 @@ const layout = (await getUi(locale)).layout;
 // a block whose section is hidden goes to the end.
 const blocks = await listBlocks(locale, 'home');
 const v = (await getUi(locale)).versions;
-const projects = await listProjects(locale);
+const projects = await listApps(locale);
 const me = await getProfile(locale);
 const slime = (await getUi(locale)).slime;
 const ui = uiFile(locale);
@@ -93,7 +94,7 @@ const rows = await Promise.all(
                 </a>
                 <a
                   class="button button-quiet"
-                  href={pathFor(locale, 'about')}
+                  href={pathFor(locale, 'introduce')}
                   {...field(ui, 'site.aboutCta')}
                 >
                   {t.aboutCta}
@@ -162,7 +163,7 @@ const rows = await Promise.all(
                   id={data.slug}
                   data-edit={editProject(locale, data.slug)}
                 >
-                  <a class="project-link" href={pathFor(locale, data.slug)}>
+                  <a class="project-link" href={projectPath(locale, data)}>
                     <ProjectVisual
                       kind={data.kind}
                       label={t.preview}
@@ -215,7 +216,7 @@ const rows = await Promise.all(
             <div class="actions">
               <a
                 class="button"
-                href={pathFor(locale, 'about')}
+                href={pathFor(locale, 'introduce')}
                 {...field(profile, 'readMore')}
               >
                 {me.readMore}
@@ -242,6 +243,11 @@ const rows = await Promise.all(
         <section class="about wrap" id="about" data-edit={editUi(locale)}>
           <h2 {...field(ui, 'site.about')}>{t.about}</h2>
           <p {...field(ui, 'site.aboutText')}>{t.aboutText}</p>
+          <p>
+            <a href={pathFor(locale, 'about')} {...field(ui, 'site.aboutSite')}>
+              {t.aboutSite}
+            </a>
+          </p>
         </section>
       )}
       {blocks.after(part).map((block) => (

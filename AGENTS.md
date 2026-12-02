@@ -4,6 +4,7 @@
 - Stack: Astro static output, strict TypeScript, npm with committed lockfile.
 - Vietnamese lives at `/` and `/<slug>`; English at `/en/` and `/en/<slug>`. English comes first: visitors arriving from outside are sent to English unless they chose Vietnamese before (worker/locale.ts, owner's choice 2026-12-02).
 - Keep project slugs lowercase and stable. Add redirects for retired routes.
+- About me is `/introduce` (AboutPage.astro, profile files); `/about` is About this website: the kind `site` project entry (`chilolab-website`), rendered by src/pages/about.astro and left out of the project lists (`listApps`); `/chilolab-website` redirects there (owner's choice 2026-12-02). Link projects with `projectPath()`.
 - About-page copy (biography, skills, journey, courses, TOEIC) lives in `src/content/profile/<locale>.yml`, loaded by `getProfile()` in `src/lib/content.ts`; keep both files' fields in step and the TOEIC values identical.
 - The privacy policy (/privacy) lives in `src/content/privacy/<locale>/{site,app}.md`, loaded by `getPrivacy()`; the app part renders under `#desktop-pet`, which the Pet Desktop EULA links to, so keep it matching the EULA and keep the `updated` date identical in both languages. Update it before collecting any new kind of data.
 - Interface text (homepage, menu, footer, comments, feedback, sign-in, new version emails, download counts) lives in `src/content/ui/<locale>.yml`, loaded by `getUi()` in `src/lib/content.ts`; do not hard-code visible copy in components. Keep `{placeholders}` identical across languages.

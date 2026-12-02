@@ -1,8 +1,9 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SlimeHost from './SlimeHost.astro';
-import { getUi, pathFor } from '../lib/content';
+import { getUi, projectPath } from '../lib/content';
 import { alwaysLatest, featuredDownload, versionPath } from '../lib/versions';
 import DownloadCounter from './DownloadCounter.astro';
 import Comments from './Comments.astro';
@@ -41,7 +42,7 @@ const latest = (
       ← {t.all}
     </a>
     <header class="detail-heading" data-edit={editPage}>
-      <a href={pathFor(data.locale, data.project)}>{project.data.title}</a>
+      <a href={projectPath(data.locale, project.data)}>{project.data.title}</a>
       <div class="version-meta">
         <span class="version-status">{t[data.status]}</span>
         {data.releasedAt && (
@@ -74,12 +75,28 @@ const latest = (
         <a href={feedbackPath(data.locale, data.project)}>{t.feedback}</a>
       </div>
     </header>
+    {data.media.length > 0 && (
+      <div class="whats-new-media version-media">
+        {data.media.map((shot) => (
+          <figure>
+            <Image
+              src={shot.image}
+              alt={shot.alt}
+              widths={[360, 720]}
+              sizes="(min-width: 52rem) 30vw, 92vw"
+              loading="lazy"
+            />
+            {shot.caption && <figcaption>{shot.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
     <article class="prose version-article" data-edit={editPage}>
       <Content />
     </article>
     <nav class="version-bottom" aria-label={t.heading}>
       <a href={versionPath(data.locale, data.project)}>{t.all}</a>
-      <a href={pathFor(data.locale, data.project)}>{t.back}</a>
+      <a href={projectPath(data.locale, project.data)}>{t.back}</a>
     </nav>
     <Comments
       locale={data.locale}

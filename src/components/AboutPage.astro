@@ -11,6 +11,7 @@ import {
   getUi,
   listBlocks,
   listProjects,
+  projectPath,
   pathFor,
   type Locale,
 } from '../lib/content';
@@ -19,7 +20,6 @@ import { editProfile, field, imageField, profileFile } from '../lib/edit';
 import {
   athenaUrl,
   email,
-  githubUrl,
   toeicImage,
   type JourneyEntry,
 } from '../lib/profile';
@@ -95,7 +95,7 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
   tab="Nguyễn Tấn Phát · chilolab.com"
   description={p.metaDescription}
   locale={locale}
-  slug="about"
+  slug="introduce"
   edit={editProfile(locale)}
   share={{ image: portrait, alt: t.portraitAlt }}
 >
@@ -124,13 +124,6 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                   {...pf('seeProjects')}
                 >
                   {p.seeProjects}
-                </a>
-                <a
-                  class="button button-quiet"
-                  href={githubUrl}
-                  {...pf('github')}
-                >
-                  {p.github}
                 </a>
               </div>
             </div>
@@ -345,7 +338,7 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           <ul class="built-grid">
             {projects.map(({ data, filePath }) => (
               <li>
-                <a href={pathFor(locale, data.slug)}>
+                <a href={projectPath(locale, data)}>
                   {data.preview && (
                     <div class="window">
                       <WindowBar title={data.title} />

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { listProjects, pathFor, type Locale } from '../lib/content';
+import { listProjects, projectPath, type Locale } from '../lib/content';
 import { listVersions, versionPath } from '../lib/versions';
 
 // Read by worker/releases.ts: project names and every released version, in
@@ -17,8 +17,8 @@ export const GET: APIRoute = async () => {
     const versions = await both((locale) => listVersions(locale, project.slug));
     data[project.slug] = {
       order: index,
-      vi: { title: project.title, path: pathFor('vi', project.slug) },
-      en: { title: en.title, path: pathFor('en', project.slug) },
+      vi: { title: project.title, path: projectPath('vi', project) },
+      en: { title: en.title, path: projectPath('en', project) },
       releases: versions.vi
         .filter(({ data }) => data.status === 'released')
         .map(({ data: vi }) => {

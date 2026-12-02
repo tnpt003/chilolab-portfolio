@@ -51,6 +51,11 @@ const projects = defineCollection({
             ]),
             title: z.string().min(1),
             text: z.string().min(1),
+            // A drawing of the warning this step talks about (browser or
+            // SmartScreen), or a real screenshot with its alt text.
+            shot: z.enum(['keep', 'smartscreen']).optional(),
+            image: image().optional(),
+            imageAlt: z.string().min(1).optional(),
           }),
         )
         .default([]),
@@ -77,37 +82,49 @@ const versions = defineCollection({
     base: './src/content/versions',
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),
-  schema: z
-    .object({
-      project: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-      version: z.string().regex(/^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$/),
-      locale: z.enum(['vi', 'en']),
-      title: z.string().min(1),
-      summary: z.string().min(1),
-      status: z.enum(['released', 'preview', 'development']),
-      order: z.number().int().nonnegative(),
-      draft: z.boolean().default(false),
-      // The CMS writes unquoted YAML dates, which the parser turns into Date.
-      releasedAt: z.preprocess(
-        (value) =>
-          value instanceof Date ? value.toISOString().slice(0, 10) : value,
-        z.iso.date().optional(),
-      ),
-      sourceUrl: z.url({ protocol: /^https?$/ }).optional(),
-      downloadUrl: z.url({ protocol: /^https?$/ }).optional(),
-      portableUrl: z.url({ protocol: /^https?$/ }).optional(),
-    })
-    .superRefine((data, ctx) => {
-      if (
-        data.status !== 'released' &&
-        (data.releasedAt || data.downloadUrl || data.portableUrl)
-      )
-        ctx.addIssue({
-          code: 'custom',
-          message:
-            'Only released versions may have a release date or download URL.',
-        });
-    }),
+  schema: ({ image }) =>
+    z
+      .object({
+        project: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        version: z.string().regex(/^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$/),
+        locale: z.enum(['vi', 'en']),
+        title: z.string().min(1),
+        summary: z.string().min(1),
+        status: z.enum(['released', 'preview', 'development']),
+        order: z.number().int().nonnegative(),
+        draft: z.boolean().default(false),
+        // The CMS writes unquoted YAML dates, which the parser turns into Date.
+        releasedAt: z.preprocess(
+          (value) =>
+            value instanceof Date ? value.toISOString().slice(0, 10) : value,
+          z.iso.date().optional(),
+        ),
+        sourceUrl: z.url({ protocol: /^https?$/ }).optional(),
+        downloadUrl: z.url({ protocol: /^https?$/ }).optional(),
+        portableUrl: z.url({ protocol: /^https?$/ }).optional(),
+        // Pictures of this version, shown with its notes and, for the newest
+        // release, on the project page. caption says where a picture is from.
+        media: z
+          .array(
+            z.object({
+              image: image(),
+              alt: z.string().min(1),
+              caption: z.string().min(1).optional(),
+            }),
+          )
+          .default([]),
+      })
+      .superRefine((data, ctx) => {
+        if (
+          data.status !== 'released' &&
+          (data.releasedAt || data.downloadUrl || data.portableUrl)
+        )
+          ctx.addIssue({
+            code: 'custom',
+            message:
+              'Only released versions may have a release date or download URL.',
+          });
+      }),
 });
 
 // Short posts at /notes/<slug> (src/content/notes/<locale>/<slug>.md). A
@@ -380,6 +397,8 @@ const ui = defineCollection({
         detail: line,
         back: line,
         aboutText: line,
+        /** Link from the home page's About section to /about. */
+        aboutSite: line,
         preview: line,
         footer: line,
         /** Footer copyright line; {year} is the current year. */
@@ -601,6 +620,25 @@ const ui = defineCollection({
         galleryClose: line,
         install: line,
         installSteps: line,
+        // Drawings of the download and SmartScreen warnings in the install
+        // steps (InstallSteps.astro). Button names stay as Windows and the
+        // browser show them; note says the drawing is not a screenshot.
+        shots: z.object({
+          note: line,
+          keepLabel: line,
+          keepWarning: line,
+          keep: line,
+          delete: line,
+          smartLabel: line,
+          smartTitle: line,
+          smartText: line,
+          moreInfo: line,
+          app: line,
+          publisher: line,
+          unknown: line,
+          runAnyway: line,
+          dontRun: line,
+        }),
         video: line,
         openVideo: line,
       }),
@@ -645,6 +683,9 @@ const ui = defineCollection({
         feedback: line,
         discuss: line,
         latestNotes: line,
+        /** Newest release on the project page; {version} e.g. 1.5.2. */
+        whatsNew: line,
+        whatsNewIntro: line,
         date: line,
         pending: line,
         released: line,

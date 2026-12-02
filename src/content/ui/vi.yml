@@ -20,6 +20,7 @@ site:
   detail: Xem dự án
   back: Tất cả dự án
   aboutText: ChiloLab là nơi mình đăng những app mình làm lúc rảnh. Mình phát hành ở đây và sửa theo những gì mọi người báo. Bạn có thể tải Pet Desktop về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.
+  aboutSite: Trang web này được làm và kiểm thử ra sao
   preview: Minh họa ý tưởng, không phải ảnh sản phẩm
   footer: Mình làm app nhỏ và sửa theo góp ý của mọi người.
   copyright: '© {year} Nguyễn Tấn Phát, ChiloLab'
@@ -176,7 +177,7 @@ updates:
   manage: Quản lý email bản mới trong trang tài khoản
 downloads:
   count: '{n} lượt tải'
-  source: Số lần tải bộ cài và bản portable từ GitHub Releases, cập nhật mỗi phút.
+  source: Số lần tải bộ cài và bản portable từ GitHub Releases, tính cả mọi kho từng phát hành app; cập nhật vài phút một lần.
 owner:
   mode: Chế độ chủ site
   note: Khách không thấy dải này.
@@ -223,6 +224,21 @@ chrome:
   galleryClose: Đóng
   install: 'Cài đặt trong {n} bước'
   installSteps: Xem từng bước
+  shots:
+    note: 'Hình vẽ minh họa, không phải ảnh chụp; màn hình của bạn có thể hơi khác.'
+    keepLabel: 'Trình duyệt hỏi giữ file: bấm Keep'
+    keepWarning: "{file} isn't commonly downloaded. Make sure you trust it before you open it."
+    keep: 'Keep'
+    delete: 'Delete'
+    smartLabel: 'Windows SmartScreen: bấm More info, rồi Run anyway'
+    smartTitle: 'Windows protected your PC'
+    smartText: 'Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.'
+    moreInfo: 'More info'
+    app: 'App:'
+    publisher: 'Publisher:'
+    unknown: 'Unknown publisher'
+    runAnyway: 'Run anyway'
+    dontRun: "Don't run"
   video: 'Video giới thiệu {project}'
   openVideo: Mở video
 versions:
@@ -240,6 +256,8 @@ versions:
   feedback: Báo lỗi / góp ý
   discuss: Bình luận về phiên bản này
   latestNotes: Xem có gì mới
+  whatsNew: 'Có gì mới ở v{version}'
+  whatsNewIntro: Bản mới nhất. Phần này tự đổi khi có bản mới.
   date: Ngày phát hành
   pending: Đây là ghi chú về phiên bản đang phát triển hoặc xem trước, chưa phải thông báo phát hành công khai.
   released: Đã phát hành
@@ -268,7 +286,7 @@ menu:
     - label: Dự án
       href: /#projects
     - label: Về mình
-      href: /about
+      href: /introduce
   projectsTitle: Dự án
   footer:
     - title: Pet Desktop
@@ -282,9 +300,9 @@ menu:
     - title: ChiloLab
       links:
         - label: Về mình
+          href: /introduce
+        - label: Về trang web này
           href: /about
-        - label: Về ChiloLab
-          href: /#about
         - label: Quyền riêng tư
           href: /privacy
         - label: Đăng nhập / tài khoản

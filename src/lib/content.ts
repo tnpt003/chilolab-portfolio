@@ -25,6 +25,35 @@ export async function listProjects(locale: Locale) {
   return entries.sort((a, b) => a.data.order - b.data.order);
 }
 
+/**
+ * The website itself (kind "site") is a project entry for its comments and
+ * feedback, but its page is /about (About this website), not /<slug>, and it
+ * is not listed among the apps (owner's choice, 2026-12-02).
+ */
+export function projectPath(
+  locale: Locale,
+  project: { slug: string; kind: string },
+) {
+  return pathFor(locale, project.kind === 'site' ? 'about' : project.slug);
+}
+
+/** The apps shown as projects: every project except the website itself. */
+export async function listApps(locale: Locale) {
+  return (await listProjects(locale)).filter(
+    ({ data }) => data.kind !== 'site',
+  );
+}
+
+/** The website's own entry (src/content/projects/<locale>/*.md, kind site). */
+export async function getSiteProject(locale: Locale) {
+  const site = (await listProjects(locale)).filter(
+    ({ data }) => data.kind === 'site',
+  );
+  if (site.length !== 1)
+    throw new Error('Exactly one project must have kind "site" (/about).');
+  return site[0]!;
+}
+
 /** About-page copy for a locale, from src/content/profile/<locale>.yml. */
 export async function getProfile(locale: Locale) {
   const entries = await getCollection('profile');

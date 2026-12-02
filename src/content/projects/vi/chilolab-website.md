@@ -2,7 +2,7 @@
 title: chilolab.com
 slug: chilolab-website
 locale: vi
-description: Chính website bạn đang xem, song ngữ, có đăng nhập, bình luận và gửi phản hồi. Mỗi lần đẩy code lên, 131 test cho phần máy chủ và 58 kịch bản trình duyệt tự chạy, kể cả kiểm tra khả năng truy cập theo WCAG 2.1 AA.
+description: Chính website bạn đang xem, song ngữ, có đăng nhập, bình luận và gửi phản hồi. Mỗi lần đẩy code lên, 131 test cho phần máy chủ và 60 kịch bản trình duyệt tự chạy, kể cả kiểm tra khả năng truy cập theo WCAG 2.1 AA.
 kind: site
 order: 3
 stack:
@@ -31,8 +31,8 @@ Mỗi lần code được đẩy lên GitHub, GitHub Actions chạy lần lượ
 - **Định dạng và kiểu** (Prettier, TypeScript strict): code đúng định dạng và không sai kiểu, cả trang lẫn Worker.
 - **Bản build** (script kiểm tra bản build): site build được, và bản build có đủ những gì cần có.
 - **Máy chủ** (node:test): 131 test chạy trên một cơ sở dữ liệu SQLite thật dựng từ các migration: quyền quản trị, đăng nhập, quy tắc riêng tư cho phiên và IP, bình luận, góp ý, email báo bản mới, dọn dữ liệu hằng ngày.
-- **Trình duyệt** (Playwright): 58 kịch bản, mỗi kịch bản chạy hai lần, trên desktop và trên khung màn hình iPhone 13.
-- **Khả năng truy cập** (axe-core): 30 trang, cả hai ngôn ngữ, không được có lỗi WCAG 2.1 AA. Mỗi trang còn phải có đúng một tiêu đề chính, không tràn ngang, và link "bỏ qua tới nội dung" dùng được bằng bàn phím.
+- **Trình duyệt** (Playwright): 60 kịch bản, mỗi kịch bản chạy hai lần, trên desktop và trên khung màn hình iPhone 13.
+- **Khả năng truy cập** (axe-core): 32 trang, cả hai ngôn ngữ, không được có lỗi WCAG 2.1 AA. Mỗi trang còn phải có đúng một tiêu đề chính, không tràn ngang, và link "bỏ qua tới nội dung" dùng được bằng bàn phím.
 - **Đóng gói** (Docker): site được đóng gói vào Docker và chạy thử nhanh (smoke test).
 
 Các dịch vụ bên ngoài (Google, gửi email, chống bot) được giả lập trong test, nên test không gửi thư thật và không cần tài khoản thật.

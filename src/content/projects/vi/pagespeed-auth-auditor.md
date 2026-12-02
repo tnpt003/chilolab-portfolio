@@ -14,9 +14,11 @@ install:
   - icon: archive
     title: 'Giữ file lại'
     text: 'Nếu trình duyệt báo file ít người tải, bấm **Keep** (Chrome) hoặc **… → Keep → Show more → Keep anyway** (Edge).'
+    shot: keep
   - icon: shield
     title: 'Chạy bộ cài'
     text: 'Mở file vừa tải. Nếu Windows báo "Windows protected your PC", bấm **More info → Run anyway**.'
+    shot: smartscreen
   - icon: login
     title: 'Mở Login Browser'
     text: 'Trong app, bấm **Open Login Browser**; đăng nhập ở cửa sổ Chrome đó nếu website cần. Xong là kiểm tra URL, crawl hoặc đo tốc độ được. Bản cài tự kiểm tra cập nhật.'

@@ -14,9 +14,11 @@ install:
   - icon: archive
     title: 'Keep the file'
     text: 'If your browser says the file is not commonly downloaded, choose **Keep** (Chrome) or **… → Keep → Show more → Keep anyway** (Edge).'
+    shot: keep
   - icon: shield
     title: 'Run the installer'
     text: 'Open the downloaded file. If Windows says "Windows protected your PC", click **More info → Run anyway**.'
+    shot: smartscreen
   - icon: login
     title: 'Open the Login Browser'
     text: 'In the app, click **Open Login Browser** and sign in there if the website needs it. Then check URLs, crawl or measure speed. The installed app checks for updates itself.'

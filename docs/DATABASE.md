@@ -89,7 +89,7 @@ Phía server đã có, **đang tắt** (setting `crashReports`). Giao thức cho
 
 ## Lượt tải công khai (GitHub)
 
-Trang dự án Pet Desktop và trang chủ hiện số lượt tải, lấy từ `/api/downloads/stats?project=pet-desktop` (`worker/github.ts`): tổng `download_count` của `PetComputer-win-Setup.exe` và `PetComputer-win-Portable.zip` trong mọi release của `tnpt003/Pet-Computer`. File cập nhật tự động (`.nupkg`, `RELEASES`) không tính. GitHub API không cần token (60 lượt/giờ mỗi IP) nên kết quả được cache 1 phút; GitHub lỗi thì dùng số cũ (giữ tối đa 7 ngày). Trang tự lấy lại số mỗi phút khi đang mở. Đổi tên file hay repo phát hành thì sửa `sources` trong `worker/github.ts`.
+Trang dự án Pet Desktop và trang chủ hiện số lượt tải, lấy từ `/api/downloads/stats?project=pet-desktop` (`worker/github.ts`): tổng `download_count` của `PetComputer-win-Setup.exe` và `PetComputer-win-Portable.zip` trong mọi release của cả ba nơi Pet Desktop từng phát hành (chủ site chọn ngày 2026-12-02): `tnpt003/Pet-Computer` và `tnpt003/Pet-desktop-share` (công khai, đọc trực tiếp), cộng số chụp lại ngày 2026-12-02 của kho riêng tư `tnpt003/Pet-Computer-source` (1.4.0–1.5.2: 49 bộ cài, 12 portable; Worker không có token đọc kho riêng tư, và file trong đó không còn tải công khai được nên số này không đổi). File cập nhật tự động (`.nupkg`, `RELEASES`) không tính. GitHub API không cần token (60 lượt/giờ mỗi IP), mỗi lần làm mới gọi 2 kho, nên kết quả được cache 2 phút; GitHub lỗi thì dùng số cũ (giữ tối đa 7 ngày). Trang tự lấy lại số mỗi phút khi đang mở. Đổi tên file hay repo phát hành thì sửa `sources` trong `worker/github.ts`.
 
 ## Bảo mật
 

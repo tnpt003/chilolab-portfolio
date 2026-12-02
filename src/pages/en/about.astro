@@ -1,5 +1,6 @@
 ---
-import AboutPage from '../../components/AboutPage.astro';
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getSiteProject } from '../../lib/content';
 ---
 
-<AboutPage locale="en" />
+<ProjectPage project={await getSiteProject('en')} />

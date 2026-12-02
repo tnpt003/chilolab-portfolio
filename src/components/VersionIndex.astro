@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SlimeHost from './SlimeHost.astro';
 import VersionList from './VersionList.astro';
-import { getUi, pathFor } from '../lib/content';
+import { getUi, projectPath } from '../lib/content';
 import { listVersions } from '../lib/versions';
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -23,7 +23,7 @@ const entries = await listVersions(data.locale, data.slug);
   share={data.preview}
 >
   <div class="wrap version-page">
-    <a class="back" href={pathFor(data.locale, data.slug)}>
+    <a class="back" href={projectPath(data.locale, data)}>
       ← {t.back}
     </a>
     <header class="detail-heading">

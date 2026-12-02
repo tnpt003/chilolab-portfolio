@@ -6,7 +6,6 @@ description: Một chú mèo nhỏ sống ngay trên desktop Windows của bạn
 kind: pet
 order: 1
 stack: ['C#', 'WPF', '.NET 10', 'Python']
-featuredVersion: '1.5.2'
 downloadNote: 'Bộ cài chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Bấm Keep rồi Run anyway như các bước bên dưới. Không cần quyền admin.'
 install:
   - icon: download
@@ -15,9 +14,11 @@ install:
   - icon: archive
     title: 'Giữ file lại'
     text: 'Nếu trình duyệt báo file ít người tải, bấm **Keep** (Chrome) hoặc **… → Keep → Show more → Keep anyway** (Edge).'
+    shot: keep
   - icon: shield
     title: 'Chạy bộ cài'
     text: 'Mở file vừa tải. Nếu Windows báo "Windows protected your PC", bấm **More info → Run anyway**.'
+    shot: smartscreen
   - icon: cat
     title: 'Gặp Chilo'
     text: 'Mèo tự mở ra trên desktop. App tự cập nhật, nên có bản mới cũng không cần tải lại.'

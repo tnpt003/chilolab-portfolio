@@ -34,6 +34,8 @@ collections:
     label: Pet Desktop — Phiên bản
     label_singular: Phiên bản Pet
     folder: /src/content/versions/{{locale}}/pet-desktop
+    media_folder: /src/assets/versions
+    public_folder: ../../../../assets/versions
     extension: md
     format: frontmatter
     create: true
@@ -102,6 +104,22 @@ collections:
         required: false
         pattern: ['^https?://', 'Cần là URL http(s)']
         i18n: duplicate
+      - label: Ảnh của phiên bản
+        name: media
+        widget: list
+        required: false
+        hint: Ảnh chụp app thật của bản này. Hiện trong bài và, với bản phát hành mới nhất, ở mục "Có gì mới" trên trang sản phẩm. Ghi rõ ở chú thích nếu ảnh chụp từ bản khác.
+        fields:
+          - { label: Ảnh, name: image, widget: image, i18n: true }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+          - {
+              label: Chú thích (ảnh từ đâu),
+              name: caption,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
+        i18n: true
       - { label: Nội dung, name: body, widget: markdown, i18n: true }
     i18n: true
 
@@ -110,6 +128,8 @@ collections:
     label: Auditor — Phiên bản
     label_singular: Phiên bản Auditor
     folder: /src/content/versions/{{locale}}/pagespeed-auth-auditor
+    media_folder: /src/assets/versions
+    public_folder: ../../../../assets/versions
     extension: md
     format: frontmatter
     create: true
@@ -181,6 +201,22 @@ collections:
           pattern: ['^https?://', 'URL http(s)'],
           i18n: duplicate,
         }
+      - label: Ảnh của phiên bản
+        name: media
+        widget: list
+        required: false
+        hint: Ảnh chụp app thật của bản này. Hiện trong bài và, với bản phát hành mới nhất, ở mục "Có gì mới" trên trang sản phẩm. Ghi rõ ở chú thích nếu ảnh chụp từ bản khác.
+        fields:
+          - { label: Ảnh, name: image, widget: image, i18n: true }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+          - {
+              label: Chú thích (ảnh từ đâu),
+              name: caption,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
+        i18n: true
       - { label: Nội dung, name: body, widget: markdown, i18n: true }
     i18n: true
 
@@ -327,6 +363,32 @@ collections:
             i18n: true
           - { label: Tiêu đề, name: title, widget: string, i18n: true }
           - { label: Nội dung, name: text, widget: text, i18n: true }
+          - label: Hình vẽ cảnh báo
+            name: shot
+            widget: select
+            required: false
+            options:
+              - { label: 'Trình duyệt hỏi giữ file (Keep)', value: keep }
+              - {
+                  label: 'Windows SmartScreen (Run anyway)',
+                  value: smartscreen,
+                }
+            hint: Hình vẽ minh họa bước này. Có ảnh chụp thật thì thêm ở trường Ảnh chụp, ảnh sẽ thay hình vẽ.
+            i18n: true
+          - {
+              label: Ảnh chụp thật (thay hình vẽ),
+              name: image,
+              widget: image,
+              required: false,
+              i18n: true,
+            }
+          - {
+              label: Mô tả ảnh chụp (alt),
+              name: imageAlt,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
         i18n: true
       - { label: Nội dung, name: body, widget: markdown, i18n: true }
     i18n: true
@@ -962,6 +1024,13 @@ collections:
                   name: 'aboutText',
                   widget: text,
                   hint: 'Mặc định: ChiloLab là góc nhỏ để mình thử ý tưởng. Ý tưởng nào làm được thì mình biến thành app chạy thật, phát hành từng bản và sửa dần theo góp ý của mọi người. Bạn có thể tải Pet Desktop về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.',
+                  i18n: true,
+                }
+              - {
+                  label: 'Link tới trang Về trang web này',
+                  name: 'aboutSite',
+                  widget: string,
+                  hint: 'Mặc định: Trang web này được làm và kiểm thử ra sao',
                   i18n: true,
                 }
               - {
@@ -2049,7 +2118,7 @@ collections:
                   label: 'Giải thích nguồn số lượt tải',
                   name: 'source',
                   widget: text,
-                  hint: 'Mặc định: Số lần tải bộ cài và bản portable từ GitHub Releases, cập nhật mỗi phút.',
+                  hint: 'Mặc định: Số lần tải bộ cài và bản portable từ GitHub Releases, tính cả mọi kho từng phát hành app; cập nhật vài phút một lần.',
                   i18n: true,
                 }
             i18n: true
@@ -2371,6 +2440,111 @@ collections:
                   hint: 'Mặc định: Xem từng bước',
                   i18n: true,
                 }
+              - label: 'Hình vẽ cảnh báo khi cài'
+                name: shots
+                widget: object
+                collapsed: true
+                hint: Tên nút giữ đúng như Windows và trình duyệt hiện (tiếng Anh).
+                fields:
+                  - {
+                      label: 'Ghi chú dưới hình vẽ',
+                      name: 'note',
+                      widget: string,
+                      hint: 'Mặc định: Hình vẽ minh họa, không phải ảnh chụp; màn hình của bạn có thể hơi khác.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Mô tả hình Keep (đọc màn hình)',
+                      name: 'keepLabel',
+                      widget: string,
+                      hint: 'Mặc định: Trình duyệt hỏi giữ file: bấm Keep',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Câu cảnh báo của trình duyệt ({file})',
+                      name: 'keepWarning',
+                      widget: string,
+                      hint: "Mặc định: {file} isn't commonly downloaded. Make sure you trust it before you open it.",
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nút Keep',
+                      name: 'keep',
+                      widget: string,
+                      hint: 'Mặc định: Keep',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nút Delete',
+                      name: 'delete',
+                      widget: string,
+                      hint: 'Mặc định: Delete',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Mô tả hình SmartScreen (đọc màn hình)',
+                      name: 'smartLabel',
+                      widget: string,
+                      hint: 'Mặc định: Windows SmartScreen: bấm More info, rồi Run anyway',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Tiêu đề SmartScreen',
+                      name: 'smartTitle',
+                      widget: string,
+                      hint: 'Mặc định: Windows protected your PC',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Câu SmartScreen',
+                      name: 'smartText',
+                      widget: text,
+                      hint: 'Mặc định: Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Link More info',
+                      name: 'moreInfo',
+                      widget: string,
+                      hint: 'Mặc định: More info',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nhãn App',
+                      name: 'app',
+                      widget: string,
+                      hint: 'Mặc định: App:',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nhãn Publisher',
+                      name: 'publisher',
+                      widget: string,
+                      hint: 'Mặc định: Publisher:',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Unknown publisher',
+                      name: 'unknown',
+                      widget: string,
+                      hint: 'Mặc định: Unknown publisher',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nút Run anyway',
+                      name: 'runAnyway',
+                      widget: string,
+                      hint: 'Mặc định: Run anyway',
+                      i18n: true,
+                    }
+                  - {
+                      label: "Nút Don't run",
+                      name: 'dontRun',
+                      widget: string,
+                      hint: "Mặc định: Don't run",
+                      i18n: true,
+                    }
+                i18n: true
               - {
                   label: 'Tên video ({project})',
                   name: 'video',
@@ -2487,6 +2661,20 @@ collections:
                   name: 'latestNotes',
                   widget: string,
                   hint: 'Mặc định: Xem có gì mới',
+                  i18n: true,
+                }
+              - {
+                  label: 'Tiêu đề mục Có gì mới ({version})',
+                  name: 'whatsNew',
+                  widget: string,
+                  hint: 'Mặc định: Có gì mới ở v{version}',
+                  i18n: true,
+                }
+              - {
+                  label: 'Câu dưới tiêu đề Có gì mới',
+                  name: 'whatsNewIntro',
+                  widget: string,
+                  hint: 'Mặc định: Bản mới nhất. Phần này tự đổi khi có bản mới.',
                   i18n: true,
                 }
               - {

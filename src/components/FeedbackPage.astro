@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SlimeHost from './SlimeHost.astro';
-import { getUi, pathFor } from '../lib/content';
+import { getUi, pathFor, projectPath } from '../lib/content';
 import { listVersions } from '../lib/versions';
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -37,7 +37,7 @@ const runtime = {
   slug={`${data.slug}/feedback`}
 >
   <div class="wrap feedback-page">
-    <a class="back" href={pathFor(locale, data.slug)}>
+    <a class="back" href={projectPath(locale, data)}>
       ← {data.title}
     </a>
     <header class="detail-heading">
@@ -46,7 +46,7 @@ const runtime = {
       <SlimeHost say={ui.slime.feedback} />
       <p class="feedback-public">
         {t.publicNote}{' '}
-        <a href={`${pathFor(locale, data.slug)}#comments`}>{data.title}</a>.
+        <a href={`${projectPath(locale, data)}#comments`}>{data.title}</a>.
       </p>
     </header>
     <form

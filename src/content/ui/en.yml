@@ -20,6 +20,7 @@ site:
   detail: Explore project
   back: All projects
   aboutText: ChiloLab is where I put the apps I build in my free time. I release them here and fix what people report. Download Pet Desktop to play, see what’s new in each version, or sign in to comment and report bugs.
+  aboutSite: How this website is built and tested
   preview: Concept illustration, not a product screenshot
   footer: I make small apps and fix them based on what people tell me.
   copyright: '© {year} Nguyễn Tấn Phát, ChiloLab'
@@ -176,7 +177,7 @@ updates:
   manage: Manage new version emails on your account page
 downloads:
   count: '{n} downloads'
-  source: Installer and portable downloads from GitHub Releases, updated every minute.
+  source: Installer and portable downloads from GitHub Releases, counted across every repository the app has been released from; updated every few minutes.
 owner:
   mode: Owner mode
   note: Visitors do not see this bar.
@@ -223,6 +224,21 @@ chrome:
   galleryClose: Close
   install: 'Install in {n} steps'
   installSteps: See each step
+  shots:
+    note: 'A drawing, not a screenshot; your screen may look a little different.'
+    keepLabel: 'The browser asks whether to keep the file: choose Keep'
+    keepWarning: "{file} isn't commonly downloaded. Make sure you trust it before you open it."
+    keep: 'Keep'
+    delete: 'Delete'
+    smartLabel: 'Windows SmartScreen: choose More info, then Run anyway'
+    smartTitle: 'Windows protected your PC'
+    smartText: 'Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.'
+    moreInfo: 'More info'
+    app: 'App:'
+    publisher: 'Publisher:'
+    unknown: 'Unknown publisher'
+    runAnyway: 'Run anyway'
+    dontRun: "Don't run"
   video: '{project} introduction video'
   openVideo: Open video
 versions:
@@ -240,6 +256,8 @@ versions:
   feedback: Report a bug / suggest
   discuss: Comment on this version
   latestNotes: See what’s new
+  whatsNew: 'What’s new in v{version}'
+  whatsNewIntro: The newest release. This part changes by itself when a new one comes out.
   date: Release date
   pending: These notes describe a development or preview version, not a public release announcement.
   released: Released
@@ -268,7 +286,7 @@ menu:
     - label: Projects
       href: /en#projects
     - label: About me
-      href: /en/about
+      href: /en/introduce
   projectsTitle: Projects
   footer:
     - title: Pet Desktop
@@ -282,9 +300,9 @@ menu:
     - title: ChiloLab
       links:
         - label: About me
+          href: /en/introduce
+        - label: About this website
           href: /en/about
-        - label: About ChiloLab
-          href: /en#about
         - label: Privacy
           href: /en/privacy
         - label: Sign in / account

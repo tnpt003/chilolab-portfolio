@@ -7,7 +7,8 @@ import '../styles/global.css';
 import {
   getProfile,
   getUi,
-  listProjects,
+  listApps,
+  projectPath,
   pathFor,
   type Locale,
 } from '../lib/content';
@@ -45,7 +46,7 @@ const c = ui.chrome;
 const o = ui.owner;
 const other = locale === 'vi' ? 'en' : 'vi';
 const canonical = new URL(pathFor(locale, slug), Astro.site);
-const projects = await listProjects(locale);
+const projects = await listApps(locale);
 const menu = ui.menu;
 const uiPath = uiFile(locale);
 // Marks the header link of the page being shown.
@@ -68,7 +69,7 @@ const person = {
   '@type': 'Person',
   '@id': `${Astro.site}#owner`,
   name: 'Nguyễn Tấn Phát',
-  url: new URL(pathFor(locale, 'about'), Astro.site).href,
+  url: new URL(pathFor(locale, 'introduce'), Astro.site).href,
   jobTitle: me.role,
   worksFor: { '@type': 'Organization', name: me.company },
   alumniOf: {
@@ -90,7 +91,7 @@ const structured =
         },
         person,
       ]
-    : slug === 'about'
+    : slug === 'introduce'
       ? [person]
       : [];
 // Escape "<" so the JSON can never close the script element.
@@ -248,7 +249,7 @@ const ogAlt = share?.alt ?? c.shareAlt;
             {projects.map(({ data, filePath }) => (
               <li>
                 <a
-                  href={pathFor(locale, data.slug)}
+                  href={projectPath(locale, data)}
                   {...field(filePath, 'title')}
                 >
                   {data.title}

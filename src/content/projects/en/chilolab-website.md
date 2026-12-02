@@ -2,7 +2,7 @@
 title: chilolab.com
 slug: chilolab-website
 locale: en
-description: The website you are reading, in two languages, with sign-in, comments and feedback. Every push runs 131 server tests and 58 browser scenarios, including WCAG 2.1 AA accessibility checks.
+description: The website you are reading, in two languages, with sign-in, comments and feedback. Every push runs 131 server tests and 60 browser scenarios, including WCAG 2.1 AA accessibility checks.
 kind: site
 order: 3
 stack:
@@ -31,8 +31,8 @@ Every time code is pushed to GitHub, GitHub Actions runs, in order:
 - **Format and types** (Prettier, strict TypeScript): the code is formatted and type-safe, both the pages and the Worker.
 - **Build** (build check script): the site builds, and the build contains what it should.
 - **Server** (node:test): 131 tests against a real SQLite database built from the migrations: admin access, sign-in, privacy rules for sessions and IPs, comments, feedback, new version emails, daily cleanup.
-- **Browser** (Playwright): 58 scenarios, each run twice, on desktop and on an iPhone 13 sized screen.
-- **Accessibility** (axe-core): 30 pages in both languages must have no WCAG 2.1 AA violations. Each must also have exactly one main heading, no sideways scrolling, and a keyboard-usable skip link.
+- **Browser** (Playwright): 60 scenarios, each run twice, on desktop and on an iPhone 13 sized screen.
+- **Accessibility** (axe-core): 32 pages in both languages must have no WCAG 2.1 AA violations. Each must also have exactly one main heading, no sideways scrolling, and a keyboard-usable skip link.
 - **Packaging** (Docker): the site is packed into a Docker image and given a quick smoke test.
 
 Outside services (Google, email delivery, bot protection) are stubbed in the tests, so they send no real mail and need no real accounts.

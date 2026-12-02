@@ -6,7 +6,6 @@ description: A little cat that lives right on your Windows desktop. Pick it up, 
 kind: pet
 order: 1
 stack: ['C#', 'WPF', '.NET 10', 'Python']
-featuredVersion: '1.5.2'
 downloadNote: 'The installer is not code-signed yet, so your browser and Windows may warn you when you download and run it. Choose Keep, then Run anyway, as in the steps below. You don’t need admin rights.'
 install:
   - icon: download
@@ -15,9 +14,11 @@ install:
   - icon: archive
     title: 'Keep the file'
     text: 'If your browser says the file is not commonly downloaded, choose **Keep** (Chrome) or **… → Keep → Show more → Keep anyway** (Edge).'
+    shot: keep
   - icon: shield
     title: 'Run the installer'
     text: 'Open the downloaded file. If Windows says "Windows protected your PC", click **More info → Run anyway**.'
+    shot: smartscreen
   - icon: cat
     title: 'Meet Chilo'
     text: 'The cat opens on your desktop by itself. The app updates itself, so new versions need no new download.'
