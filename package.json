@@ -14,7 +14,7 @@
     "test:worker": "node --import ./tests/worker/hooks.mjs --test \"tests/worker/*.test.ts\"",
     "test:container": "node scripts/smoke-container.mjs",
     "check": "astro check",
-    "verify": "npm run check && npm run check:worker && npm run build && node --import ./tests/worker/hooks.mjs scripts/verify-build.mjs",
+    "verify": "npm run check && npm run check:worker && npm run build && node --import ./scripts/worker-imports.mjs scripts/verify-build.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:worker": "tsc -p worker",

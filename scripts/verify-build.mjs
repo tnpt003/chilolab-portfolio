@@ -155,7 +155,7 @@ for (const route of routes.keys())
 // edit that cannot be published.
 {
   const { isScalar, parseDocument } = await import('yaml');
-  // Run with tests/worker/hooks.mjs (package.json), which resolves the
+  // Run with scripts/worker-imports.mjs (package.json), which resolves the
   // Worker's extensionless imports.
   const { parseKey } = await import('../worker/live.ts');
   const docs = new Map();
