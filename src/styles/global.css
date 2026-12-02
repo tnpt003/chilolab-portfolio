@@ -369,14 +369,14 @@ nav a:hover {
   display: grid;
   gap: clamp(3.5rem, 7vw, 6rem);
 }
-.project-link {
+.project-body {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   text-decoration: none;
 }
-.project:nth-child(even) .project-link {
+.project:nth-child(even) .project-body {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
 }
 .project:nth-child(even) .project-visual {
@@ -414,9 +414,6 @@ nav a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
-}
-.project-link:hover .text-link {
-  text-decoration-thickness: 2px;
 }
 .pet-scene {
   position: relative;
@@ -1062,11 +1059,9 @@ a:has(> .icon),
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
 }
-.built-grid a {
+.built-card {
   display: grid;
   gap: 0.6rem;
-  color: inherit;
-  text-decoration: none;
 }
 .built-grid img {
   display: block;
@@ -1080,6 +1075,7 @@ a:has(> .icon),
   background: var(--lavender);
 }
 .built-title {
+  justify-self: start;
   margin-top: 0.6rem;
   font-size: 1.4rem;
   font-weight: 800;
@@ -1087,9 +1083,6 @@ a:has(> .icon),
 }
 .built-text {
   color: var(--muted);
-}
-.built-grid a:hover .built-title {
-  text-decoration: underline;
 }
 .profile-toeic {
   display: grid;
@@ -1256,8 +1249,8 @@ a:has(> .icon),
     justify-self: center;
     width: min(70%, 280px);
   }
-  .project-link,
-  .project:nth-child(even) .project-link {
+  .project-body,
+  .project:nth-child(even) .project-body {
     grid-template-columns: 1fr;
   }
   .project:nth-child(even) .project-visual {
@@ -3189,4 +3182,19 @@ a:has(> .icon),
 }
 .version-media {
   margin-block: 2rem;
+}
+.whats-new-summary {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+.whats-new-notes li + li {
+  margin-top: 0.4rem;
+}
+.whats-new {
+  margin-top: 3.5rem;
+}
+.whats-new-head h2 a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }

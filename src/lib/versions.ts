@@ -84,3 +84,57 @@ export function alwaysLatest(url: string) {
     '$1latest/download/',
   );
 }
+
+// Sections shown under "What's new" on the project page, in order of
+// preference: the highlights, or the fixes for a fix-only release.
+const highlightHeadings = [
+  ['Highlights', 'Điểm mới nổi bật'],
+  ['Fixes', 'Sửa lỗi'],
+];
+
+/**
+ * The highlights of a version post as HTML: the body of its "Highlights"
+ * section (or "Fixes"), which holds bullet lists and short paragraphs with
+ * **bold**, `code` and [links](...). Empty when the post has neither.
+ */
+export function versionHighlights(body: string) {
+  const sections = new Map<string, string[]>();
+  let current: string[] | undefined;
+  for (const line of body.split(/\r?\n/)) {
+    const heading = /^## (.+?)\s*$/.exec(line);
+    if (heading) sections.set(heading[1]!, (current = []));
+    else current?.push(line);
+  }
+  const lines = highlightHeadings
+    .map((names) => names.map((name) => sections.get(name)).find(Boolean))
+    .find(Boolean);
+  if (!lines) return '';
+  const inline = (text: string) =>
+    text
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`(.+?)`/g, '<code>$1</code>')
+      .replace(
+        /\[([^\]]+)\]\(((?:https:\/\/|\/)[^)\s]+)\)/g,
+        '<a href="$2">$1</a>',
+      );
+  const html: string[] = [];
+  let list = false;
+  for (const line of lines) {
+    const item = /^[-*] (.+)$/.exec(line);
+    if (item) {
+      if (!list) html.push('<ul>');
+      list = true;
+      html.push(`<li>${inline(item[1]!)}</li>`);
+      continue;
+    }
+    if (list) html.push('</ul>');
+    list = false;
+    if (line.trim()) html.push(`<p>${inline(line.trim())}</p>`);
+  }
+  if (list) html.push('</ul>');
+  return html.join('');
+}

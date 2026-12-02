@@ -311,9 +311,7 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                 <span class="course-name" {...pf(`courses.${index}`)}>
                   {course}
                 </span>
-                <a class="course-provider" href={athenaUrl}>
-                  Athena
-                </a>
+                <span class="course-provider">Athena</span>
               </li>
             ))}
           </ul>
@@ -338,7 +336,8 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           <ul class="built-grid">
             {projects.map(({ data, filePath }) => (
               <li>
-                <a href={projectPath(locale, data)}>
+                {/* Only the title links to the project, not the picture. */}
+                <div class="built-card">
                   {data.preview && (
                     <div class="window">
                       <WindowBar title={data.title} />
@@ -353,13 +352,17 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                       />
                     </div>
                   )}
-                  <span class="built-title" {...field(filePath, 'title')}>
+                  <a
+                    class="built-title"
+                    href={projectPath(locale, data)}
+                    {...field(filePath, 'title')}
+                  >
                     {data.title}
-                  </span>
+                  </a>
                   <span class="built-text" {...field(filePath, 'description')}>
                     {data.description}
                   </span>
-                </a>
+                </div>
               </li>
             ))}
           </ul>

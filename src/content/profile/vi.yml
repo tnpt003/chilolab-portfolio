@@ -55,6 +55,11 @@ skills:
       - Kiểm thử API thanh toán MoMo, VNPay
       - Unit test với NUnit, báo cáo Excel
       - Tự làm công cụ QA website
+      - Kiểm thử tự động trên trình duyệt với Playwright
+      - Kiểm thử khả năng truy cập với axe-core (WCAG 2.1 AA)
+      - Đo hiệu năng web với Lighthouse và PageSpeed
+      - Chạy test mỗi lần push với GitHub Actions (CI)
+      - Kiểm thử hồi quy và viết release notes cho từng phiên bản
   - icon: code
     name: Web
     items:
@@ -116,14 +121,14 @@ journey:
     title: Tốt nghiệp ngành Công nghệ thông tin, HUFLIT
 releaseTitle: 'Phát hành Pet Desktop {version}: {title}'
 releaseCount: '{count} bản Pet Desktop đã đăng ghi chú trên ChiloLab.'
-coursesTitle: Khóa học
+coursesTitle: Chứng chỉ mình đã đạt được
 courses:
   - Quản trị mạng cơ bản (ACBN)
   - Quản trị mạng Cisco (chương trình CCNA)
   - Quản trị mã nguồn mở Linux Master
 coursesNote: Chứng nhận hoàn thành khóa học do Trung tâm Athena cấp.
 builtTitle: Mình tự làm
-builtIntro: Hai app mình tự viết từ đầu, đang phát hành và sửa dần theo góp ý ở đây.
+builtIntro: Hai app mình tự viết từ đầu, đang phát hành và sửa dần theo góp ý ở đây, cùng chính trang web này.
 languagesTitle: Ngoại ngữ
 english: 'Tiếng Anh: mình dùng hằng ngày khi làm việc với khách hàng nước ngoài.'
 toeicLabel: TOEIC

@@ -14,6 +14,7 @@ import {
   alwaysLatest,
   featuredDownload,
   listVersions,
+  versionHighlights,
   versionPath,
 } from '../lib/versions';
 import VersionList from './VersionList.astro';
@@ -40,7 +41,7 @@ const latest = featured?.data;
 const editPage = editProject(data.locale, data.slug);
 const { Content } = await render(project);
 // The newest release's notes and pictures, so the page follows each release.
-const LatestNotes = featured ? (await render(featured)).Content : undefined;
+const highlights = featured ? versionHighlights(featured.body ?? '') : '';
 const installer = latest?.downloadUrl?.split('/').at(-1);
 // The website itself lives at /about (src/pages/about.astro).
 const pageSlug = data.kind === 'site' ? 'about' : data.slug;
@@ -106,7 +107,7 @@ const poster =
               {v.portable}
             </a>
           )}
-          <a href="#whats-new-heading">
+          <a href={versionPath(data.locale, data.slug, latest.version)}>
             <Icon name="history" />
             {v.latestNotes}
           </a>
@@ -132,52 +133,6 @@ const poster =
         )}
       </section>
     ) : null}
-    {latest && LatestNotes && (
-      <section
-        class="whats-new"
-        aria-labelledby="whats-new-heading"
-        data-edit={editVersion(data.locale, data.slug, featured!.id)}
-      >
-        <div class="whats-new-head">
-          <h2 id="whats-new-heading">
-            {v.whatsNew.replace('{version}', latest.version)}
-          </h2>
-          <p class="whats-new-title">
-            <strong {...field(featured!.filePath, 'title')}>
-              {latest.title}
-            </strong>
-          </p>
-          <p class="whats-new-intro">{v.whatsNewIntro}</p>
-        </div>
-        {latest.media.length > 0 && (
-          <div class="whats-new-media">
-            {latest.media.map((shot) => (
-              <figure>
-                <Image
-                  src={shot.image}
-                  alt={shot.alt}
-                  widths={[360, 720]}
-                  sizes="(min-width: 52rem) 30vw, 92vw"
-                  loading="lazy"
-                />
-                {shot.caption && <figcaption>{shot.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-        )}
-        <article class="prose whats-new-notes">
-          <LatestNotes />
-        </article>
-        <p class="whats-new-more">
-          <a
-            href={`${versionPath(data.locale, data.slug, latest.version)}#comments`}
-          >
-            {v.discuss}
-          </a>
-          <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
-        </p>
-      </section>
-    )}
     {/* The video poster is the same screenshot; show it only once. */}
     {!data.video && (
       <ProjectVisual
@@ -221,6 +176,63 @@ const poster =
         locale={data.locale}
         file={installer}
       />
+    )}
+    {latest && (
+      <section
+        class="whats-new"
+        aria-labelledby="whats-new-heading"
+        data-edit={editVersion(data.locale, data.slug, featured!.id)}
+      >
+        <div class="whats-new-head">
+          <h2 id="whats-new-heading">
+            <a href={versionPath(data.locale, data.slug, latest.version)}>
+              {v.whatsNew.replace('{version}', latest.version)}
+            </a>
+          </h2>
+          <p class="whats-new-title">
+            <strong {...field(featured!.filePath, 'title')}>
+              {latest.title}
+            </strong>
+          </p>
+          <p class="whats-new-intro">{v.whatsNewIntro}</p>
+        </div>
+        {latest.media.length > 0 && (
+          <div class="whats-new-media">
+            {latest.media.map((shot) => (
+              <figure>
+                <Image
+                  src={shot.image}
+                  alt={shot.alt}
+                  widths={[360, 720]}
+                  sizes="(min-width: 52rem) 30vw, 92vw"
+                  loading="lazy"
+                />
+                {shot.caption && <figcaption>{shot.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
+        <div class="prose whats-new-notes">
+          <p
+            class="whats-new-summary"
+            {...field(featured!.filePath, 'summary')}
+          >
+            {latest.summary}
+          </p>
+          {highlights && <Fragment set:html={highlights} />}
+        </div>
+        <p class="whats-new-more">
+          <a href={versionPath(data.locale, data.slug, latest.version)}>
+            {v.read}
+          </a>
+          <a
+            href={`${versionPath(data.locale, data.slug, latest.version)}#comments`}
+          >
+            {v.discuss}
+          </a>
+          <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
+        </p>
+      </section>
     )}
     {/* Without side links, the versions sit beside the text so the
         readable column does not leave the right side empty. */}

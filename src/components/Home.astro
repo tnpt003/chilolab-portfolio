@@ -163,7 +163,8 @@ const rows = await Promise.all(
                   id={data.slug}
                   data-edit={editProject(locale, data.slug)}
                 >
-                  <a class="project-link" href={projectPath(locale, data)}>
+                  {/* Only the "Explore project" link is clickable, not the whole row. */}
+                  <div class="project-body">
                     <ProjectVisual
                       kind={data.kind}
                       label={t.preview}
@@ -190,11 +191,15 @@ const rows = await Promise.all(
                           {data.stack.join(', ')}
                         </p>
                       )}
-                      <span class="text-link" {...field(ui, 'site.detail')}>
+                      <a
+                        class="text-link"
+                        href={projectPath(locale, data)}
+                        {...field(ui, 'site.detail')}
+                      >
                         {t.detail}
-                      </span>
+                      </a>
                     </div>
-                  </a>
+                  </div>
                 </article>
               ),
             )}

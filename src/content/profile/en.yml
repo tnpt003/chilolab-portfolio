@@ -55,6 +55,11 @@ skills:
       - Tested the MoMo and VNPay payment APIs
       - NUnit unit tests, Excel reports
       - Built my own website QA tool
+      - Browser test automation with Playwright
+      - Accessibility testing with axe-core (WCAG 2.1 AA)
+      - Web performance audits with Lighthouse and PageSpeed
+      - Tests on every push with GitHub Actions (CI)
+      - Regression testing and release notes for each version
   - icon: code
     name: Web
     items:
@@ -116,14 +121,14 @@ journey:
     title: Graduated in Information Technology, HUFLIT
 releaseTitle: 'Released Pet Desktop {version}: {title}'
 releaseCount: '{count} Pet Desktop releases have notes on ChiloLab.'
-coursesTitle: Courses
+coursesTitle: Certificates I’ve earned
 courses:
   - Basic Network Administration (ACBN)
   - Cisco Network Administration (CCNA programme)
   - Linux Master open-source administration
 coursesNote: Course completion certificates from the Athena training center.
 builtTitle: Things I built
-builtIntro: Two apps I wrote from scratch, released here and improved with your feedback.
+builtIntro: Two apps I wrote from scratch, released here and improved with your feedback, and this website itself.
 languagesTitle: Languages
 english: 'English: I use it every day working with overseas clients.'
 toeicLabel: TOEIC
