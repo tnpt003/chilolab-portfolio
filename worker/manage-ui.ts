@@ -189,6 +189,7 @@ export type Badges = { held: number; newFeedback: number; newCrashes: number };
 type Item = [href: string, label: string, badge?: keyof Badges];
 const menu: [group: string, items: Item[]][] = [
   ['', [['/admin/manage', 'Tổng quan']]],
+  ['Nội dung', [['/admin/manage/content', 'Sửa trang, khối, ảnh']]],
   [
     'Kiểm duyệt',
     [
@@ -316,6 +317,16 @@ legend{font-weight:700;font-size:1.05rem;margin-bottom:.4rem}
 .big{font-size:2.2rem;font-weight:750;color:#fff;font-variant-numeric:tabular-nums}
 .confirm{max-width:48rem}
 .confirm ul{margin:.6rem 0 1rem}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:0 1rem}
+.form-grid .field{margin:.4rem 0}
+input[type=text],input[type=file]{font:inherit;color:var(--text);padding:.35rem .55rem;border:1px solid #47555c;border-radius:.35rem;background:var(--bg);width:100%;max-width:44rem}
+fieldset.sub{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .9rem;margin:.6rem 0}
+fieldset.sub legend{font-size:.9rem;padding:0 .3rem}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;list-style:none;margin:1rem 0 0;padding:0}
+.media-grid figure{margin:0}
+.media-grid img{display:block;width:100%;height:110px;object-fit:cover;border-radius:.4rem;background:var(--bg);border:1px solid var(--line)}
+.media-grid figcaption{font-size:.75rem;color:var(--muted);overflow-wrap:anywhere;margin-top:.25rem}
+tr:target td{background:var(--warn-bg)}
 @media (max-width:820px){.shell{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:.3rem 0}.side ul{display:flex;flex-wrap:wrap}.side .group,.side hr{display:none}.side a{border-left:0;border-bottom:3px solid transparent;padding:.45rem .7rem}.side a[aria-current=page]{border-bottom-color:var(--accent)}main{padding:1rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
@@ -372,7 +383,7 @@ export const htmlHeaders = {
   ...baseHeaders,
   'Content-Type': 'text/html; charset=utf-8',
   'Content-Security-Policy':
-    "default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   'X-Robots-Tag': 'noindex, nofollow',
 };
 

@@ -2,12 +2,15 @@
 import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 import { getUi } from '../lib/content';
+import { imageField } from '../lib/edit';
 
 interface Props {
   shots: { image: ImageMetadata; alt: string }[];
   locale: 'vi' | 'en';
+  /** The project file, so the owner can swap a picture on the page. */
+  file?: string;
 }
-const { shots, locale } = Astro.props;
+const { shots, locale, file } = Astro.props;
 const c = (await getUi(locale)).chrome;
 const items = await Promise.all(
   shots.map(async (shot) => ({
@@ -36,6 +39,7 @@ const items = await Promise.all(
             widths={[400, 800]}
             sizes="(min-width: 52rem) 30vw, (min-width: 32rem) 45vw, 92vw"
             loading="lazy"
+            {...imageField(file, `gallery.${index}.image`)}
           />
         </a>
       </li>

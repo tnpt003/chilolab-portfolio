@@ -38,21 +38,22 @@ Không lưu IP, user agent hay mật khẩu Google. Chính sách công khai: `/p
 
 Giao diện cố ý khác hẳn trang khách: nền tối, điểm nhấn hổ phách, thanh "QUẢN TRỊ" cố định, favicon và tiêu đề tab riêng (`worker/manage-ui.ts`). Khi owner xem website, một dải "Chế độ chủ site" màu hổ phách hiện trên cùng với số việc đang chờ; khách không thấy (xem mục Bảo mật).
 
-| Trang                          | Làm gì                                                                                                                     |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `/admin/manage`                | Tổng quan: việc chờ, số liệu, lượt tải GitHub, biểu đồ bấm tải 30 ngày, hoạt động quản trị gần đây                         |
-| `/admin/manage/comments`       | Chờ duyệt / Đang hiện / Tất cả; lọc theo dự án, phiên bản, lý do, nội dung; chọn nhiều để Cho hiện / Gỡ                    |
-| `/admin/manage/comments/<id>`  | Cả luồng bình luận; duyệt, gỡ, trả lời dưới tên owner                                                                      |
-| `/admin/manage/feedback`       | Chưa xử lý / Đang xử lý / Đã xử lý; lọc dự án, loại; đổi trạng thái hàng loạt; ghi chú nội bộ; xóa                         |
-| `/admin/manage/users`          | Danh sách, tìm kiếm, tab Đã khóa                                                                                           |
-| `/admin/manage/users/<id>`     | Thông tin, bình luận, góp ý của một người; đăng xuất mọi nơi, khóa / mở khóa, xóa (không áp dụng cho owner)                |
-| `/admin/manage/releases`       | Email báo bản mới: số người đăng ký mỗi dự án, gửi email cho một bản đã phát hành, xem tiến độ, dừng gửi                   |
-| `/admin/manage/crashes`        | Báo lỗi app: chưa xem / đã xem, lọc dự án, xem stack trace, xóa                                                            |
-| `/admin/manage/downloads`      | Lượt tải thật từ GitHub Releases và lượt bấm tải trên site (theo phiên bản, 30 ngày)                                       |
-| `/admin/manage/settings?tab=…` | Tab Bình luận (bật/tắt, kiểm duyệt, từ chặn, độ dài tối đa, số bình luận/giờ), Góp ý, Tài khoản, Email thông báo           |
-| `/admin/manage/log`            | Nhật ký quản trị (bảng `admin_log`): ai làm gì, lúc nào; không lưu IP; tự xóa sau một năm                                  |
-| `/admin/manage/status`         | Dịch vụ đã cấu hình (Google, Resend, Turnstile, GitHub) và migration D1 đã chạy chưa                                       |
-| `/admin/manage/export/*.csv`   | Tải CSV bình luận, góp ý, lượt bấm tải để tự backup (ô bắt đầu bằng `= + - @` được thêm `'` để Excel không chạy công thức) |
+| Trang                          | Làm gì                                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `/admin/manage`                | Tổng quan: việc chờ, số liệu, lượt tải GitHub, biểu đồ bấm tải 30 ngày, hoạt động quản trị gần đây                                     |
+| `/admin/manage/comments`       | Chờ duyệt / Đang hiện / Tất cả; lọc theo dự án, phiên bản, lý do, nội dung; chọn nhiều để Cho hiện / Gỡ                                |
+| `/admin/manage/comments/<id>`  | Cả luồng bình luận; duyệt, gỡ, trả lời dưới tên owner                                                                                  |
+| `/admin/manage/feedback`       | Chưa xử lý / Đang xử lý / Đã xử lý; lọc dự án, loại; đổi trạng thái hàng loạt; ghi chú nội bộ; xóa                                     |
+| `/admin/manage/users`          | Danh sách, tìm kiếm, tab Đã khóa                                                                                                       |
+| `/admin/manage/users/<id>`     | Thông tin, bình luận, góp ý của một người; đăng xuất mọi nơi, khóa / mở khóa, xóa (không áp dụng cho owner)                            |
+| `/admin/manage/content`        | Nội dung: chỗ sửa trên trang (xuất bản, bỏ), khối nội dung (thêm, đổi vị trí, xóa), thư viện ảnh; ghi lên GitHub, xem [CMS.md](CMS.md) |
+| `/admin/manage/releases`       | Email báo bản mới: số người đăng ký mỗi dự án, gửi email cho một bản đã phát hành, xem tiến độ, dừng gửi                               |
+| `/admin/manage/crashes`        | Báo lỗi app: chưa xem / đã xem, lọc dự án, xem stack trace, xóa                                                                        |
+| `/admin/manage/downloads`      | Lượt tải thật từ GitHub Releases và lượt bấm tải trên site (theo phiên bản, 30 ngày)                                                   |
+| `/admin/manage/settings?tab=…` | Tab Bình luận (bật/tắt, kiểm duyệt, từ chặn, độ dài tối đa, số bình luận/giờ), Góp ý, Tài khoản, Email thông báo                       |
+| `/admin/manage/log`            | Nhật ký quản trị (bảng `admin_log`): ai làm gì, lúc nào; không lưu IP; tự xóa sau một năm                                              |
+| `/admin/manage/status`         | Dịch vụ đã cấu hình (Google, Resend, Turnstile, GitHub) và migration D1 đã chạy chưa                                                   |
+| `/admin/manage/export/*.csv`   | Tải CSV bình luận, góp ý, lượt bấm tải để tự backup (ô bắt đầu bằng `= + - @` được thêm `'` để Excel không chạy công thức)             |
 
 Thao tác xóa / gỡ / khóa luôn qua trang xác nhận liệt kê các mục bị ảnh hưởng. Thao tác hàng loạt tối đa 100 mục mỗi lần.
 
@@ -74,6 +75,13 @@ Khóa tài khoản (`users.blocked_at`): xóa mọi phiên, đăng nhập bị t
 - Ảnh lưu ở bucket R2 riêng tư `chilolab-backups` dưới `feedback/` (binding `BACKUPS`; việc dọn backup chỉ đụng tới `d1/`). D1 chỉ giữ `file_key`, `file_type`, `file_bytes` trong bảng `feedback`.
 - Chỉ owner xem được, qua link "Ảnh đính kèm" ở `/admin/manage/feedback` (`/admin/manage/files/<id>`, kèm CSP sandbox). Xóa góp ý thì xóa luôn ảnh.
 - Backup hằng tuần chỉ chép D1, không chép ảnh.
+
+## Sửa trực tiếp trên trang (bảng `live_edits`)
+
+- Mỗi dòng là một chỗ chủ site đã sửa trên trang: file nội dung, đường dẫn trong YAML, loại (`text` hoặc `image`), giá trị mới (chữ, hoặc khóa ảnh trong R2) và `published_sha` sau khi đã xuất bản. Chỉ chứa chữ của site, không có dữ liệu khách.
+- Worker (`worker/live.ts`) ghép các dòng này vào HTML của mọi trang ngay lúc phục vụ. Khách thấy thay đổi chậm nhất 10 giây (cache trong Worker); owner thấy ngay.
+- Ảnh tải lên lưu trong bucket `chilolab-backups` dưới `cms/` (tối đa 8 MB, PNG/JPEG/WebP, kiểm tra theo byte đầu file). Ảnh chỉ được phục vụ công khai ở `/api/live/image/<tên>` khi còn một dòng trỏ tới nó.
+- Khi bản build đang chạy trên site đã gồm commit xuất bản, `/api/cms/deploy` xóa các dòng đó và ảnh tạm trong R2. Hướng dẫn dùng: [CMS.md](CMS.md#sửa-trực-tiếp-trên-trang).
 
 ## Báo lỗi app
 
@@ -163,7 +171,7 @@ Thêm file mới trong `migrations/`, không sửa file cũ. Áp dụng **ngay t
 npm run db:migrate:remote
 ```
 
-Migration `0007_releases_crashes.sql` (email bản mới, báo lỗi app) cần chạy trước khi deploy code ngày 2026-11-26; `/admin/manage/status` cho biết đã chạy chưa.
+Migration `0007_releases_crashes.sql` (email bản mới, báo lỗi app) cần chạy trước khi deploy code ngày 2026-11-26; `/admin/manage/status` cho biết đã chạy chưa. Migration `0010_live_edits.sql` (sửa trực tiếp trên trang) cần chạy trước khi deploy code ngày 2026-12-02; chưa chạy thì trang vẫn hiện bình thường, chỉ việc lưu chỗ sửa báo lỗi.
 
 ## Cấu hình Cloudflare đã làm
 

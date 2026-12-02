@@ -5,7 +5,7 @@ pageTitle: Về mình
 metaDescription: 'Nguyễn Tấn Phát: BA/QC tại WeebPal từ 08/2025, tốt nghiệp Công nghệ thông tin tại HUFLIT, tự làm và phát hành phần mềm Windows tại ChiloLab. Kinh nghiệm, kỹ năng, hành trình và liên hệ.'
 heading: Mình là Phát. Mình làm BA/QC, và thích tự làm những phần mềm nhỏ.
 lead: 'Mình học Công nghệ thông tin ở HUFLIT. Trong giờ làm, mình là BA/QC: trao đổi với khách hàng nước ngoài cho tới khi yêu cầu thật rõ, rồi kiểm thử sản phẩm trước khi bàn giao. Ngoài giờ, mình tự viết, phát hành và sửa dần các app bạn thấy trên trang này.'
-teaser: Mình đang làm BA/QC ở WeebPal và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Kinh nghiệm, kỹ năng và chặng đường của mình nằm ở trang riêng.
+teaser: Mình đang làm BA/QC ở WeebPal và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Kinh nghiệm và kỹ năng của mình ở trang Về mình.
 readMore: Tìm hiểu thêm về mình
 facts:
   - icon: briefcase
@@ -130,7 +130,7 @@ toeicLabel: TOEIC
 toeicAlt: Ảnh chứng chỉ TOEIC của Nguyễn Tấn Phát, đã che thông tin cá nhân
 toeicOpen: Xem ảnh chứng chỉ cỡ lớn
 contactTitle: Nói chuyện với mình
-contactText: Muốn trao đổi công việc, hỏi về một dự án hay góp ý cho app? Cứ gửi email cho mình nhé, thư nào mình cũng đọc.
+contactText: Muốn trao đổi công việc, hỏi về một dự án hay góp ý cho app? Cứ gửi email cho mình nhé.
 # TOEIC: điền khi có chứng chỉ thật, giống hệt ở en.yml, ví dụ:
 # toeicScore: 750
 # toeicYear: 2026

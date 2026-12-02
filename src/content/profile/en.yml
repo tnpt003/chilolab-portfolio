@@ -5,7 +5,7 @@ pageTitle: About me
 metaDescription: 'Nguyễn Tấn Phát: BA/QC at WeebPal since August 2025, Information Technology graduate of HUFLIT, and maker of the Windows software released on ChiloLab. Experience, skills, journey and contact.'
 heading: Hi, I’m Phát. I work as a BA/QC, and I love building small apps.
 lead: 'I studied Information Technology at HUFLIT. At work I’m a BA/QC: I talk with overseas clients until the requirements are clear, then test the product before it’s handed over. After hours I write, release and keep improving the apps you see here.'
-teaser: I’m a BA/QC at WeebPal and an Information Technology graduate from HUFLIT. My experience, skills and the road so far have their own page.
+teaser: I’m a BA/QC at WeebPal and an Information Technology graduate from HUFLIT. More on the About page.
 readMore: More about me
 facts:
   - icon: briefcase
@@ -130,7 +130,7 @@ toeicLabel: TOEIC
 toeicAlt: Nguyễn Tấn Phát’s TOEIC certificate, with personal details blurred
 toeicOpen: Open the full-size certificate
 contactTitle: Let’s talk
-contactText: Want to talk about work, ask about a project or share feedback on the apps? Drop me an email; I read every one.
+contactText: Want to talk about work, ask about a project or share feedback on the apps? Send me an email.
 # TOEIC: fill in from the real certificate, identical in vi.yml, e.g.:
 # toeicScore: 750
 # toeicYear: 2026

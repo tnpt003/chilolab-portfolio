@@ -91,3 +91,54 @@ export async function getPrivacy(locale: Locale) {
     );
   return { site: find(locale, 'site'), app: find(locale, 'app') };
 }
+
+/**
+ * Content blocks for a page (src/content/blocks, added at
+ * /admin/manage/content): after(section) gives the blocks that follow a
+ * section, end(shown) those for the end of the page, including any whose
+ * section is hidden in the layout. Every block needs both languages, agreeing on everything
+ * but the text.
+ */
+export async function listBlocks(locale: Locale, page: 'home' | 'about') {
+  const all = await getCollection('blocks');
+  const shared = (data: (typeof all)[number]['data']) =>
+    JSON.stringify([
+      data.page,
+      data.after,
+      data.order,
+      data.type,
+      data.draft,
+      data.image?.src ?? null,
+      data.buttons.length,
+      data.cards.length,
+    ]);
+  for (const { data } of all) {
+    const pair = locales.map((language) =>
+      all.filter(
+        ({ data: other }) => other.id === data.id && other.locale === language,
+      ),
+    );
+    if (pair.some((found) => found.length !== 1))
+      throw new Error(`Block ${data.id} needs exactly one vi and one en file.`);
+    if (shared(pair[0]![0]!.data) !== shared(pair[1]![0]!.data))
+      throw new Error(
+        `Block ${data.id}: vi and en differ in page, place, order, type, draft, picture or number of buttons/cards.`,
+      );
+  }
+  const blocks = all
+    .filter(
+      ({ data }) => data.locale === locale && data.page === page && !data.draft,
+    )
+    .sort(
+      (a, b) =>
+        a.data.order - b.data.order || a.data.id.localeCompare(b.data.id),
+    );
+  return {
+    after: (section: string) =>
+      blocks.filter(({ data }) => data.after === section),
+    end: (shown: readonly string[]) =>
+      blocks.filter(
+        ({ data }) => data.after === 'end' || !shown.includes(data.after),
+      ),
+  };
+}

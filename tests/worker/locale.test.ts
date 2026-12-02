@@ -1,5 +1,5 @@
-// Visitors arriving from outside the site see their region's language;
-// moving around the site (or pressing the language switch) is remembered.
+// Visitors arriving from outside the site see English first, wherever they
+// are; moving around the site (or pressing the language switch) is remembered.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SITE, setup } from './harness.ts';
@@ -9,7 +9,7 @@ const BROWSER = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140',
 };
 
-test('a visitor outside Vietnam landing on a Vietnamese page goes to English', async () => {
+test('a visitor landing on a Vietnamese page goes to English', async () => {
   const t = setup();
   const res = await t.call('/about', {
     headers: { ...BROWSER, 'CF-IPCountry': 'US' },
@@ -24,26 +24,26 @@ test('a visitor outside Vietnam landing on a Vietnamese page goes to English', a
   assert.equal(home.headers.get('Location'), '/en');
 });
 
-test('a visitor in Vietnam landing on an English page goes to Vietnamese', async () => {
+test('a visitor in Vietnam also gets English first', async () => {
   const t = setup();
-  const res = await t.call('/en/pet-desktop?x=1', {
+  const res = await t.call('/pet-desktop?x=1', {
     headers: { ...BROWSER, 'CF-IPCountry': 'VN' },
   });
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('Location'), '/pet-desktop?x=1');
-  const home = await t.call('/en', {
+  assert.equal(res.headers.get('Location'), '/en/pet-desktop?x=1');
+  const english = await t.call('/en', {
     headers: { ...BROWSER, 'CF-IPCountry': 'VN' },
   });
-  assert.equal(home.headers.get('Location'), '/');
+  assert.equal(english.status, 200);
 });
 
 test('pages already in the right language are served as they are', async () => {
   const t = setup();
-  const res = await t.call('/about', {
+  const res = await t.call('/en/about', {
     headers: { ...BROWSER, 'CF-IPCountry': 'VN' },
   });
   assert.equal(res.status, 200);
-  assert.equal(await res.text(), 'asset /about');
+  assert.equal(await res.text(), 'asset /en/about');
   assert.equal(res.headers.get('Set-Cookie'), null);
 });
 
@@ -81,7 +81,6 @@ test('search engines, scripts and non-pages are never redirected', async () => {
     ['/about', { 'CF-IPCountry': 'US', Accept: 'application/json' }],
     ['/feed.xml', { ...BROWSER, 'CF-IPCountry': 'US' }],
     ['/user/login', { ...BROWSER, 'CF-IPCountry': 'US' }],
-    ['/about', { ...BROWSER }],
   ] as const) {
     const res = await t.call(path, { headers });
     assert.notEqual(res.status, 302, `${path} ${JSON.stringify(headers)}`);

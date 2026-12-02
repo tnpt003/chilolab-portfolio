@@ -7,9 +7,9 @@ site:
   about: Về ChiloLab
   switch: English
   homeTitle: Nguyễn Tấn Phát, BA/QC và người làm phần mềm
-  title: Chào bạn đã đến với trang web của mình
-  intro: Đây là nơi mình lên ý tưởng hoàn thiện hành trình của mình trong ngành công nghệ thông tin này, mong bạn khi ghé qua chơi hãy để lại dấu ấn nhé
-  metaDescription: Chilolab nơi mình lên những ý tưởng và hoàn thiện nó
+  title: Chào mừng bạn đến với trang web của mình
+  intro: Đây là nơi mình lên ý tưởng và ghi lại hành trình của mình trong ngành công nghệ thông tin. Ghé chơi thì để lại dấu ấn nhé!
+  metaDescription: ChiloLab, nơi mình lên ý tưởng và hoàn thiện chúng.
   explore: Xem dự án
   aboutCta: Về mình
   hello: Meo, chào bạn!
@@ -19,9 +19,9 @@ site:
   selected: Dự án nào cũng có trang riêng, lịch sử phiên bản và chỗ để bạn góp ý.
   detail: Xem dự án
   back: Tất cả dự án
-  aboutText: ChiloLab là góc nhỏ để mình thử ý tưởng. Ý tưởng nào làm được thì mình biến thành app chạy thật, phát hành từng bản và sửa dần theo góp ý của mọi người. Bạn có thể tải Pet Desktop về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.
+  aboutText: ChiloLab là nơi mình đăng những app mình làm lúc rảnh. Mình phát hành ở đây và sửa theo những gì mọi người báo. Bạn có thể tải Pet Desktop về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.
   preview: Minh họa ý tưởng, không phải ảnh sản phẩm
-  footer: Ý tưởng nhỏ, phát hành thật, sửa theo góp ý.
+  footer: Mình làm app nhỏ và sửa theo góp ý của mọi người.
   copyright: '© {year} Nguyễn Tấn Phát, ChiloLab'
   brand: ChiloLab
   demo: Dùng thử
@@ -189,6 +189,23 @@ owner:
   deployDone: Bản mới đã lên site.
   deployReload: Tải lại trang
   deploySlow: 'Build đã quá {minutes} phút, có thể bị lỗi. Xem Workers Builds trên Cloudflare.'
+  live:
+    edit: Sửa trên trang
+    stop: Xong
+    hint: Bấm vào chữ có viền chấm để sửa, Enter để lưu, Esc để hủy. Bấm Thay ảnh để đổi ảnh.
+    saved: Đã lưu, khách thấy ngay.
+    failed: Chưa lưu được, thử lại.
+    pending: '{n} thay đổi chưa xuất bản'
+    publish: Xuất bản
+    publishing: Đang xuất bản…
+    published: Đã xuất bản, site đang build bản chính thức.
+    publishFailed: 'Chưa xuất bản được ({error}). Thử lại sau ít phút.'
+    discard: Bỏ thay đổi
+    discardConfirm: 'Bỏ {n} thay đổi chưa xuất bản? Trang sẽ trở về bản đang có.'
+    image: Thay ảnh
+    uploading: Đang tải ảnh lên…
+    imageTooLarge: Ảnh lớn hơn 8 MB, hãy chọn ảnh nhỏ hơn.
+    imageType: Chỉ nhận ảnh PNG, JPEG hoặc WebP.
 chrome:
   shareImage: ../../assets/pet-battle-hub.png
   skip: Đến nội dung

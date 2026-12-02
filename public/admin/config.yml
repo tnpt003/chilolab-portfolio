@@ -2135,6 +2135,124 @@ collections:
                   hint: 'Mặc định: Build đã quá {minutes} phút, có thể bị lỗi. Xem Workers Builds trên Cloudflare.',
                   i18n: true,
                 }
+              - label: 'Sửa trên trang'
+                name: live
+                widget: object
+                collapsed: true
+                i18n: true
+                fields:
+                  - {
+                      label: 'Nút bật chế độ sửa',
+                      name: 'edit',
+                      widget: string,
+                      hint: 'Mặc định: Sửa trên trang',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nút tắt chế độ sửa',
+                      name: 'stop',
+                      widget: string,
+                      hint: 'Mặc định: Xong',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Hướng dẫn khi đang sửa',
+                      name: 'hint',
+                      widget: string,
+                      hint: 'Mặc định: Bấm vào chữ có viền chấm để sửa, Enter để lưu, Esc để hủy. Bấm Thay ảnh để đổi ảnh.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Đã lưu',
+                      name: 'saved',
+                      widget: string,
+                      hint: 'Mặc định: Đã lưu, khách thấy ngay.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Lưu lỗi',
+                      name: 'failed',
+                      widget: string,
+                      hint: 'Mặc định: Chưa lưu được, thử lại.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Số thay đổi chưa xuất bản (giữ {n})',
+                      name: 'pending',
+                      widget: string,
+                      hint: 'Mặc định: {n} thay đổi chưa xuất bản',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nút xuất bản',
+                      name: 'publish',
+                      widget: string,
+                      hint: 'Mặc định: Xuất bản',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Đang xuất bản',
+                      name: 'publishing',
+                      widget: string,
+                      hint: 'Mặc định: Đang xuất bản…',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Đã xuất bản',
+                      name: 'published',
+                      widget: string,
+                      hint: 'Mặc định: Đã xuất bản, site đang build bản chính thức.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Xuất bản lỗi (giữ {error})',
+                      name: 'publishFailed',
+                      widget: string,
+                      hint: 'Mặc định: Chưa xuất bản được ({error}). Thử lại sau ít phút.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nút bỏ thay đổi',
+                      name: 'discard',
+                      widget: string,
+                      hint: 'Mặc định: Bỏ thay đổi',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Hỏi lại khi bỏ thay đổi (giữ {n})',
+                      name: 'discardConfirm',
+                      widget: string,
+                      hint: 'Mặc định: Bỏ {n} thay đổi chưa xuất bản? Trang sẽ trở về bản đang có.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Nút thay ảnh',
+                      name: 'image',
+                      widget: string,
+                      hint: 'Mặc định: Thay ảnh',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Đang tải ảnh',
+                      name: 'uploading',
+                      widget: string,
+                      hint: 'Mặc định: Đang tải ảnh lên…',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Ảnh quá lớn',
+                      name: 'imageTooLarge',
+                      widget: string,
+                      hint: 'Mặc định: Ảnh lớn hơn 8 MB, hãy chọn ảnh nhỏ hơn.',
+                      i18n: true,
+                    }
+                  - {
+                      label: 'Sai loại ảnh',
+                      name: 'imageType',
+                      widget: string,
+                      hint: 'Mặc định: Chỉ nhận ảnh PNG, JPEG hoặc WebP.',
+                      i18n: true,
+                    }
             i18n: true
           - label: 'Chữ phụ (skip link, 404, ảnh, video)'
             name: chrome

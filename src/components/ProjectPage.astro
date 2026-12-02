@@ -20,7 +20,7 @@ import Comments from './Comments.astro';
 import { feedbackPath, userPath } from '../lib/community';
 import DownloadCounter from './DownloadCounter.astro';
 import DownloadStat from './DownloadStat.astro';
-import { editProject, editVersion } from '../lib/edit';
+import { editProject, editVersion, field } from '../lib/edit';
 interface Props {
   project: CollectionEntry<'projects'>;
 }
@@ -59,8 +59,10 @@ const poster =
       {t.back}
     </a>
     <header class="detail-heading" data-edit={editPage}>
-      <h1>{data.title}</h1>
-      <p class="lead">{data.description}</p>
+      <h1 {...field(project.filePath, 'title')}>{data.title}</h1>
+      <p class="lead" {...field(project.filePath, 'description')}>
+        {data.description}
+      </p>
       <SlimeHost say={ui.slime.project.replace('{title}', data.title)} />
     </header>
     {latest ? (
@@ -132,6 +134,7 @@ const poster =
         title={data.title}
         meta={latest ? `v${latest.version}` : undefined}
         preview={data.preview}
+        file={project.filePath}
       />
     )}
     {data.video && (
@@ -154,7 +157,11 @@ const poster =
       </figure>
     )}
     {data.gallery.length > 0 && (
-      <Gallery shots={data.gallery} locale={data.locale} />
+      <Gallery
+        shots={data.gallery}
+        locale={data.locale}
+        file={project.filePath}
+      />
     )}
     {data.install.length > 0 && (
       <InstallSteps steps={data.install} locale={data.locale} />

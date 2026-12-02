@@ -1,11 +1,10 @@
-// Shows each visitor the language of where they are. A visitor who arrives
-// from outside the site (a typed address, a search result, a shared link) on
-// a page in the other language is sent to the same page in theirs: Vietnamese
-// in Vietnam, English elsewhere. Once they move around the site, the language
-// they browse in is kept in a cookie and wins over the guess, so pressing the
-// language switch sticks. Search engines and link previews are never
-// redirected, so both languages stay indexed (the pages carry hreflang).
-// The country comes from Cloudflare per request and is not stored.
+// English first: a visitor who arrives from outside the site (a typed
+// address, a search result, a shared link) on a Vietnamese page is sent to
+// the same page in English, wherever they are (owner's choice, 2026-12-02;
+// it replaced the guess by country). Once they move around the site, the
+// language they browse in is kept in a cookie and wins, so choosing Tiếng
+// Việt with the language switch sticks. Search engines and link previews are
+// never redirected, so both languages stay indexed (the pages carry hreflang).
 import type { Env } from './env';
 
 type Locale = 'vi' | 'en';
@@ -33,15 +32,6 @@ function cookie(request: Request): Locale | null {
     request.headers.get('Cookie') ?? '',
   );
   return (match?.[1] as Locale | undefined) ?? null;
-}
-
-function country(request: Request) {
-  const cf = (request as { cf?: { country?: string } }).cf;
-  return (
-    cf?.country ??
-    request.headers.get('CF-IPCountry') ??
-    ''
-  ).toUpperCase();
 }
 
 function fromThisSite(request: Request, url: URL) {
@@ -91,10 +81,8 @@ export async function page(request: Request, env: Env): Promise<Response> {
     return remembered;
   }
 
-  const want: Locale | null =
-    saved ??
-    (country(request) ? (country(request) === 'VN' ? 'vi' : 'en') : null);
-  if (want && want !== here) {
+  const want: Locale = saved ?? 'en';
+  if (want !== here) {
     const target = pathIn(want, path);
     // Only when the page exists in that language (a draft may not).
     const head = await env.ASSETS.fetch(

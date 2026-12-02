@@ -9,7 +9,7 @@ import { baseHeaders, randomToken, type Env } from './env';
 export const MAX_FILE = 3 * 1024 * 1024;
 const PREFIX = 'feedback/';
 
-const sniff = (bytes: Uint8Array) => {
+export const sniff = (bytes: Uint8Array) => {
   const at = (offset: number, ...values: number[]) =>
     values.every((value, i) => bytes[offset + i] === value);
   if (at(0, 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a))

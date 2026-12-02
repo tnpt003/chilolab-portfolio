@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Block from './Block.astro';
 import Logo from './Logo.astro';
 import WindowBar from './WindowBar.astro';
 import SlimeHost from './SlimeHost.astro';
@@ -8,12 +9,13 @@ import petOnDesktop from '../assets/pet-on-desktop.png';
 import {
   getProfile,
   getUi,
+  listBlocks,
   listProjects,
   pathFor,
   type Locale,
 } from '../lib/content';
 import { listVersions, versionPath } from '../lib/versions';
-import { editProfile } from '../lib/edit';
+import { editProfile, field, imageField, profileFile } from '../lib/edit';
 import {
   athenaUrl,
   email,
@@ -26,11 +28,15 @@ interface Props {
 }
 const { locale } = Astro.props;
 const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
 const portrait = p.portrait;
 const t = (await getUi(locale)).site;
 const slime = (await getUi(locale)).slime;
 // Which sections show, in which order (CMS: Chữ giao diện → Bố cục).
 const layout = (await getUi(locale)).layout;
+// Blocks added at /admin/manage/content, after the section they follow;
+// a block whose section is hidden goes to the end.
+const blocks = await listBlocks(locale, 'about');
 const projects = await listProjects(locale);
 const toeicText = [p.toeicScore, p.toeicYear && `(${p.toeicYear})`]
   .filter(Boolean)
@@ -99,24 +105,31 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
         <div class="desk">
           <section class="about-hero wrap" data-edit={editProfile(locale)}>
             <div class="about-hero-copy">
-              <h1>{p.heading}</h1>
-              <p class="lead">{p.lead}</p>
+              <h1 {...pf('heading')}>{p.heading}</h1>
+              <p class="lead" {...pf('lead')}>
+                {p.lead}
+              </p>
               <ul class="fact-list">
-                {p.facts.map((fact) => (
-                  <li>{fact.text}</li>
+                {p.facts.map((fact, index) => (
+                  <li {...pf(`facts.${index}.text`)}>{fact.text}</li>
                 ))}
               </ul>
               <div class="actions">
-                <a class="button" href={`mailto:${email}`}>
+                <a class="button" href={`mailto:${email}`} {...pf('emailMe')}>
                   {p.emailMe}
                 </a>
                 <a
                   class="button button-quiet"
                   href={`${pathFor(locale)}#projects`}
+                  {...pf('seeProjects')}
                 >
                   {p.seeProjects}
                 </a>
-                <a class="button button-quiet" href={githubUrl}>
+                <a
+                  class="button button-quiet"
+                  href={githubUrl}
+                  {...pf('github')}
+                >
                   {p.github}
                 </a>
               </div>
@@ -130,6 +143,7 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                   sizes="(max-width: 720px) 70vw, 380px"
                   format="webp"
                   loading="eager"
+                  {...imageField(profileFile(locale), 'portrait')}
                 />
               </figure>
               <SlimeHost
@@ -159,27 +173,35 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           class="about-block wrap"
           aria-labelledby="experience-title"
         >
-          <h2 id="experience-title">{p.experienceTitle}</h2>
+          <h2 id="experience-title" {...pf('experienceTitle')}>
+            {p.experienceTitle}
+          </h2>
           <div class="job">
             <div>
               <p class="job-title">
-                <strong>{p.role}</strong>
-                <span>{p.company}</span>
-                <span class="badge">{p.current}</span>
+                <strong {...pf('role')}>{p.role}</strong>
+                <span {...pf('company')}>{p.company}</span>
+                <span class="badge" {...pf('current')}>
+                  {p.current}
+                </span>
               </p>
-              <p class="job-period">{p.jobPeriod}</p>
+              <p class="job-period" {...pf('jobPeriod')}>
+                {p.jobPeriod}
+              </p>
               <ul class="job-duties">
-                {p.duties.map((duty) => (
-                  <li>{duty}</li>
+                {p.duties.map((duty, index) => (
+                  <li {...pf(`duties.${index}`)}>{duty}</li>
                 ))}
               </ul>
             </div>
           </div>
           <div class="job">
             <div>
-              <h3>{p.educationTitle}</h3>
-              <p class="job-period">{p.educationPeriod}</p>
-              <p>{p.education}</p>
+              <h3 {...pf('educationTitle')}>{p.educationTitle}</h3>
+              <p class="job-period" {...pf('educationPeriod')}>
+                {p.educationPeriod}
+              </p>
+              <p {...pf('education')}>{p.education}</p>
             </div>
           </div>
         </section>
@@ -192,15 +214,17 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           aria-labelledby="how-title"
         >
           <div class="section-heading">
-            <h2 id="how-title">{p.howTitle}</h2>
-            <p>{p.howIntro}</p>
+            <h2 id="how-title" {...pf('howTitle')}>
+              {p.howTitle}
+            </h2>
+            <p {...pf('howIntro')}>{p.howIntro}</p>
           </div>
           <ol class="steps">
             {p.steps.map((step, index) => (
               <li>
                 <span class="step-number">{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <h3 {...pf(`steps.${index}.title`)}>{step.title}</h3>
+                <p {...pf(`steps.${index}.text`)}>{step.text}</p>
               </li>
             ))}
           </ol>
@@ -214,13 +238,15 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           aria-labelledby="skills-title"
         >
           <div class="section-heading">
-            <h2 id="skills-title">{p.skillsTitle}</h2>
-            <p>{p.skillsIntro}</p>
+            <h2 id="skills-title" {...pf('skillsTitle')}>
+              {p.skillsTitle}
+            </h2>
+            <p {...pf('skillsIntro')}>{p.skillsIntro}</p>
           </div>
           <dl class="skill-grid">
-            {p.skills.map((group) => (
+            {p.skills.map((group, index) => (
               <div>
-                <dt>{group.name}</dt>
+                <dt {...pf(`skills.${index}.name`)}>{group.name}</dt>
                 <dd>{group.items.join(', ')}</dd>
               </div>
             ))}
@@ -234,7 +260,9 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           class="about-block wrap"
           aria-labelledby="journey-title"
         >
-          <h2 id="journey-title">{p.journeyTitle}</h2>
+          <h2 id="journey-title" {...pf('journeyTitle')}>
+            {p.journeyTitle}
+          </h2>
           <div class="journey">
             {/* The ChiloLab cat rides down the rail as the reader scrolls. */}
             <div class="journey-rail" aria-hidden="true">
@@ -281,11 +309,15 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           class="about-block wrap"
           aria-labelledby="courses-title"
         >
-          <h2 id="courses-title">{p.coursesTitle}</h2>
+          <h2 id="courses-title" {...pf('coursesTitle')}>
+            {p.coursesTitle}
+          </h2>
           <ul class="course-list">
-            {p.courses.map((course) => (
+            {p.courses.map((course, index) => (
               <li>
-                <span class="course-name">{course}</span>
+                <span class="course-name" {...pf(`courses.${index}`)}>
+                  {course}
+                </span>
                 <a class="course-provider" href={athenaUrl}>
                   Athena
                 </a>
@@ -305,11 +337,13 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           aria-labelledby="built-title"
         >
           <div class="section-heading">
-            <h2 id="built-title">{p.builtTitle}</h2>
-            <p>{p.builtIntro}</p>
+            <h2 id="built-title" {...pf('builtTitle')}>
+              {p.builtTitle}
+            </h2>
+            <p {...pf('builtIntro')}>{p.builtIntro}</p>
           </div>
           <ul class="built-grid">
-            {projects.map(({ data }) => (
+            {projects.map(({ data, filePath }) => (
               <li>
                 <a href={pathFor(locale, data.slug)}>
                   {data.preview && (
@@ -322,11 +356,16 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                         sizes="(max-width: 720px) 100vw, 50vw"
                         format="webp"
                         loading="lazy"
+                        {...imageField(filePath, 'preview.image')}
                       />
                     </div>
                   )}
-                  <span class="built-title">{data.title}</span>
-                  <span class="built-text">{data.description}</span>
+                  <span class="built-title" {...field(filePath, 'title')}>
+                    {data.title}
+                  </span>
+                  <span class="built-text" {...field(filePath, 'description')}>
+                    {data.description}
+                  </span>
                 </a>
               </li>
             ))}
@@ -340,10 +379,12 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           class="about-block wrap"
           aria-labelledby="languages-title"
         >
-          <h2 id="languages-title">{p.languagesTitle}</h2>
+          <h2 id="languages-title" {...pf('languagesTitle')}>
+            {p.languagesTitle}
+          </h2>
           <div class="job">
             <div>
-              <p>{p.english}</p>
+              <p {...pf('english')}>{p.english}</p>
               {showToeic && (
                 <div class="profile-toeic">
                   <p>
@@ -375,8 +416,10 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           aria-labelledby="contact-title"
         >
           <div class="contact-panel">
-            <h2 id="contact-title">{p.contactTitle}</h2>
-            <p>{p.contactText}</p>
+            <h2 id="contact-title" {...pf('contactTitle')}>
+              {p.contactTitle}
+            </h2>
+            <p {...pf('contactText')}>{p.contactText}</p>
             <div class="actions">
               <a class="button contact-email" href={`mailto:${email}`}>
                 {email}
@@ -385,6 +428,12 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           </div>
         </section>
       )}
+      {blocks.after(part).map((block) => (
+        <Block block={block} />
+      ))}
     </Fragment>
+  ))}
+  {blocks.end(layout.about).map((block) => (
+    <Block block={block} />
   ))}
 </Base>

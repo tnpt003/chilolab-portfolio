@@ -36,6 +36,25 @@ export function editVersion(_locale: Locale, project: string, id: string) {
 /** A note at /notes/<slug>; the CMS names entries by file (the slug). */
 export const editNote = (_locale: Locale, slug: string) => cms('notes', slug);
 
+// On-page editing (worker/live.ts): an element whose whole content is one
+// text field carries data-cms="<file>#<path>", so the owner can type into it
+// and the Worker can write the new text into every page at once. Put it only
+// on an element holding nothing but that text (no icons, no other words).
+// Pictures use data-cms-image on the <img>. The path is the field's place in
+// the YAML (dots, list items by number), e.g. "menu.header.0.label".
+
+export const uiFile = (locale: Locale) => `src/content/ui/${locale}.yml`;
+export const profileFile = (locale: Locale) =>
+  `src/content/profile/${locale}.yml`;
+
+/** Attributes for an element showing one text field. */
+export const field = (file: string | undefined, path: string) =>
+  file ? { 'data-cms': `${file}#${path}` } : {};
+
+/** Attributes for an <img> showing one picture field. */
+export const imageField = (file: string | undefined, path: string) =>
+  file ? { 'data-cms-image': `${file}#${path}` } : {};
+
 /** The privacy policy: the website part or the Desktop Pet part. */
 export const editPrivacy = (_locale: Locale, part: 'site' | 'app') =>
   cms('privacy', `privacy_${part}`);

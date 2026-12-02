@@ -2,12 +2,12 @@
 title: Pet Desktop
 slug: pet-desktop
 locale: en
-description: A little cat that lives right on your Windows desktop. Pick it up, pet it, feed it and dress it up; whenever you like, take it on adventures against slimes. The app updates itself when a new version is out.
+description: A little cat that lives right on your Windows desktop. Pick it up, pet it, feed it and dress it up. You can also take it into battles against slimes. The app updates itself when a new version is out.
 kind: pet
 order: 1
 stack: ['C#', 'WPF', '.NET 10', 'Python']
 featuredVersion: '1.5.2'
-downloadNote: 'The installer is not code-signed yet, so your browser and Windows may warn you when you download and run it. Keep the file and carry on; no admin rights needed.'
+downloadNote: 'The installer is not code-signed yet, so your browser and Windows may warn you when you download and run it. Choose Keep, then Run anyway, as in the steps below. You don’t need admin rights.'
 install:
   - icon: download
     title: 'Download the installer'
@@ -44,7 +44,7 @@ gallery:
 
 Pet Desktop puts Chilo the cat on your Windows desktop. It wanders around, goes fishing and cooks right on your screen. You can pick it up, drag it around, pet it, feed it, play together, and change its look and accessories.
 
-Battle Mode is an extra you can take or leave: your desktop turns into an adventure with slimes, skills and gear. Outside battles, the cat simply keeps you company.
+Battle Mode is an extra you can take or leave: your desktop turns into an adventure with slimes, skills and gear. Outside battles, the cat just stays on your desktop with you.
 
 ## Technology
 

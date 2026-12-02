@@ -2,7 +2,7 @@
 
 - Read PRODUCT.md and DESIGN.md before changing UI or content.
 - Stack: Astro static output, strict TypeScript, npm with committed lockfile.
-- Vietnamese lives at `/` and `/<slug>`; English at `/en/` and `/en/<slug>`.
+- Vietnamese lives at `/` and `/<slug>`; English at `/en/` and `/en/<slug>`. English comes first: visitors arriving from outside are sent to English unless they chose Vietnamese before (worker/locale.ts, owner's choice 2026-12-02).
 - Keep project slugs lowercase and stable. Add redirects for retired routes.
 - About-page copy (biography, skills, journey, courses, TOEIC) lives in `src/content/profile/<locale>.yml`, loaded by `getProfile()` in `src/lib/content.ts`; keep both files' fields in step and the TOEIC values identical.
 - The privacy policy (/privacy) lives in `src/content/privacy/<locale>/{site,app}.md`, loaded by `getPrivacy()`; the app part renders under `#desktop-pet`, which the Pet Desktop EULA links to, so keep it matching the EULA and keep the `updated` date identical in both languages. Update it before collecting any new kind of data.
@@ -16,6 +16,8 @@
 - Validate meaningful changes with `npm run verify`; format with `npm run format`. CI also checks formatting.
 - Owner: Nguyễn Tấn Phát. Hosting choice: Cloudflare; chilolab.com is bought at Porkbun (DNS on Cloudflare). WordPress is the preferred CMS candidate, not yet connected. Read docs/CMS-ROADMAP.md and docs/DEPLOYMENT.md before integration work.
 - Pet releases: https://github.com/tnpt003/Pet-Computer (public). The owner chose it (2026-11-21) as the repository the site's download buttons use; do not link Pet-desktop-share or the private source repository. Auditor releases: https://github.com/tnpt003/pagespeed-auth-auditor-releases (public, releases only, since 2026-11-25); its source is local at C:/Project VS/PageSpeed-Auth-Auditor and has not been uploaded. Do not infer public downloads from package metadata. Never fabricate contact URLs or silently add account-dependent integrations.
+- On-page editing (WordPress-style, owner's choice 2026-12-02): text and pictures marked with `field()` / `imageField()` from `src/lib/edit.ts` are edited in place by the owner, saved to D1 `live_edits`, shown at once by `worker/live.ts`, and committed to the content files with Publish. Tag new visible text the same way; `npm run verify` checks every tag. Read docs/CMS.md.
+- Content blocks (Drupal-style, owner's choice 2026-12-02): `src/content/blocks/<locale>/<id>.yml`, four types (text, media, cta, cards), placed after a section of the home or About page; added, moved and deleted at `/admin/manage/content` (worker/manage-content.ts), which also lists the picture library. Every write there is one GitHub commit through worker/repo.ts. Keep SECTIONS in worker/manage-content.ts in step with pageSections in src/content.config.ts and the layout section lists.
 - Editing UI: Sveltia CMS (git-based, free) at `public/admin/`; it writes the same Markdown files. Keep `public/admin/config.yml` in sync with `src/content.config.ts`. Online, `/admin` opens only for the owner session and `/api/cms/auth` (worker/cms.ts) hands the CMS the CMS_GITHUB_TOKEN secret; keep both failing closed. Read docs/CMS.md.
 - Free-first: Markdown is the active content source, public GitHub is acceptable, Cloudflare is the hosting choice. WordPress is deferred. Do not add paid services without an explicit decision.
 - Keep tokens and credentials out of source. No secrets in PUBLIC_* variables.

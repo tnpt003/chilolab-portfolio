@@ -29,6 +29,7 @@ import { scheduled } from './maintenance';
 import { page } from './locale';
 import { media } from './media';
 import { subscriptions } from './releases';
+import { live, withLive } from './live';
 import { human } from './turnstile';
 import { currentUser } from './session';
 import { getSettings } from './settings';
@@ -268,7 +269,8 @@ export default {
       const response =
         (await auth(request, env, path)) ??
         (await comments(request, env, ctx, path, isAllowed)) ??
-        (await subscriptions(request, env, path));
+        (await subscriptions(request, env, path)) ??
+        (await live(request, env, path));
       if (response) return response;
       if (path === '/api/feedback' && request.method === 'POST')
         return await addFeedback(request, env, ctx);
@@ -281,7 +283,9 @@ export default {
       return json({ error: 'server_error' }, 500);
     }
     if (path.startsWith('/api/')) return json({ error: 'not_found' }, 404);
-    return page(request, env);
+    // Pages carry the owner's on-page edits until they are published and
+    // built (worker/live.ts).
+    return withLive(request, env, (request) => page(request, env));
   },
   // Daily upkeep: cleanup, plus a weekly backup (worker/maintenance.ts).
   scheduled(controller, env, ctx) {

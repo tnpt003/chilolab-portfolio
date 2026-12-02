@@ -3,6 +3,7 @@ import { redirect, sameOrigin, text, type Env } from './env';
 import { deleteUpload, serveUpload } from './files';
 import { getStats, statsProjects } from './github';
 import { mailEnabled } from './mail';
+import { contentAction, contentPage, libraryImage } from './manage-content';
 import { crashesPage, releasesPage } from './manage-phase2';
 import { catalog, deliverNotices } from './releases';
 import {
@@ -78,12 +79,44 @@ const notices: Record<string, string> = {
   'crash-done': 'Đã đánh dấu báo lỗi là đã xem.',
   'crash-new': 'Đã đánh dấu báo lỗi là chưa xem.',
   'crash-delete': 'Đã xóa báo lỗi.',
+  'content-published':
+    'Đã xuất bản các chỗ sửa trên trang. Site đang build bản mới (1–3 phút); trong lúc đó khách vẫn thấy bản đã sửa.',
+  'content-nothing': 'Không có chỗ sửa nào chờ xuất bản.',
+  'content-discarded': 'Đã bỏ chỗ sửa; trang trở về bản đang có.',
+  'content-conflict':
+    'Chưa ghi được: repository vừa có commit khác (ví dụ một lần Save trong CMS). Đợi vài giây rồi thử lại.',
+  'content-github':
+    'Không ghi được lên GitHub. Xem Tình trạng dịch vụ và thử lại sau.',
+  'content-token': 'Chưa có CMS_GITHUB_TOKEN trên Worker (docs/CMS.md).',
+  'content-field':
+    'Một chỗ sửa không còn khớp với file nội dung (trường đã đổi tên hoặc bị xóa). Bỏ chỗ sửa đó rồi xuất bản lại.',
+  'block-added':
+    'Đã thêm khối. Khối hiện trên site sau lần build tới (1–3 phút).',
+  'block-moved': 'Đã lưu vị trí khối. Site đổi sau lần build tới.',
+  'block-deleted': 'Đã xóa khối. Site đổi sau lần build tới.',
+  'block-missing': 'Không tìm thấy khối này nữa; có thể đã bị xóa.',
+  'block-invalid': 'Dữ liệu gửi lên không hợp lệ.',
+  'media-uploaded':
+    'Đã tải ảnh lên thư viện (src/assets/live). Dùng được khi thêm khối Ảnh + chữ.',
+  'media-empty': 'Chưa chọn ảnh.',
+  'media-too-large': 'Ảnh lớn hơn 8 MB.',
+  'media-type': 'Ảnh phải là PNG, JPEG hoặc WebP.',
 };
 const warnings = new Set([
   'nothing-selected',
   'reply-empty',
   'unchanged',
   'notice-exists',
+  'content-nothing',
+  'content-conflict',
+  'content-github',
+  'content-token',
+  'content-field',
+  'block-missing',
+  'block-invalid',
+  'media-empty',
+  'media-too-large',
+  'media-type',
 ]);
 
 // ---------- admin log ----------
@@ -108,6 +141,12 @@ const actionLabels: Record<string, string> = {
   'crash-delete': 'Xóa báo lỗi app',
   settings: 'Đổi cài đặt',
   export: 'Xuất CSV',
+  'content-publish': 'Xuất bản chỗ sửa trên trang',
+  'content-discard': 'Bỏ chỗ sửa trên trang',
+  'block-add': 'Thêm khối nội dung',
+  'block-move': 'Đổi vị trí khối',
+  'block-delete': 'Xóa khối nội dung',
+  'media-upload': 'Tải ảnh lên thư viện',
 };
 
 async function log(
@@ -1254,6 +1293,22 @@ async function post(
     return redirect(backTo(back, 'signout-others'), 303);
   }
 
+  if (action.startsWith('content-')) {
+    const result = await contentAction(
+      env,
+      action,
+      form,
+      typeof back === 'string' ? back : '/admin/manage/content',
+      (what, target, detail) => log(env, admin, what, target, detail),
+    );
+    if ('page' in result)
+      return { confirm: result.page, back: '/admin/manage/content' };
+    return redirect(
+      backTo(back, 'notice' in result ? result.notice : result.error),
+      303,
+    );
+  }
+
   if (action.startsWith('notice-send:')) {
     const [project = '', version = ''] = action.slice(12).split('@');
     const names = (await catalog(env))[project];
@@ -1467,6 +1522,8 @@ export async function manage(
     );
   }
 
+  if (path === '/admin/manage/content/media') return libraryImage(env, url);
+
   const back =
     path +
     url.search.replace(/([?&])notice=[^&]*&?/, '$1').replace(/[?&]$/, '');
@@ -1478,6 +1535,7 @@ export async function manage(
     '/admin/manage/downloads': ['Lượt tải', () => downloadsPage(env, ctx)],
     '/admin/manage/users': ['Người dùng', () => usersPage(env, url)],
     '/admin/manage/releases': ['Email bản mới', () => releasesPage(env, back)],
+    '/admin/manage/content': ['Nội dung', () => contentPage(env, back)],
     '/admin/manage/crashes': ['Báo lỗi app', () => crashesPage(env, url, back)],
     '/admin/manage/settings': ['Cài đặt', () => settingsPage(env, url)],
     '/admin/manage/log': ['Nhật ký', () => logPage(env, url)],

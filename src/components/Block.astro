@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { field, imageField } from '../lib/edit';
+
+// A content block added at /admin/manage/content (src/content/blocks). Every
+// text in it is editable on the page (field()); the picture too.
+interface Props {
+  block: CollectionEntry<'blocks'>;
+}
+const { block } = Astro.props;
+const { data, filePath: file } = block;
+const titleId = `block-${data.id}`;
+---
+
+<section
+  class:list={['block', `block-${data.type}`, 'wrap']}
+  aria-labelledby={titleId}
+  data-edit={`/admin/manage/content#${titleId}`}
+>
+  {data.type === 'media' && data.image ? (
+    <div class="block-media-grid">
+      <Image
+        class="block-picture"
+        src={data.image}
+        alt={data.imageAlt ?? ''}
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 720px) 100vw, 50vw"
+        format="webp"
+        loading="lazy"
+        {...imageField(file, 'image')}
+      />
+      <div class="block-copy">
+        <h2 id={titleId} {...field(file, 'heading')}>
+          {data.heading}
+        </h2>
+        {data.text && <p {...field(file, 'text')}>{data.text}</p>}
+        {data.buttons.length > 0 && (
+          <div class="actions">
+            {data.buttons.map((button, index) => (
+              <a
+                class:list={['button', { 'button-quiet': index > 0 }]}
+                href={button.href}
+                {...field(file, `buttons.${index}.label`)}
+              >
+                {button.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  ) : (
+    <div class:list={[{ 'block-cta-panel': data.type === 'cta' }]}>
+      <div class="section-heading">
+        <h2 id={titleId} {...field(file, 'heading')}>
+          {data.heading}
+        </h2>
+        {data.text && <p {...field(file, 'text')}>{data.text}</p>}
+      </div>
+      {data.type === 'cards' && (
+        <ul class="block-card-list">
+          {data.cards.map((card, index) => (
+            <li class="block-card">
+              <h3>
+                {card.href ? (
+                  <a href={card.href} {...field(file, `cards.${index}.title`)}>
+                    {card.title}
+                  </a>
+                ) : (
+                  <span {...field(file, `cards.${index}.title`)}>
+                    {card.title}
+                  </span>
+                )}
+              </h3>
+              <p {...field(file, `cards.${index}.text`)}>{card.text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {data.buttons.length > 0 && (
+        <div class="actions">
+          {data.buttons.map((button, index) => (
+            <a
+              class:list={['button', { 'button-quiet': index > 0 }]}
+              href={button.href}
+              {...field(file, `buttons.${index}.label`)}
+            >
+              {button.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+</section>

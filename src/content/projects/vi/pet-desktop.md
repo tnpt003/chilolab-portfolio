@@ -2,12 +2,12 @@
 title: Pet Desktop
 slug: pet-desktop
 locale: vi
-description: Một chú mèo nhỏ sống ngay trên desktop Windows của bạn. Bế, vuốt ve, cho ăn, thay đồ cho mèo; lúc nào thích thì dắt mèo đi phiêu lưu đánh slime. App tự cập nhật khi có bản mới.
+description: Một chú mèo nhỏ sống ngay trên desktop Windows của bạn. Bế, vuốt ve, cho ăn, thay đồ cho mèo. Bạn cũng có thể dắt mèo đi đánh slime. App tự cập nhật khi có bản mới.
 kind: pet
 order: 1
 stack: ['C#', 'WPF', '.NET 10', 'Python']
 featuredVersion: '1.5.2'
-downloadNote: 'Bộ cài chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Cứ giữ file lại và chạy tiếp; không cần quyền admin.'
+downloadNote: 'Bộ cài chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Bấm Keep rồi Run anyway như các bước bên dưới. Không cần quyền admin.'
 install:
   - icon: download
     title: 'Tải bộ cài'

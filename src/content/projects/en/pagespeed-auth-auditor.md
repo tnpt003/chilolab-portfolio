@@ -6,7 +6,7 @@ description: A website QA app for Windows. Check URL health, crawl a whole site,
 kind: auditor
 order: 2
 stack: ['Electron', 'Node.js', 'Lighthouse', 'Puppeteer', 'ExcelJS']
-downloadNote: 'The app is not code-signed yet, so your browser and Windows may warn you when you download and run it. Keep the file and carry on; no admin rights needed. Google Chrome is required.'
+downloadNote: 'The app is not code-signed yet, so your browser and Windows may warn you when you download and run it. Choose Keep, then Run anyway, as in the steps below. You don’t need admin rights. Google Chrome is required.'
 install:
   - icon: download
     title: 'Download the installer'

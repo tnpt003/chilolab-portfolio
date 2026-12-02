@@ -188,6 +188,80 @@ const sectionList = <const T extends readonly [string, ...string[]]>(
     .refine((list) => new Set(list).size === list.length, 'Each section once.')
     .refine((list) => list.includes('hero' as T[number]), 'Keep the hero.');
 
+// Content blocks the owner adds from /admin/manage/content (Drupal-style):
+// one YAML file per block and locale (src/content/blocks/<locale>/<id>.yml),
+// shown on the homepage or the About page after one of its sections, or at
+// the end. Both languages share id, page, place, order, type, draft and the
+// picture (checked in src/lib/content.ts); the text is per language.
+const pageSections = {
+  home: ['hero', 'projects', 'me', 'about'],
+  about: [
+    'hero',
+    'experience',
+    'how',
+    'skills',
+    'journey',
+    'courses',
+    'built',
+    'languages',
+    'contact',
+  ],
+} as const;
+const blockLink = z
+  .string()
+  .regex(/^(\/|https:\/\/|mailto:)/, 'Use /path, https://… or mailto:…');
+const blocks = defineCollection({
+  loader: glob({
+    pattern: '**/*.yml',
+    base: './src/content/blocks',
+    generateId: ({ entry }) => entry.replace(/\.yml$/, ''),
+  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        locale: z.enum(['vi', 'en']),
+        page: z.enum(['home', 'about']),
+        /** A section of that page the block follows, or "end". */
+        after: z.string(),
+        order: z.number().int().default(0),
+        draft: z.boolean().default(false),
+        type: z.enum(['text', 'media', 'cta', 'cards']),
+        heading: line,
+        text: line.optional(),
+        image: image().optional(),
+        imageAlt: line.optional(),
+        buttons: z
+          .array(z.object({ label: line, href: blockLink }))
+          .max(2)
+          .default([]),
+        cards: z
+          .array(
+            z.object({ title: line, text: line, href: blockLink.optional() }),
+          )
+          .max(4)
+          .default([]),
+      })
+      .superRefine((data, ctx) => {
+        const problem = (message: string) =>
+          ctx.addIssue({ code: 'custom', message });
+        const sections: readonly string[] = pageSections[data.page];
+        if (data.after !== 'end' && !sections.includes(data.after))
+          problem(`after must be "end" or one of: ${sections.join(', ')}`);
+        if (data.type === 'text' && !data.text)
+          problem('A text block needs text.');
+        if (
+          data.type === 'media' &&
+          !(data.image && data.imageAlt && data.text)
+        )
+          problem('A picture block needs image, imageAlt and text.');
+        if (data.type === 'cta' && !data.buttons.length)
+          problem('A call-to-action block needs a button.');
+        if (data.type === 'cards' && data.cards.length < 2)
+          problem('A cards block needs 2 to 4 cards.');
+      }),
+});
+
 // The About page and the homepage teaser, one YAML file per locale
 // (src/content/profile/<locale>.yml), edited in the CMS.
 const profile = defineCollection({
@@ -488,6 +562,25 @@ const ui = defineCollection({
         deployDone: line,
         deployReload: line,
         deploySlow: line,
+        /** On-page editing (worker/live.ts); {n} changes, {error} code. */
+        live: z.object({
+          edit: line,
+          stop: line,
+          hint: line,
+          saved: line,
+          failed: line,
+          pending: line,
+          publish: line,
+          publishing: line,
+          published: line,
+          publishFailed: line,
+          discard: line,
+          discardConfirm: line,
+          image: line,
+          uploading: line,
+          imageTooLarge: line,
+          imageType: line,
+        }),
       }),
       // Small interface text: skip link, 404, gallery, install steps, video.
       chrome: z.object({
@@ -622,6 +715,7 @@ const privacy = defineCollection({
 
 export const collections = {
   projects,
+  blocks,
   versions,
   notes,
   profile,

@@ -2,7 +2,7 @@
 title: chilolab.com
 slug: chilolab-website
 locale: en
-description: The website you are reading, in two languages, with sign-in, comments and feedback. Every push runs 106 server tests and 55 browser scenarios, including WCAG 2.1 AA accessibility checks.
+description: The website you are reading, in two languages, with sign-in, comments and feedback. Every push runs 131 server tests and 58 browser scenarios, including WCAG 2.1 AA accessibility checks.
 kind: site
 order: 3
 stack:
@@ -30,18 +30,18 @@ Every time code is pushed to GitHub, GitHub Actions runs, in order:
 
 - **Format and types** (Prettier, strict TypeScript): the code is formatted and type-safe, both the pages and the Worker.
 - **Build** (build check script): the site builds, and the build contains what it should.
-- **Server** (node:test): 106 tests against a real SQLite database built from the migrations: admin access, sign-in, privacy rules for sessions and IPs, comments, feedback, new version emails, daily cleanup.
-- **Browser** (Playwright): 55 scenarios, each run twice, on desktop and on an iPhone 13 sized screen.
+- **Server** (node:test): 131 tests against a real SQLite database built from the migrations: admin access, sign-in, privacy rules for sessions and IPs, comments, feedback, new version emails, daily cleanup.
+- **Browser** (Playwright): 58 scenarios, each run twice, on desktop and on an iPhone 13 sized screen.
 - **Accessibility** (axe-core): 30 pages in both languages must have no WCAG 2.1 AA violations. Each must also have exactly one main heading, no sideways scrolling, and a keyboard-usable skip link.
 - **Packaging** (Docker): the site is packed into a Docker image and given a quick smoke test.
 
 Outside services (Google, email delivery, bot protection) are stubbed in the tests, so they send no real mail and need no real accounts.
 
-Figures as of 26 November 2026.
+Figures as of 2 December 2026.
 
 ## Bugs the tests caught
 
-A test earns its place when it finds a bug. Three real ones, all fixed:
+Three real bugs the tests caught, all fixed:
 
 - **A button that would not hide.** The unsubscribe button stayed visible after being hidden, because the button's display style overrode the `hidden` attribute. The browser tests caught it; `hidden` now always hides.
 - **Text too faint.** The year numbers on the About page's journey had a 1.62:1 contrast against the background. axe caught it; it is now 3.2:1, AA for large text, and still faded.
@@ -49,7 +49,7 @@ A test earns its place when it finds a bug. Three real ones, all fixed:
 
 ## What is not tested yet
 
-Saying where testing stops is part of testing:
+What the tests do not cover yet:
 
 - Browser tests run on Chromium only. The iPhone screen is a size emulation, not real Safari, and Firefox is not tested automatically.
 - There are no automated load or performance tests yet.

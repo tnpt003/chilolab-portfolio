@@ -2,14 +2,17 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import WindowBar from './WindowBar.astro';
+import { imageField } from '../lib/edit';
 interface Props {
   kind: 'pet' | 'auditor' | 'site';
   label: string;
   title: string;
   meta?: string;
   preview?: { image: ImageMetadata; alt: string; caption?: string };
+  /** The project file, so the owner can swap the picture on the page. */
+  file?: string;
 }
-const { kind, label, title, meta, preview } = Astro.props;
+const { kind, label, title, meta, preview, file } = Astro.props;
 ---
 
 <figure class:list={['project-visual', kind]}>
@@ -24,6 +27,7 @@ const { kind, label, title, meta, preview } = Astro.props;
         sizes="(max-width: 720px) 100vw, 60vw"
         format="webp"
         loading="lazy"
+        {...imageField(file, 'preview.image')}
       />
     ) : (
       <div class="concept" aria-hidden="true">

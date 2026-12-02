@@ -72,6 +72,36 @@ Collection **Quyền riêng tư / Privacy** có hai form (Website, Ứng dụng 
 - Có thay đổi thì đổi **Ngày cập nhật** ở tiếng Việt; bản tiếng Anh tự nhận cùng ngày.
 - Website sắp thu thập loại dữ liệu mới thì cập nhật trang này **trước** khi bật tính năng (docs/DATA-ROADMAP.md). Bản nháp cho phần báo lỗi app nằm ở docs/CRASH-REPORTS.md, chỉ dán vào khi app thật sự có tính năng đó.
 
+## Sửa trực tiếp trên trang
+
+Từ 2026-12-02, chủ site sửa chữ và thay ảnh ngay trên website, giống WordPress: lưu là khách thấy luôn, không cần chờ build. Sveltia vẫn dùng cho thân bài Markdown, thêm mục mới và các trường không phải chữ (trạng thái, ngày, link).
+
+1. Đăng nhập owner, mở trang cần sửa và bấm **Sửa trên trang** ở dải vàng.
+2. Chữ sửa được có viền chấm vàng. Bấm vào, gõ, rồi **Enter** để lưu (**Esc** để hủy). Khách thấy chữ mới trong vòng 10 giây.
+3. Ảnh sửa được (ảnh dự án, bộ sưu tập ảnh, ảnh chân dung) có nút **Thay ảnh**. Chọn PNG, JPEG hoặc WebP (tối đa 8 MB). Ảnh đổi cho cả hai ngôn ngữ.
+4. Xong thì bấm **Xuất bản (n)**: mọi thay đổi được ghi vào file YAML/Markdown trong **một** commit, ảnh vào `src/assets/live/`. Site build lại ở nền (1–3 phút), trong lúc đó trang vẫn hiện bản đã sửa. Dải vàng báo khi bản build lên.
+5. **Bỏ thay đổi** xóa mọi chỗ sửa chưa xuất bản; trang trở về bản đang có.
+
+Lưu ý:
+
+- Mỗi ngôn ngữ sửa riêng: sửa `/en/...` là sửa bản tiếng Anh. Nhớ sửa cả bản kia.
+- Chỉ sửa được chữ một dòng (tiêu đề, đoạn giới thiệu, menu, footer, mô tả dự án, tóm tắt phiên bản, mục trang Về mình). Thân bài Markdown, thẻ `<title>` và mô tả cho Google đổi theo khi bản build xuất bản lên.
+- Chưa xuất bản mà sửa cùng trường đó trong Sveltia thì chữ trên trang vẫn là chữ sửa trực tiếp cho tới khi xuất bản hoặc bỏ thay đổi.
+- Xuất bản báo `commit_failed` khi `main` vừa có commit khác (ví dụ một lần Save trong Sveltia): đợi vài giây rồi bấm lại.
+- Thêm phần mới vào trang thì gắn `field()` / `imageField()` từ `src/lib/edit.ts` cho chữ và ảnh của nó. `npm run verify` kiểm tra mọi chỗ gắn đều trỏ đúng trường và đúng chữ.
+
+## Trang Nội dung: khối và thư viện ảnh
+
+`/admin/manage/content` (menu **Nội dung → Sửa trang, khối, ảnh**) gom việc quản lý nội dung kiểu WordPress/Drupal, không cần Sveltia:
+
+- **Sửa trên trang**: danh sách chỗ đã sửa trực tiếp (chữ, ảnh), nút **Xuất bản** và **Bỏ** từng chỗ hoặc tất cả.
+- **Khối nội dung**: khối tự thêm vào trang chủ hoặc trang Về mình, đặt **sau một phần có sẵn** hoặc ở cuối trang (giống region/block của Drupal). Bốn loại: **Chữ** (tiêu đề + đoạn văn), **Ảnh + chữ** (kèm tối đa 2 nút), **Kêu gọi hành động** (dải màu đậm, 1–2 nút), **Danh sách thẻ** (2–4 thẻ, link tùy chọn). Form nhận cả tiếng Việt và tiếng Anh một lần; thiếu hay sai thì form hiện lại kèm lỗi, không commit gì. Mỗi khối có **Đổi vị trí** (vị trí, thứ tự, nháp) và **Xóa**.
+- **Thư viện ảnh**: ảnh trong `src/assets` (trừ `certificates/`, có thông tin cá nhân), tải ảnh mới vào `src/assets/live/`.
+
+Thêm, đổi vị trí, xóa khối và tải ảnh lên đều là **một commit** lên `main` (qua `CMS_GITHUB_TOKEN`, `worker/repo.ts`), nên cần một lần build (1–3 phút) mới thấy trên site. Khi khối đã lên, chữ trong khối (tiêu đề, đoạn văn, nút, thẻ) và ảnh của nó sửa trực tiếp trên trang như mọi chỗ khác; nút ✎ Sửa của khối mở đúng dòng của nó ở trang Nội dung. Link trong nút và thẻ phải bắt đầu bằng `/`, `https://` hoặc `mailto:`; bản tiếng Anh nên trỏ tới `/en/...`.
+
+File khối nằm ở `src/content/blocks/<vi|en>/<id>.yml` (schema `blocks` trong `src/content.config.ts`, hiển thị bằng `src/components/Block.astro`). Build báo lỗi nếu một khối thiếu một ngôn ngữ, hoặc hai bản khác nhau ở vị trí, loại, ảnh hay số nút/thẻ.
+
 ## Dùng CMS online bằng tài khoản owner (Gmail)
 
 Trên chilolab.com, `/admin` chỉ mở cho phiên đăng nhập owner (`users.role = 'owner'`), giống `/admin/manage`. Không cần tài khoản GitHub riêng trong trình duyệt: Worker (`worker/cms.ts`) giữ một GitHub token dạng secret và chỉ trao nó cho phiên owner.

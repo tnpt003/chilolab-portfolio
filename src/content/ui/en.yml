@@ -7,8 +7,8 @@ site:
   about: About ChiloLab
   switch: Tiếng Việt
   homeTitle: Nguyễn Tấn Phát, BA/QC and software maker
-  title: Hi, I’m Phát. I test software for a living, and build my own apps on the side.
-  intro: 'I’m a BA/QC at WeebPal and an Information Technology graduate from HUFLIT. Here you’ll find two Windows apps I wrote and release myself: a cat that lives right on your desktop, and a tool for checking websites.'
+  title: Welcome to my website
+  intro: This is where I work out my ideas and record my journey in IT. If you stop by, leave a comment!
   metaDescription: 'Portfolio of Nguyễn Tấn Phát, BA/QC at WeebPal and Information Technology graduate of HUFLIT. Experience, skills and two self-made Windows apps: Pet Desktop and PageSpeed-Auth-Auditor.'
   explore: See my projects
   aboutCta: About me
@@ -19,9 +19,9 @@ site:
   selected: Each project has its own page, a version history and a place for your feedback.
   detail: Explore project
   back: All projects
-  aboutText: ChiloLab is my little corner for trying out ideas. The ones that work become real apps, released version by version and improved from what people tell me. Download Pet Desktop to play, see what’s new in each version, or sign in to comment and report bugs.
+  aboutText: ChiloLab is where I put the apps I build in my free time. I release them here and fix what people report. Download Pet Desktop to play, see what’s new in each version, or sign in to comment and report bugs.
   preview: Concept illustration, not a product screenshot
-  footer: Small ideas, real releases, shaped by feedback.
+  footer: I make small apps and fix them based on what people tell me.
   copyright: '© {year} Nguyễn Tấn Phát, ChiloLab'
   brand: ChiloLab
   demo: Try it
@@ -189,6 +189,23 @@ owner:
   deployDone: The new version is live.
   deployReload: Reload the page
   deploySlow: 'The build has taken over {minutes} min and may have failed. Check Workers Builds on Cloudflare.'
+  live:
+    edit: Edit on page
+    stop: Done
+    hint: Click text with a dotted outline to edit it, Enter saves, Esc cancels. Use Replace picture to change a picture.
+    saved: Saved. Visitors see it now.
+    failed: Not saved. Try again.
+    pending: '{n} unpublished changes'
+    publish: Publish
+    publishing: Publishing…
+    published: Published. The site is building the final version.
+    publishFailed: 'Could not publish ({error}). Try again in a few minutes.'
+    discard: Discard changes
+    discardConfirm: 'Discard {n} unpublished changes? Pages go back to the current version.'
+    image: Replace picture
+    uploading: Uploading the picture…
+    imageTooLarge: The picture is larger than 8 MB. Choose a smaller one.
+    imageType: PNG, JPEG or WebP pictures only.
 chrome:
   shareImage: ../../assets/pet-battle-hub.png
   skip: Skip to content

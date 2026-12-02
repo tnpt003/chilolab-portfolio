@@ -1,4 +1,6 @@
 import { baseHeaders, json, randomToken, redirect, type Env } from './env';
+import { settleLive } from './live';
+import { SITE_REPO } from './repo';
 import { currentUser } from './session';
 
 // Sveltia CMS (public/admin) signs in through the owner's site account
@@ -96,9 +98,6 @@ export async function cmsAuth(request: Request, env: Env) {
   });
 }
 
-/** The repository the CMS saves to (public/admin/config.yml, backend.repo). */
-const SITE_REPO = 'tnpt003/chilolab-portfolio';
-
 /**
  * Deploy status for the owner bar: the commit the live site was built from
  * (/build.json, written at build time) against the newest commit on main.
@@ -130,6 +129,10 @@ export async function cmsDeploy(request: Request, env: Env) {
     sha: string;
     commit: { message: string; committer: { date: string } };
   };
+  // The live site is built from the newest commit: published on-page edits
+  // are in the pages now, so their overlay rows can go (worker/live.ts).
+  if (live === commit.sha)
+    await settleLive(env).catch((error) => console.error('settle', error));
   return json({
     live,
     latest: {

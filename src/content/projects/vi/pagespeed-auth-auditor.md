@@ -6,7 +6,7 @@ description: Ứng dụng QA website trên Windows. Kiểm tra trạng thái t�
 kind: auditor
 order: 2
 stack: ['Electron', 'Node.js', 'Lighthouse', 'Puppeteer', 'ExcelJS']
-downloadNote: 'App chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Cứ giữ file lại và chạy tiếp; không cần quyền admin. Cần có Google Chrome.'
+downloadNote: 'App chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Bấm Keep rồi Run anyway như các bước bên dưới. Không cần quyền admin. Cần có Google Chrome.'
 install:
   - icon: download
     title: 'Tải bộ cài'

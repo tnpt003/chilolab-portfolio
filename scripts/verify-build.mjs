@@ -148,3 +148,73 @@ for (const route of routes.keys())
       !routes.get(route).includes('name="robots" content="noindex"'),
       `Draft note in the build: ${route}`,
     );
+
+// On-page editing (worker/live.ts): every data-cms element must point at a
+// text field that exists, holds exactly the text shown, and that the Worker
+// accepts; every data-cms-image at an image field. A wrong path would save an
+// edit that cannot be published.
+{
+  const { isScalar, parseDocument } = await import('yaml');
+  // Run with tests/worker/hooks.mjs (package.json), which resolves the
+  // Worker's extensionless imports.
+  const { parseKey } = await import('../worker/live.ts');
+  const docs = new Map();
+  const load = async (file) => {
+    if (!docs.has(file)) {
+      let text = await readFile(new URL(`../${file}`, import.meta.url), 'utf8');
+      if (file.endsWith('.md'))
+        text = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? '';
+      docs.set(file, parseDocument(text));
+    }
+    return docs.get(file);
+  };
+  const decode = (html) =>
+    html
+      .replace(/<[^>]*>/g, '')
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([\da-f]+);/gi, (_, n) =>
+        String.fromCodePoint(parseInt(n, 16)),
+      )
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .trim();
+  let checked = 0;
+  for (const [route, html] of routes) {
+    for (const match of html.matchAll(
+      /<(\w+)\b[^>]*?\sdata-cms(-image)?="([^"]+)"[^>]*>/g,
+    )) {
+      const [, tag, image, key] = match;
+      const kind = image ? 'image' : 'text';
+      assert.ok(parseKey(key, kind), `${route}: Worker refuses ${key}`);
+      const [file, path] = key.split('#');
+      const doc = await load(file);
+      const node = doc.getIn(
+        path
+          .split('.')
+          .map((part) => (/^\d+$/.test(part) ? Number(part) : part)),
+        true,
+      );
+      assert.ok(
+        isScalar(node) && typeof node.value === 'string',
+        `${route}: ${key} is not a ${kind} field`,
+      );
+      if (!image) {
+        // The element's own text, up to its closing tag (no nesting).
+        const rest = html.slice(match.index + match[0].length);
+        const inner = rest.slice(0, rest.indexOf(`</${tag}>`));
+        assert.equal(
+          decode(inner),
+          node.value.replace(/\s+/g, ' ').trim(),
+          `${route}: ${key} shows other text`,
+        );
+      }
+      checked++;
+    }
+  }
+  assert.ok(checked > 0, 'No data-cms fields found');
+  console.log(`Verified ${checked} on-page editable fields.`);
+}
