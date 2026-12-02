@@ -27,7 +27,7 @@ current: Current
 duties:
   - Work directly in English with overseas clients and agencies to clarify requirements, confirm scope and report defects.
   - Contribute to website projects for overseas agencies and to projects for Japanese companies in manufacturing, online learning (LMS) and digital transformation.
-  - Write requirement documents and test cases, test features and APIs, and follow defects through to closure.
+  - Write requirement documents and test cases, test features and APIs, run regression tests before each handover, and write bug reports in Jira that I follow through to closure.
 educationTitle: Education
 education: Information Technology, Ho Chi Minh City University of Foreign Languages – Information Technology (HUFLIT)
 educationPeriod: Graduated 2026
@@ -55,6 +55,8 @@ skills:
       - Tested the MoMo and VNPay payment APIs
       - NUnit unit tests, Excel reports
       - Built my own website QA tool
+      - Test cases in Excel and Google Sheets, bug reports in Jira
+      - Web testing with Chrome DevTools
       - Browser test automation with Playwright
       - Accessibility testing with axe-core (WCAG 2.1 AA)
       - Web performance audits with Lighthouse and PageSpeed

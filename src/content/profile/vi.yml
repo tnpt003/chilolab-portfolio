@@ -27,7 +27,7 @@ current: Hiện tại
 duties:
   - Làm việc trực tiếp bằng tiếng Anh với khách hàng và agency nước ngoài để làm rõ yêu cầu, xác nhận phạm vi và báo lỗi.
   - Tham gia dự án website cho agency nước ngoài và dự án cho doanh nghiệp Nhật Bản trong các mảng sản xuất, đào tạo trực tuyến (LMS) và chuyển đổi số.
-  - Viết tài liệu yêu cầu và test case, kiểm thử chức năng và API, theo dõi lỗi đến khi đóng.
+  - Viết tài liệu yêu cầu và test case, kiểm thử chức năng và API, kiểm thử hồi quy trước mỗi lần bàn giao, viết bug report trên Jira và theo dõi lỗi đến khi đóng.
 educationTitle: Học vấn
 education: Ngành Công nghệ thông tin, Trường Đại học Ngoại ngữ – Tin học TP.HCM (HUFLIT)
 educationPeriod: Tốt nghiệp 2026
@@ -55,6 +55,8 @@ skills:
       - Kiểm thử API thanh toán MoMo, VNPay
       - Unit test với NUnit, báo cáo Excel
       - Tự làm công cụ QA website
+      - Test case trên Excel, Google Sheets; bug report trên Jira
+      - Kiểm thử web với Chrome DevTools
       - Kiểm thử tự động trên trình duyệt với Playwright
       - Kiểm thử khả năng truy cập với axe-core (WCAG 2.1 AA)
       - Đo hiệu năng web với Lighthouse và PageSpeed
