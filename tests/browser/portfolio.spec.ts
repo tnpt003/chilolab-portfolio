@@ -34,6 +34,8 @@ const routes = [
   '/en/user/unsubscribe',
   '/privacy',
   '/en/privacy',
+  '/terms',
+  '/en/terms',
 ];
 
 for (const route of routes) {

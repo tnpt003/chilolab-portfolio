@@ -98,12 +98,12 @@ export async function getUi(locale: Locale) {
 }
 
 /**
- * The privacy policy for a locale (src/content/privacy/<locale>/site.md and
- * app.md). Both languages must carry the same `updated` date.
+ * The privacy policy for a locale (src/content/privacy/<locale>/site.md,
+ * app.md and auditor.md). Both languages must carry the same `updated` date.
  */
 export async function getPrivacy(locale: Locale) {
   const entries = await getCollection('privacy');
-  const find = (language: Locale, part: 'site' | 'app') => {
+  const find = (language: Locale, part: 'site' | 'app' | 'auditor') => {
     const found = entries.filter(
       ({ data }) => data.locale === language && data.part === part,
     );
@@ -113,12 +113,36 @@ export async function getPrivacy(locale: Locale) {
       );
     return found[0];
   };
-  for (const language of locales) find(language, 'app');
+  for (const language of locales) {
+    find(language, 'app');
+    find(language, 'auditor');
+  }
   if (find('vi', 'site').data.updated !== find('en', 'site').data.updated)
     throw new Error(
       'Privacy policy: the updated date must match in vi and en.',
     );
-  return { site: find(locale, 'site'), app: find(locale, 'app') };
+  return {
+    site: find(locale, 'site'),
+    app: find(locale, 'app'),
+    auditor: find(locale, 'auditor'),
+  };
+}
+
+/**
+ * The terms of use for a locale (src/content/terms/<locale>/terms.md). Both
+ * languages must carry the same `updated` date.
+ */
+export async function getTerms(locale: Locale) {
+  const entries = await getCollection('terms');
+  const find = (language: Locale) => {
+    const found = entries.filter(({ data }) => data.locale === language);
+    if (found.length !== 1)
+      throw new Error(`Terms of use need exactly one ${language} file.`);
+    return found[0];
+  };
+  if (find('vi').data.updated !== find('en').data.updated)
+    throw new Error('Terms of use: the updated date must match in vi and en.');
+  return find(locale);
 }
 
 /**

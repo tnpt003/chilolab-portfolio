@@ -142,6 +142,8 @@ user:
     blocked: Tài khoản này đã bị khóa.
   newAccount: Chưa có tài khoản? Lần đầu đăng nhập sẽ tự tạo tài khoản.
   agree: Khi tiếp tục, bạn đồng ý với
+  terms: Điều khoản sử dụng
+  and: và
   privacy: Chính sách quyền riêng tư
   unavailable: Đăng nhập bằng Google chưa được bật. Vui lòng quay lại sau.
   errors:
@@ -308,6 +310,8 @@ menu:
           href: /about
         - label: Quyền riêng tư
           href: /privacy
+        - label: Điều khoản sử dụng
+          href: /terms
         - label: Đăng nhập / tài khoản
           href: /user/login
 layout:

@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getTerms, type Locale } from '../lib/content';
+import { editTerms } from '../lib/edit';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+// Text lives in src/content/terms/<locale>/terms.md (CMS: Điều khoản sử dụng).
+const terms = await getTerms(locale);
+const { Content } = await render(terms);
+const { data } = terms;
+---
+
+<Base
+  title={data.title}
+  description={data.description}
+  locale={locale}
+  slug="terms"
+  edit={editTerms(locale)}
+>
+  <article class="wrap prose privacy-page" data-edit={editTerms(locale)}>
+    <h1>{data.title}</h1>
+    <p class="lead">{data.lead}</p>
+    <p>
+      {data.updatedLabel}
+      <time datetime={data.updated}>{data.updated}</time>
+    </p>
+    <Content />
+  </article>
+</Base>

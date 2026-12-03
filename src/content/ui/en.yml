@@ -142,6 +142,8 @@ user:
     blocked: This account has been blocked.
   newAccount: No account yet? Your first sign-in creates one.
   agree: By continuing you accept the
+  terms: Terms of use
+  and: and the
   privacy: Privacy policy
   unavailable: Google sign-in is not enabled yet. Please check back later.
   errors:
@@ -308,6 +310,8 @@ menu:
           href: /en/about
         - label: Privacy
           href: /en/privacy
+        - label: Terms of use
+          href: /en/terms
         - label: Sign in / account
           href: /en/user/login
 layout:

@@ -2,11 +2,15 @@
 locale: vi
 part: site
 title: Chính sách quyền riêng tư
-description: ChiloLab và ứng dụng Desktop Pet thu thập dữ liệu gì, vì sao, lưu ở đâu và cách xóa.
-lead: ChiloLab là website cá nhân của Nguyễn Tấn Phát. Trang này mô tả đúng những gì website lưu lại, và cách ứng dụng Desktop Pet dùng dữ liệu.
+description: ChiloLab cùng hai ứng dụng Desktop Pet và PageSpeed-Auth-Auditor thu thập dữ liệu gì, vì sao, lưu ở đâu và cách xóa.
+lead: ChiloLab là website cá nhân của Nguyễn Tấn Phát. Trang này mô tả đúng những gì website lưu lại, và cách hai ứng dụng Desktop Pet và PageSpeed-Auth-Auditor dùng dữ liệu.
 updatedLabel: 'Cập nhật lần cuối:'
-updated: 2026-12-01
+updated: 2026-12-03
 ---
+
+## Ai chịu trách nhiệm
+
+Bên kiểm soát và xử lý dữ liệu cá nhân trên website là chủ website, Nguyễn Tấn Phát. Liên hệ: contact@chilolab.com hoặc [trang góp ý](/pet-desktop/feedback). Dữ liệu chỉ được dùng cho đúng mục đích ghi dưới đây, không bán và không dùng cho quảng cáo.
 
 ## Dữ liệu được lưu
 
@@ -40,3 +44,17 @@ Nội dung bình luận được kiểm tra tự động (danh sách từ và m�
 - Xóa tài khoản trong [trang tài khoản](/user/account) sẽ xóa tên, email, đăng ký nhận email và nội dung mọi bình luận của bạn ngay lập tức.
 - Góp ý (cùng ảnh đính kèm) được giữ đến khi chủ website xử lý xong rồi xóa. Muốn xóa sớm hoặc có câu hỏi, hãy gửi qua [trang góp ý](/pet-desktop/feedback).
 - Mỗi tuần, cơ sở dữ liệu được sao lưu vào một kho riêng tư chỉ chủ website mở được, để khôi phục khi có sự cố. Mỗi bản sao lưu giữ tối đa 12 tuần, nên dữ liệu đã xóa có thể còn trong bản sao lưu cũ tới 12 tuần rồi mới mất hẳn.
+
+## Dữ liệu lưu ở nước ngoài
+
+Cloudflare, Google và Resend là công ty ở Hoa Kỳ. Dữ liệu ghi ở trên có thể được lưu và xử lý trên máy chủ của họ ở ngoài Việt Nam, kể cả ở Hoa Kỳ. Khi đăng nhập, bạn đồng ý với việc này.
+
+## Quyền của bạn
+
+- **Biết và xem:** trang này ghi mọi thứ website lưu; trang tài khoản hiện tên, email và các đăng ký của bạn. Muốn nhận bản sao toàn bộ dữ liệu về bạn, hãy gửi email.
+- **Sửa:** đổi tên hiển thị trong trang tài khoản, sửa bình luận bất cứ lúc nào. Muốn sửa dữ liệu khác, hãy gửi email.
+- **Xóa và rút lại đồng ý:** xóa tài khoản, xóa bình luận hoặc hủy đăng ký email như ghi ở trên. Rút lại đồng ý không ảnh hưởng đến việc xử lý đã diễn ra trước đó.
+- **Phản đối hoặc hạn chế xử lý:** gửi email, nói rõ dữ liệu nào và lý do.
+- **Khiếu nại:** liên hệ contact@chilolab.com trước để mình giải quyết. Bạn cũng có quyền khiếu nại tới cơ quan bảo vệ dữ liệu cá nhân: ở Việt Nam là Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (Bộ Công an); ở Liên minh châu Âu là cơ quan bảo vệ dữ liệu nơi bạn sống.
+
+Mình trả lời yêu cầu trong thời hạn pháp luật quy định. Để bảo vệ dữ liệu của bạn, mình có thể hỏi xác nhận rằng yêu cầu gửi từ email của tài khoản.

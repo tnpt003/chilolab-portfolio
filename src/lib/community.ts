@@ -9,6 +9,8 @@ export const feedbackPath = (locale: Locale, project: string) =>
   `${locale === 'en' ? '/en' : ''}/${project}/feedback`;
 export const privacyPath = (locale: Locale) =>
   locale === 'en' ? '/en/privacy' : '/privacy';
+export const termsPath = (locale: Locale) =>
+  locale === 'en' ? '/en/terms' : '/terms';
 
 // Projects whose public download count comes from GitHub Releases
 // (worker/github.ts keeps the matching repository and file names).

@@ -55,6 +55,11 @@ export const field = (file: string | undefined, path: string) =>
 export const imageField = (file: string | undefined, path: string) =>
   file ? { 'data-cms-image': `${file}#${path}` } : {};
 
-/** The privacy policy: the website part or the Desktop Pet part. */
-export const editPrivacy = (_locale: Locale, part: 'site' | 'app') =>
-  cms('privacy', `privacy_${part}`);
+/** The privacy policy: the website, Desktop Pet or Auditor part. */
+export const editPrivacy = (
+  _locale: Locale,
+  part: 'site' | 'app' | 'auditor',
+) => cms('privacy', `privacy_${part}`);
+
+/** The terms of use. */
+export const editTerms = (_locale: Locale) => cms('terms', 'terms');

@@ -9,10 +9,12 @@ interface Props {
 }
 const { locale } = Astro.props;
 const slime = (await getUi(locale)).slime;
-// Text lives in src/content/privacy/<locale>/{site,app}.md (CMS: Quyền riêng tư).
-const { site, app } = await getPrivacy(locale);
+// Text lives in src/content/privacy/<locale>/{site,app,auditor}.md
+// (CMS: Quyền riêng tư).
+const { site, app, auditor } = await getPrivacy(locale);
 const { Content: SiteContent } = await render(site);
 const { Content: AppContent } = await render(app);
+const { Content: AuditorContent } = await render(auditor);
 const { data } = site;
 ---
 
@@ -39,6 +41,10 @@ const { data } = site;
     <section data-edit={editPrivacy(locale, 'app')}>
       <h2 id="desktop-pet">{app.data.title}</h2>
       <AppContent />
+    </section>
+    <section data-edit={editPrivacy(locale, 'auditor')}>
+      <h2 id="pagespeed-auth-auditor">{auditor.data.title}</h2>
+      <AuditorContent />
     </section>
   </article>
 </Base>

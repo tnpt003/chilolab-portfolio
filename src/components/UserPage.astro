@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from './Logo.astro';
 import { getUi, listProjects, pathFor, type Locale } from '../lib/content';
-import { privacyPath, userPath } from '../lib/community';
+import { privacyPath, termsPath, userPath } from '../lib/community';
 import { listVersions } from '../lib/versions';
 interface Props {
   locale: Locale;
@@ -136,7 +136,8 @@ const siteKey: string =
         </div>
         <p class="login-note">{t.newAccount}</p>
         <p class="login-legal">
-          {t.agree} <a href={privacyPath(locale)}>{t.privacy}</a>.
+          {t.agree} <a href={termsPath(locale)}>{t.terms}</a> {t.and}{' '}
+          <a href={privacyPath(locale)}>{t.privacy}</a>.
         </p>
       </section>
     ) : (

@@ -529,6 +529,8 @@ const ui = defineCollection({
         }),
         newAccount: line,
         agree: line,
+        terms: line,
+        and: line,
         privacy: line,
         unavailable: line,
         errors: z.object({
@@ -724,8 +726,9 @@ const ui = defineCollection({
 });
 
 // The privacy policy (/privacy), edited in the CMS: per locale a site part
-// (title, intro, date) and an app part shown under #desktop-pet, the section
-// the app's EULA points to. src/content/privacy/<locale>/<part>.md.
+// (title, intro, date), an app part shown under #desktop-pet, the section
+// the app's EULA points to, and an auditor part under #pagespeed-auth-auditor.
+// src/content/privacy/<locale>/<part>.md.
 const privacy = defineCollection({
   loader: glob({
     pattern: '**/*.md',
@@ -735,7 +738,7 @@ const privacy = defineCollection({
   schema: z
     .object({
       locale: z.enum(['vi', 'en']),
-      part: z.enum(['site', 'app']),
+      part: z.enum(['site', 'app', 'auditor']),
       title: line,
       description: line.optional(),
       lead: line.optional(),
@@ -759,6 +762,28 @@ const privacy = defineCollection({
     }),
 });
 
+// The website's terms of use (/terms), edited in the CMS:
+// src/content/terms/<locale>/terms.md. Both languages share the updated date.
+const terms = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/terms',
+    generateId: ({ entry }) => entry.replace(/.md$/, ''),
+  }),
+  schema: z.object({
+    locale: z.enum(['vi', 'en']),
+    title: line,
+    description: line,
+    lead: line,
+    updatedLabel: line,
+    updated: z.preprocess(
+      (value) =>
+        value instanceof Date ? value.toISOString().slice(0, 10) : value,
+      z.iso.date(),
+    ),
+  }),
+});
+
 export const collections = {
   projects,
   blocks,
@@ -767,4 +792,5 @@ export const collections = {
   profile,
   ui,
   privacy,
+  terms,
 };
