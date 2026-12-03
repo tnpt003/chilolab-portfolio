@@ -1,5 +1,5 @@
 ---
-title: Pet Desktop
+title: Desktop Pet
 slug: pet-desktop
 locale: vi
 description: Một chú mèo nhỏ sống ngay trên desktop Windows của bạn. Bế, vuốt ve, cho ăn, thay đồ cho mèo. Bạn cũng có thể dắt mèo đi đánh slime. App tự cập nhật khi có bản mới.
@@ -10,7 +10,7 @@ downloadNote: 'Bộ cài chưa được ký số, nên trình duyệt và Window
 install:
   - icon: download
     title: 'Tải bộ cài'
-    text: 'Bấm nút **Tải Pet Desktop bản mới nhất cho Windows** ở trên để tải `PetComputer-win-Setup.exe`. Muốn chạy không cần cài thì chọn bản Portable (.zip).'
+    text: 'Bấm nút **Tải Desktop Pet bản mới nhất cho Windows** ở trên để tải `PetComputer-win-Setup.exe`. Muốn chạy không cần cài thì chọn bản Portable (.zip).'
   - icon: archive
     title: 'Giữ file lại'
     text: 'Nếu trình duyệt báo file ít người tải, bấm **Keep** (Chrome) hoặc **… → Keep → Show more → Keep anyway** (Edge).'
@@ -24,7 +24,7 @@ install:
     text: 'Mèo tự mở ra trên desktop. App tự cập nhật, nên có bản mới cũng không cần tải lại.'
 preview:
   image: ../../../assets/pet-battle-hub.png
-  alt: Giao diện chọn chế độ phiêu lưu và chiến đấu trong Pet Desktop.
+  alt: Giao diện chọn chế độ phiêu lưu và chiến đấu trong Desktop Pet.
 video: /media/pet-promo.mp4
 gallery:
   - image: ../../../assets/pet-gallery/fishing.png
@@ -41,7 +41,7 @@ gallery:
     alt: Bảng chiến thắng sau khi hạ Slime King, kèm thời gian, số slime đã hạ và các nâng cấp của lượt chơi.
 ---
 
-Pet Desktop đưa chú mèo Chilo lên desktop Windows của bạn. Mèo tự đi dạo, câu cá, nấu ăn ngay trên màn hình. Bạn có thể nhấc mèo lên, kéo thả, vuốt ve, cho ăn, chơi cùng mèo, và đổi ngoại hình, phụ kiện cho mèo.
+Desktop Pet đưa chú mèo Chilo lên desktop Windows của bạn. Mèo tự đi dạo, câu cá, nấu ăn ngay trên màn hình. Bạn có thể nhấc mèo lên, kéo thả, vuốt ve, cho ăn, chơi cùng mèo, và đổi ngoại hình, phụ kiện cho mèo.
 
 ## Chế độ chiến đấu
 
@@ -49,7 +49,7 @@ Chế độ chiến đấu là phần thêm, chơi hay không tùy bạn: deskto
 
 ## Công nghệ
 
-Mình viết Pet Desktop bằng C# / WPF trên .NET 10, kèm một dịch vụ hành vi bằng Python (không bắt buộc). Chuyển động, tương tác, hoạt ảnh và chiến đấu đều chạy bằng C#, nên dịch vụ Python có tắt thì mèo vẫn hoạt động bình thường.
+Mình viết Desktop Pet bằng C# / WPF trên .NET 10, kèm một dịch vụ hành vi bằng Python (không bắt buộc). Chuyển động, tương tác, hoạt ảnh và chiến đấu đều chạy bằng C#, nên dịch vụ Python có tắt thì mèo vẫn hoạt động bình thường.
 
 ## Yêu cầu hệ thống
 

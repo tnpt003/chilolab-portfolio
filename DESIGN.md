@@ -100,7 +100,7 @@ components:
 
 **Creative North Star: "The Cat's Desktop"**
 
-ChiloLab is the owner's Windows desktop, and the ChiloLab cat lives on it. Both products are Windows apps and the brand mark is a window with cat ears, so the site borrows the vocabulary of a real desktop: products open as app windows with a title bar and minimise/maximise/close glyphs, the home hero is a desk surface, and a centred Windows 11-style taskbar closes it with the cat walking along its top edge, exactly as Pet Desktop sits on a real taskbar. That taskbar moment is the one bold element. Everything around it stays quiet, so the real screenshots carry the page.
+ChiloLab is the owner's Windows desktop, and the ChiloLab cat lives on it. Both products are Windows apps and the brand mark is a window with cat ears, so the site borrows the vocabulary of a real desktop: products open as app windows with a title bar and minimise/maximise/close glyphs, the home hero is a desk surface, and a centred Windows 11-style taskbar closes it with the cat walking along its top edge, exactly as Desktop Pet sits on a real taskbar. That taskbar moment is the one bold element. Everything around it stays quiet, so the real screenshots carry the page.
 
 Components are clear and firm, like a real desktop app: a confident ink outline, heavy headings, shadows only where a window lifts off the desk. The system was chosen on 2026-11-25 after the owner found the earlier scaffold looked generated; the anti-reference is that generic kit (icon tiles, tag chips, an icon beside every line, identical left/right section headings, decorative gradients).
 
@@ -125,7 +125,7 @@ A cool, low-chroma teal-ink world: one deep ink does all the talking, and three 
 
 ### Secondary
 
-- **Pet Mint** (mint): the surface behind Pet Desktop media, the mark and the "open app" bar inside title bars and the taskbar, the Work label, the step 1 bar, and the email button on the dark contact panel.
+- **Pet Mint** (mint): the surface behind Desktop Pet media, the mark and the "open app" bar inside title bars and the taskbar, the Work label, the step 1 bar, and the email button on the dark contact panel.
 - **Auditor Lavender** (lavender): the surface behind Auditor media, version status badges, the Study label and the step 2 bar.
 
 ### Tertiary
@@ -179,7 +179,7 @@ A single 1180px container with a 1.5rem gutter (1rem below 720px). Sections are 
 brand                              projects / about / language
 [desk] headline + lead + facts     portrait in brand frame
 [desk] ......... cat walks ..........
-[taskbar: mark  Pet Desktop  Auditor (centred)]
+[taskbar: mark  Desktop Pet  Auditor (centred)]
 [project window    ] title + description + link
 title + description + link [project window    ]
 about me + skills list
@@ -187,9 +187,9 @@ about ChiloLab statement
 footer
 ```
 
-The About page (`/about`, `/en/about`, data in `src/lib/profile.ts`) opens on the desk with the portrait in the brand frame, a tilted real Pet Desktop capture overlapping its corner, and email, projects and GitHub actions. Sections: experience and education with dates; "How I work" as a four-step numbered pipeline whose top bars run mint, lavender, apricot, ink; skills as a two-column definition list; "My journal", newest first, under large faded year numbers with Study/Work/Release labels, where the logo cat rides down a dashed rail (position: sticky, no script) and Pet Desktop release entries come from published version notes; Athena courses as an undated, ruled list linking to athena.edu.vn (the owner does not want course dates shown); project screenshots uncropped inside app windows; languages with an optional TOEIC slot; and a closing contact panel shaped like the brand frame.
+The About page (`/about`, `/en/about`, data in `src/lib/profile.ts`) opens on the desk with the portrait in the brand frame, a tilted real Desktop Pet capture overlapping its corner, and email, projects and GitHub actions. Sections: experience and education with dates; "How I work" as a four-step numbered pipeline whose top bars run mint, lavender, apricot, ink; skills as a two-column definition list; "My journal", newest first, under large faded year numbers with Study/Work/Release labels, where the logo cat rides down a dashed rail (position: sticky, no script) and Desktop Pet release entries come from published version notes; Athena courses as an undated, ruled list linking to athena.edu.vn (the owner does not want course dates shown); project screenshots uncropped inside app windows; languages with an optional TOEIC slot; and a closing contact panel shaped like the brand frame.
 
-Project pages keep the shared navigation and offer the download panel, the media in a window (Pet Desktop shows its silent 32-second introduction video with controls, no autoplay, the screenshot as poster), and a readable article. Version pages use a readable article layout: each product has a version index, an explicit status label and a detail article; preview notices stay visible and history follows the editorial order field. Lists use separators, not repeated cards.
+Project pages keep the shared navigation and offer the download panel, the media in a window (Desktop Pet shows its silent 32-second introduction video with controls, no autoplay, the screenshot as poster), and a readable article. Version pages use a readable article layout: each product has a version index, an explicit status label and a detail article; preview notices stay visible and history follows the editorial order field. Lists use separators, not repeated cards.
 
 Below 720px every row and hero collapses to one column with media above text, facts stack, definition lists drop to one column, and the taskbar keeps one row and scrolls sideways.
 
@@ -200,7 +200,7 @@ Mostly flat, tonal layering (paper, desk, window). Shadows are structural and ap
 ### Shadow Vocabulary
 
 - **Window lift** (`--shadow-window`: a 1px close shadow plus a 14px offset, soft blur in ink at 12% and 32%): app windows and the download panel.
-- **Polaroid** (0 12px 28px ink at 16%): the tilted Pet Desktop capture on the About hero.
+- **Polaroid** (0 12px 28px ink at 16%): the tilted Desktop Pet capture on the About hero.
 
 ### Named Rules
 
@@ -228,7 +228,7 @@ Clear and firm.
 
 ### App window (signature)
 
-`src/components/WindowBar.astro` inside a `.window`: an ink title bar (2.4rem) with the mark in mint, the app name, a muted version, and minimise/maximise/close glyphs drawn on the right as on Windows, never macOS dots. The bar is aria-hidden; the content inside carries the meaning. Product windows tint their body mint (Pet Desktop) or lavender (Auditor) behind uncropped screenshots; captions sit outside, below the window.
+`src/components/WindowBar.astro` inside a `.window`: an ink title bar (2.4rem) with the mark in mint, the app name, a muted version, and minimise/maximise/close glyphs drawn on the right as on Windows, never macOS dots. The bar is aria-hidden; the content inside carries the meaning. Product windows tint their body mint (Desktop Pet) or lavender (Auditor) behind uncropped screenshots; captions sit outside, below the window.
 
 ### Taskbar (signature)
 
@@ -256,7 +256,7 @@ Inline stroke SVGs in `src/components/Icon.astro` (24px grid, 1.8 stroke, curren
 
 ### Download counts
 
-Public Pet Desktop download counts sit in the download panel and the home project row, in muted text with a download icon. They come from GitHub Releases (installer and portable only), refresh every minute while visible, and stay hidden without JavaScript or when GitHub cannot be reached.
+Public Desktop Pet download counts sit in the download panel and the home project row, in muted text with a download icon. They come from GitHub Releases (installer and portable only), refresh every minute while visible, and stay hidden without JavaScript or when GitHub cannot be reached.
 
 ### Admin panel and owner mode
 

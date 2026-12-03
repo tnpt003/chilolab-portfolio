@@ -2,11 +2,11 @@
 slug: dem-luot-tai
 locale: en
 title: Two download counts, and why I only publish one
-summary: The Pet Desktop page shows a download count taken straight from GitHub, not the number of clicks on this site. Neither way of counting stores your IP.
+summary: The Desktop Pet page shows a download count taken straight from GitHub, not the number of clicks on this site. Neither way of counting stores your IP.
 draft: true
 ---
 
-The Pet Desktop page shows a download count. I count downloads in two ways, but only publish one.
+The Desktop Pet page shows a download count. I count downloads in two ways, but only publish one.
 
 ## The public number: GitHub counts it
 

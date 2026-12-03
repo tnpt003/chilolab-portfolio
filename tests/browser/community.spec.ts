@@ -127,7 +127,7 @@ test('unknown pages get the bilingual 404 with a real 404 status', async ({
   expect(await axe(page)).toEqual([]);
 });
 
-test('/privacy#desktop-pet, which the Pet Desktop EULA links to, lands on the app section', async ({
+test('/privacy#desktop-pet, which the Desktop Pet EULA links to, lands on the app section', async ({
   page,
 }) => {
   for (const path of ['/privacy', '/en/privacy']) {
@@ -521,7 +521,7 @@ test('account: shows the member, saves new version emails, hides the admin link'
   await expect(page.locator('[data-email]')).toHaveText('mai@example.com');
   await expect(page.getByLabel('Tên hiển thị')).toHaveValue('Mai');
   await expect(page.locator('[data-admin]')).toBeHidden();
-  await page.getByRole('checkbox', { name: 'Pet Desktop' }).check();
+  await page.getByRole('checkbox', { name: 'Desktop Pet' }).check();
   await expect(page.locator('[data-updates-status]')).toHaveText(
     'Đã lưu lựa chọn.',
   );
@@ -538,7 +538,7 @@ test('account: a failed save puts the checkbox back', async ({ page }) => {
     'PUT /api/subscriptions': { status: 500 },
   });
   await page.goto('/user/account');
-  const box = page.getByRole('checkbox', { name: 'Pet Desktop' });
+  const box = page.getByRole('checkbox', { name: 'Desktop Pet' });
   await box.check({ force: true });
   await expect(page.locator('[data-updates-status]')).toHaveText(
     'Chưa lưu được, vui lòng thử lại.',
@@ -563,13 +563,13 @@ test('unsubscribe: the token after # is posted once, never in the URL', async ({
   const calls = await mockApi(page, {
     'GET /api/me': { json: signedOut },
     'POST /api/subscriptions/unsubscribe': {
-      json: { status: 'unsubscribed', title: 'Pet Desktop' },
+      json: { status: 'unsubscribed', title: 'Desktop Pet' },
     },
   });
   await page.goto('/user/unsubscribe#unsub-token-0123456789');
   await page.getByRole('button', { name: 'Hủy nhận email' }).click();
   await expect(page.locator('[data-unsubscribe-status]')).toHaveText(
-    'Đã hủy. Bạn sẽ không nhận email báo bản mới của Pet Desktop nữa.',
+    'Đã hủy. Bạn sẽ không nhận email báo bản mới của Desktop Pet nữa.',
   );
   await expect(
     page.getByRole('button', { name: 'Hủy nhận email' }),

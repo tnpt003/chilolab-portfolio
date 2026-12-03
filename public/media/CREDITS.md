@@ -1,4 +1,4 @@
-# Pet Desktop media
+# Desktop Pet media
 
 The images in src/assets/pet-battle-hub.png and src/assets/pet-gallery/, and the video pet-promo.mp4, are captures of Desktop Pet by tnpt003 (Nguyễn Tấn Phát), the owner of this website. They are actual app captures, not a guarantee of features in the current published release. The gallery images are cropped from pet-promo.mp4.
 

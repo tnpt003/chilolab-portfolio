@@ -131,7 +131,7 @@ test('version history navigation preserves version and release status', async ({
   // The button always fetches the newest GitHub release.
   await expect(
     panel.getByRole('link', {
-      name: 'Tải Pet Desktop bản mới nhất cho Windows',
+      name: 'Tải Desktop Pet bản mới nhất cho Windows',
     }),
   ).toHaveAttribute(
     'href',
@@ -167,11 +167,11 @@ test('auditor download panel points at the newest public release', async ({
 }) => {
   await page.goto('/pagespeed-auth-auditor');
   const panel = page.locator('.download-panel');
-  await expect(panel.locator('.download-release strong')).toHaveText('v1.2.2');
+  await expect(panel.locator('.download-release strong')).toHaveText('v1.3.0');
   // Version-free file names keep the latest/download links valid.
   await expect(
     panel.getByRole('link', {
-      name: 'Tải PageSpeed-Auth-Auditor bản mới nhất cho Windows',
+      name: 'Tải Auth Auditor bản mới nhất cho Windows',
     }),
   ).toHaveAttribute(
     'href',
@@ -183,6 +183,6 @@ test('auditor download panel points at the newest public release', async ({
     'href',
     /\/releases\/latest\/download\/PageSpeed-Auth-Auditor-Portable-win\.exe$/,
   );
-  await page.goto('/pagespeed-auth-auditor/versions/1.2.2');
+  await page.goto('/pagespeed-auth-auditor/versions/1.3.0');
   await expect(page.locator('.version-status')).toHaveText('Đã phát hành');
 });

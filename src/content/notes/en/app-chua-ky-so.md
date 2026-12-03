@@ -2,11 +2,11 @@
 slug: app-chua-ky-so
 locale: en
 title: Why Windows warns you when you download my apps
-summary: The Pet Desktop and Auth Auditor installers are not code-signed yet, so your browser and Windows ask twice before running them. What the warning means, and what I do to make it less of a guess.
+summary: The Desktop Pet and Auth Auditor installers are not code-signed yet, so your browser and Windows ask twice before running them. What the warning means, and what I do to make it less of a guess.
 draft: true
 ---
 
-The first time you download Pet Desktop or Auth Auditor, you will see at least one warning. The browser says the file is not commonly downloaded. Windows shows a blue "Windows protected your PC" screen. It looks alarming, so here is what is going on.
+The first time you download Desktop Pet or Auth Auditor, you will see at least one warning. The browser says the file is not commonly downloaded. Windows shows a blue "Windows protected your PC" screen. It looks alarming, so here is what is going on.
 
 ## What the warning says
 

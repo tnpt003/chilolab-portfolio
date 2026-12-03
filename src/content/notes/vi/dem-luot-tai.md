@@ -2,11 +2,11 @@
 slug: dem-luot-tai
 locale: vi
 title: Hai con số lượt tải, và vì sao mình chỉ công khai một
-summary: Trang Pet Desktop hiện số lượt tải lấy thẳng từ GitHub, không phải số lần bấm nút trên site này. Cả hai cách đếm đều không lưu IP của bạn.
+summary: Trang Desktop Pet hiện số lượt tải lấy thẳng từ GitHub, không phải số lần bấm nút trên site này. Cả hai cách đếm đều không lưu IP của bạn.
 draft: true
 ---
 
-Trên trang Pet Desktop có một con số lượt tải. Mình có hai cách đếm, nhưng chỉ công khai một.
+Trên trang Desktop Pet có một con số lượt tải. Mình có hai cách đếm, nhưng chỉ công khai một.
 
 ## Con số công khai: GitHub đếm
 

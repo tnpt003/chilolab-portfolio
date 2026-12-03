@@ -3,7 +3,7 @@ import { json } from './env';
 // Public download counts from GitHub Releases, shown on project pages.
 // Only installer files count (Setup.exe and Portable.zip in every release);
 // the .nupkg / RELEASES files fetched by the in-app updater are left out.
-// Pet Desktop has had three release homes (owner's choice, 2026-12-02: count
+// Desktop Pet has had three release homes (owner's choice, 2026-12-02: count
 // them all): Pet-Computer and Pet-desktop-share are public and read live;
 // 1.4.0–1.5.2 were also published from the source repository, which is now
 // private (Pet-Computer-source). Its files can no longer be downloaded

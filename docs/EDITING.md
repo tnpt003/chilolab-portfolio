@@ -15,9 +15,9 @@ Mở terminal trong Portfolio và chạy `npm.cmd run dev`, rồi mở địa ch
 
 ## Thêm ảnh/video
 
-Ảnh đặt trong `src/assets/`. Trường preview có image (đường dẫn tương đối từ file Markdown), alt (mô tả ảnh theo ngôn ngữ), caption (chú thích). Xem Pet Desktop làm ví dụ. Astro tạo WebP nhiều kích thước khi build.
+Ảnh đặt trong `src/assets/`. Trường preview có image (đường dẫn tương đối từ file Markdown), alt (mô tả ảnh theo ngôn ngữ), caption (chú thích). Xem Desktop Pet làm ví dụ. Astro tạo WebP nhiều kích thước khi build.
 
-Video MP4 đặt trong `public/media/`, khai báo `video: /media/ten-video.mp4`. Giữ tên chỉ gồm chữ thường, số và dấu gạch ngang. Video hiển thị có điều khiển, không tự phát. Hiện nội dung chú thích video dành cho Pet Desktop; nếu thêm video cho dự án khác, cần mở rộng schema với caption/label riêng.
+Video MP4 đặt trong `public/media/`, khai báo `video: /media/ten-video.mp4`. Giữ tên chỉ gồm chữ thường, số và dấu gạch ngang. Video hiển thị có điều khiển, không tự phát. Hiện nội dung chú thích video dành cho Desktop Pet; nếu thêm video cho dự án khác, cần mở rộng schema với caption/label riêng.
 
 Không dùng screenshot chứa tài khoản khách hàng, kết quả audit riêng hoặc thông tin đăng nhập. Ghi nguồn và phiên bản sản phẩm trong chú thích.
 

@@ -291,7 +291,7 @@ ${card('Bình luận chờ duyệt', s.held, '/admin/manage/comments?status=held
 ${card('Góp ý chưa xử lý', s.feedback, '/admin/manage/feedback', `${escape(s.progress ?? 0)} đang xử lý`, Number(s.feedback) > 0)}
 ${card('Bình luận đang hiện', s.published, '/admin/manage/comments?status=published', `+${escape(s.newComments ?? 0)} trong 7 ngày`)}
 ${card('Tài khoản khách', s.users, '/admin/manage/users', `+${escape(s.newUsers ?? 0)} trong 7 ngày`)}
-${card('Lượt tải Pet Desktop', github ? github.total : '—', '/admin/manage/downloads', 'Theo GitHub Releases')}
+${card('Lượt tải Desktop Pet', github ? github.total : '—', '/admin/manage/downloads', 'Theo GitHub Releases')}
 ${card('Lượt bấm tải (30 ngày)', s.clicks, '/admin/manage/downloads', 'Trên chilolab.com')}
 </section>
 <div class="columns">

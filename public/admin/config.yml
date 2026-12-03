@@ -29,9 +29,9 @@ i18n:
   default_locale: vi
 
 collections:
-  # ---------- Pet Desktop: phiên bản ----------
+  # ---------- Desktop Pet: phiên bản ----------
   - name: pet_versions
-    label: Pet Desktop — Phiên bản
+    label: Desktop Pet — Phiên bản
     label_singular: Phiên bản Pet
     folder: /src/content/versions/{{locale}}/pet-desktop
     media_folder: /src/assets/versions
@@ -705,7 +705,7 @@ collections:
             name: journey
             widget: list
             required: false
-            hint: Mốc phát hành Pet Desktop tự lấy từ ghi chú phiên bản, không cần thêm ở đây. Giữ năm và ngày giống bản kia.
+            hint: Mốc phát hành Desktop Pet tự lấy từ ghi chú phiên bản, không cần thêm ở đây. Giữ năm và ngày giống bản kia.
             fields:
               - {
                   label: Loại,
@@ -1002,7 +1002,7 @@ collections:
                   label: 'Mô tả trang chủ cho Google',
                   name: 'metaDescription',
                   widget: text,
-                  hint: 'Mặc định: Portfolio của Nguyễn Tấn Phát, BA/QC tại WeebPal, tốt nghiệp Công nghệ thông tin tại HUFLIT. Kinh nghiệm, kỹ năng và hai ứng dụng Windows tự làm: Pet Desktop và Auth Auditor.',
+                  hint: 'Mặc định: Portfolio của Nguyễn Tấn Phát, BA/QC tại WeebPal, tốt nghiệp Công nghệ thông tin tại HUFLIT. Kinh nghiệm, kỹ năng và hai ứng dụng Windows tự làm: Desktop Pet và Auth Auditor.',
                   i18n: true,
                 }
               - {
@@ -1072,7 +1072,7 @@ collections:
                   label: 'Đoạn Về ChiloLab',
                   name: 'aboutText',
                   widget: text,
-                  hint: 'Mặc định: ChiloLab là góc nhỏ để mình thử ý tưởng. Ý tưởng nào làm được thì mình biến thành app chạy thật, phát hành từng bản và sửa dần theo góp ý của mọi người. Bạn có thể tải Pet Desktop về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.',
+                  hint: 'Mặc định: ChiloLab là góc nhỏ để mình thử ý tưởng. Ý tưởng nào làm được thì mình biến thành app chạy thật, phát hành từng bản và sửa dần theo góp ý của mọi người. Bạn có thể tải Desktop Pet về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.',
                   i18n: true,
                 }
               - {
@@ -2430,7 +2430,7 @@ collections:
                   label: 'Mô tả ảnh chia sẻ mặc định (alt)',
                   name: 'shareAlt',
                   widget: string,
-                  hint: 'Mặc định: Giao diện Pet Desktop trên desktop Windows',
+                  hint: 'Mặc định: Giao diện Desktop Pet trên desktop Windows',
                   i18n: true,
                 }
               - {

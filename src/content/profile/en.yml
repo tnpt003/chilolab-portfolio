@@ -17,7 +17,7 @@ facts:
 emailMe: Email me
 seeProjects: See my projects
 github: GitHub
-petAlt: The Pet Desktop cat in a wizard hat sitting on the bottom edge of a Windows screen, next to a green slime.
+petAlt: The Desktop Pet cat in a wizard hat sitting on the bottom edge of a Windows screen, next to a green slime.
 portrait: ../../assets/phat-portrait.jpg
 experienceTitle: Experience
 role: BA/QC
@@ -121,8 +121,8 @@ journey:
   - kind: study
     year: 2026
     title: Graduated in Information Technology, HUFLIT
-releaseTitle: 'Released Pet Desktop {version}: {title}'
-releaseCount: '{count} Pet Desktop releases have notes on ChiloLab.'
+releaseTitle: 'Released Desktop Pet {version}: {title}'
+releaseCount: '{count} Desktop Pet releases have notes on ChiloLab.'
 coursesTitle: Certificates I’ve earned
 courses:
   - Basic Network Administration (ACBN)

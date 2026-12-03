@@ -1,5 +1,5 @@
 ---
-title: Pet Desktop
+title: Desktop Pet
 slug: pet-desktop
 locale: en
 description: A little cat that lives right on your Windows desktop. Pick it up, pet it, feed it and dress it up. You can also take it into battles against slimes. The app updates itself when a new version is out.
@@ -10,7 +10,7 @@ downloadNote: 'The installer is not code-signed yet, so your browser and Windows
 install:
   - icon: download
     title: 'Download the installer'
-    text: 'Press **Download the latest Pet Desktop for Windows** above to get `PetComputer-win-Setup.exe`. To run it without installing, pick the Portable build (.zip).'
+    text: 'Press **Download the latest Desktop Pet for Windows** above to get `PetComputer-win-Setup.exe`. To run it without installing, pick the Portable build (.zip).'
   - icon: archive
     title: 'Keep the file'
     text: 'If your browser says the file is not commonly downloaded, choose **Keep** (Chrome) or **… → Keep → Show more → Keep anyway** (Edge).'
@@ -24,7 +24,7 @@ install:
     text: 'The cat opens on your desktop by itself. The app updates itself, so new versions need no new download.'
 preview:
   image: ../../../assets/pet-battle-hub.png
-  alt: Pet Desktop interface for choosing adventure and battle modes.
+  alt: Desktop Pet interface for choosing adventure and battle modes.
 video: /media/pet-promo.mp4
 gallery:
   - image: ../../../assets/pet-gallery/fishing.png
@@ -41,7 +41,7 @@ gallery:
     alt: The victory panel after defeating the Slime King, with time, slimes defeated and the run’s upgrades.
 ---
 
-Pet Desktop puts Chilo the cat on your Windows desktop. It wanders around, goes fishing and cooks right on your screen. You can pick it up, drag it around, pet it, feed it, play together, and change its look and accessories.
+Desktop Pet puts Chilo the cat on your Windows desktop. It wanders around, goes fishing and cooks right on your screen. You can pick it up, drag it around, pet it, feed it, play together, and change its look and accessories.
 
 ## Battle Mode
 
@@ -49,7 +49,7 @@ Battle Mode is an extra you can take or leave: your desktop turns into an advent
 
 ## Technology
 
-I built Pet Desktop with C# / WPF on .NET 10, plus an optional Python behavior service. Movement, input, animation and battles all run in C#, so the cat works just fine without the Python service.
+I built Desktop Pet with C# / WPF on .NET 10, plus an optional Python behavior service. Movement, input, animation and battles all run in C#, so the cat works just fine without the Python service.
 
 ## Requirements
 

@@ -109,8 +109,8 @@ export const allowlist = {
 const copy = (title: string) => ({ title, path: '/pet-desktop' });
 export const releases = {
   'pet-desktop': {
-    vi: copy('Pet Desktop'),
-    en: copy('Pet Desktop'),
+    vi: copy('Desktop Pet'),
+    en: copy('Desktop Pet'),
     releases: [{ version: '1.5.2', vi: copy('1.5.2'), en: copy('1.5.2') }],
   },
 };

@@ -53,7 +53,7 @@ test('the unsubscribe page posts the token as JSON and gets the project name', a
   assert.deepEqual(await response.json(), {
     status: 'unsubscribed',
     project: 'pet-desktop',
-    title: 'Pet Desktop',
+    title: 'Desktop Pet',
   });
 });
 

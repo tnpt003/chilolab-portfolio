@@ -19,7 +19,7 @@ site:
   selected: Dự án nào cũng có trang riêng, lịch sử phiên bản và chỗ để bạn góp ý.
   detail: Xem dự án
   back: Tất cả dự án
-  aboutText: ChiloLab là nơi mình đăng những app mình làm lúc rảnh. Mình phát hành ở đây và sửa theo những gì mọi người báo. Bạn có thể tải Pet Desktop về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.
+  aboutText: ChiloLab là nơi mình đăng những app mình làm lúc rảnh. Mình phát hành ở đây và sửa theo những gì mọi người báo. Bạn có thể tải Desktop Pet về chơi, xem mỗi bản mới có gì, hoặc đăng nhập để bình luận và báo lỗi.
   aboutSite: Trang web này được làm và kiểm thử ra sao
   preview: Minh họa ý tưởng, không phải ảnh sản phẩm
   footer: Mình làm app nhỏ và sửa theo góp ý của mọi người.
@@ -217,7 +217,7 @@ chrome:
   skip: Đến nội dung
   mainNav: Điều hướng chính
   feedTitle: 'ChiloLab: ghi chú phiên bản'
-  shareAlt: Giao diện Pet Desktop trên desktop Windows
+  shareAlt: Giao diện Desktop Pet trên desktop Windows
   notFoundTitle: Không tìm thấy trang
   notFound: Trang này chưa có ở đây.
   notFoundDescription: Trang bạn tìm không tồn tại.
@@ -294,7 +294,7 @@ menu:
       href: /introduce
   projectsTitle: Dự án
   footer:
-    - title: Pet Desktop
+    - title: Desktop Pet
       links:
         - label: Tải xuống
           href: /pet-desktop#download-heading

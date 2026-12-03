@@ -32,9 +32,9 @@ Từ 2026-12-01, mỗi mục (một phiên bản, một dự án, một ghi ché
 
 Bên cạnh ô chữ ở bản tiếng Anh có nút dịch từ tiếng Việt. Sveltia hỗ trợ Google Cloud Translation (miễn phí 500.000 ký tự/tháng) và một số mô hình AI (Anthropic, OpenAI, Google Gemini, Mistral…); không còn hỗ trợ DeepL. API key nhập trong CMS (menu tài khoản → Settings, hoặc khi bấm dịch lần đầu) và chỉ lưu trong trình duyệt đó, không vào mã nguồn hay repo. Bản dịch máy luôn cần đọc lại trước khi Save. Chọn dịch vụ có thể phát sinh phí là quyết định của chủ site.
 
-## Đăng phiên bản mới cho Pet Desktop
+## Đăng phiên bản mới cho Desktop Pet
 
-1. Mở **Pet Desktop — Phiên bản** → New. Điền phiên bản (ví dụ `1.5.1`), tiêu đề, tóm tắt, trạng thái, thứ tự (`151`) và nội dung bằng tiếng Việt.
+1. Mở **Desktop Pet — Phiên bản** → New. Điền phiên bản (ví dụ `1.5.1`), tiêu đề, tóm tắt, trạng thái, thứ tự (`151`) và nội dung bằng tiếng Việt.
 2. Chuyển sang **English** trong cùng mục và dịch tiêu đề, tóm tắt, nội dung. Phiên bản, trạng thái, thứ tự, ngày phát hành và link tự chép từ bản tiếng Việt. Build vẫn báo lỗi nếu thiếu bản dịch.
 3. Khi bản đã thật sự lên GitHub Releases: chọn **Đã phát hành**, nhập ngày phát hành thật, link Setup.exe và Portable theo đúng tag, ví dụ:
    - `https://github.com/tnpt003/Pet-Computer/releases/download/v1.5.2/PetComputer-win-Setup.exe`
@@ -53,7 +53,7 @@ Collection **Về mình / About** có một form chứa cả hai ngôn ngữ. M�
 
 - Sửa cả hai ngôn ngữ để chúng nói cùng một điều.
 - Điểm và năm TOEIC chỉ nhập ở tiếng Việt và tự chép sang tiếng Anh; build vẫn báo lỗi nếu hai file khác nhau. Ảnh chứng chỉ (đã che thông tin cá nhân) vẫn đặt bằng file, xem `src/assets/certificates/README.md`.
-- Mốc phát hành Pet Desktop trong hành trình tự lấy từ ghi chú phiên bản, không thêm tay.
+- Mốc phát hành Desktop Pet trong hành trình tự lấy từ ghi chú phiên bản, không thêm tay.
 - Không ghi tên khách hàng (NDA) và không ghi ngày học khóa Athena.
 
 ## Sửa chữ giao diện (trang chủ, menu, footer, bình luận, góp ý)

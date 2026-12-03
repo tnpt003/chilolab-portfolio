@@ -9,7 +9,7 @@ site:
   homeTitle: Nguyễn Tấn Phát, BA/QC and software maker
   title: Welcome to my website
   intro: This is where I work out my ideas and record my journey in IT. If you stop by, leave a comment!
-  metaDescription: 'Portfolio of Nguyễn Tấn Phát, BA/QC at WeebPal and Information Technology graduate of HUFLIT. Experience, skills and two self-made Windows apps: Pet Desktop and Auth Auditor.'
+  metaDescription: 'Portfolio of Nguyễn Tấn Phát, BA/QC at WeebPal and Information Technology graduate of HUFLIT. Experience, skills and two self-made Windows apps: Desktop Pet and Auth Auditor.'
   explore: See my projects
   aboutCta: About me
   hello: Meow, hello!
@@ -19,7 +19,7 @@ site:
   selected: Each project has its own page, a version history and a place for your feedback.
   detail: Explore project
   back: All projects
-  aboutText: ChiloLab is where I put the apps I build in my free time. I release them here and fix what people report. Download Pet Desktop to play, see what’s new in each version, or sign in to comment and report bugs.
+  aboutText: ChiloLab is where I put the apps I build in my free time. I release them here and fix what people report. Download Desktop Pet to play, see what’s new in each version, or sign in to comment and report bugs.
   aboutSite: How this website is built and tested
   preview: Concept illustration, not a product screenshot
   footer: I make small apps and fix them based on what people tell me.
@@ -217,7 +217,7 @@ chrome:
   skip: Skip to content
   mainNav: Main navigation
   feedTitle: 'ChiloLab: version notes'
-  shareAlt: Pet Desktop on a Windows desktop
+  shareAlt: Desktop Pet on a Windows desktop
   notFoundTitle: Page not found
   notFound: "This page doesn't exist."
   notFoundDescription: This page does not exist.
@@ -294,7 +294,7 @@ menu:
       href: /en/introduce
   projectsTitle: Projects
   footer:
-    - title: Pet Desktop
+    - title: Desktop Pet
       links:
         - label: Download
           href: /en/pet-desktop#download-heading

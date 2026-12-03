@@ -17,7 +17,7 @@ facts:
 emailMe: Gửi email cho mình
 seeProjects: Xem các dự án
 github: GitHub
-petAlt: Chú mèo đội mũ phù thủy của Pet Desktop ngồi ở mép dưới màn hình Windows, cạnh một con slime xanh.
+petAlt: Chú mèo đội mũ phù thủy của Desktop Pet ngồi ở mép dưới màn hình Windows, cạnh một con slime xanh.
 portrait: ../../assets/phat-portrait.jpg
 experienceTitle: Kinh nghiệm
 role: BA/QC
@@ -121,8 +121,8 @@ journey:
   - kind: study
     year: 2026
     title: Tốt nghiệp ngành Công nghệ thông tin, HUFLIT
-releaseTitle: 'Phát hành Pet Desktop {version}: {title}'
-releaseCount: '{count} bản Pet Desktop đã đăng ghi chú trên ChiloLab.'
+releaseTitle: 'Phát hành Desktop Pet {version}: {title}'
+releaseCount: '{count} bản Desktop Pet đã đăng ghi chú trên ChiloLab.'
 coursesTitle: Chứng chỉ mình đã đạt được
 courses:
   - Quản trị mạng cơ bản (ACBN)
