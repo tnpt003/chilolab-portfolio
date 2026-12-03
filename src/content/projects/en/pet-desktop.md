@@ -10,7 +10,7 @@ downloadNote: 'The installer is not code-signed yet, so your browser and Windows
 install:
   - icon: download
     title: 'Download the installer'
-    text: 'Press **Download Pet Desktop** above to get `PetComputer-win-Setup.exe`. To run it without installing, pick the Portable build (.zip).'
+    text: 'Press **Download the latest Pet Desktop for Windows** above to get `PetComputer-win-Setup.exe`. To run it without installing, pick the Portable build (.zip).'
   - icon: archive
     title: 'Keep the file'
     text: 'If your browser says the file is not commonly downloaded, choose **Keep** (Chrome) or **… → Keep → Show more → Keep anyway** (Edge).'
@@ -41,12 +41,16 @@ gallery:
     alt: The victory panel after defeating the Slime King, with time, slimes defeated and the run’s upgrades.
 ---
 
-## A little desktop companion
-
 Pet Desktop puts Chilo the cat on your Windows desktop. It wanders around, goes fishing and cooks right on your screen. You can pick it up, drag it around, pet it, feed it, play together, and change its look and accessories.
+
+## Battle Mode
 
 Battle Mode is an extra you can take or leave: your desktop turns into an adventure with slimes, skills and gear. Outside battles, the cat just stays on your desktop with you.
 
 ## Technology
 
 I built Pet Desktop with C# / WPF on .NET 10, plus an optional Python behavior service. Movement, input, animation and battles all run in C#, so the cat works just fine without the Python service.
+
+## Requirements
+
+It needs 64-bit (x64) Windows 10 or 11 and no admin rights. It is free, in English, Vietnamese and Japanese. Releases live in a [public GitHub repository](https://github.com/tnpt003/Pet-Computer); it holds releases only, not the source code.

@@ -56,8 +56,14 @@ PageSpeed Insights phục vụ các trang công khai. Lighthouse là phương th
 
 Bảng kết quả luôn mượt kể cả khi có hàng nghìn URL: bảng hiện 500 dòng mới nhất, còn file Excel luôn đủ mọi kết quả. Tiến trình crawl được lưu xuống máy liên tục, nên tắt app giữa chừng, app bị treo hay lỡ đóng Login Browser thì lần mở sau vẫn khôi phục được để xuất báo cáo hoặc crawl tiếp.
 
-## Báo cáo và môi trường
+## Báo cáo Excel
 
 Ứng dụng xuất báo cáo Site Health và kết quả audit dưới dạng Excel, gồm các nhóm điểm Performance, Accessibility, Best Practices và SEO khi có dữ liệu.
 
-App cần Windows 10 trở lên và Google Chrome. Bản phát hành nằm ở [repo GitHub công khai](https://github.com/tnpt003/pagespeed-auth-auditor-releases), kèm hướng dẫn từng bước bằng ảnh; repo này chỉ có bản phát hành, không có mã nguồn.
+## Công nghệ
+
+Mình làm app bằng Electron và Node.js. Puppeteer điều khiển Google Chrome để kiểm tra URL, crawl và chạy Lighthouse; ExcelJS tạo file báo cáo Excel.
+
+## Yêu cầu hệ thống
+
+App cần Windows 10 trở lên và Google Chrome, không cần quyền admin. Bản phát hành nằm ở [repo GitHub công khai](https://github.com/tnpt003/pagespeed-auth-auditor-releases), kèm hướng dẫn từng bước bằng ảnh; repo này chỉ có bản phát hành, không có mã nguồn.

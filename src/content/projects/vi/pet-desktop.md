@@ -10,7 +10,7 @@ downloadNote: 'Bộ cài chưa được ký số, nên trình duyệt và Window
 install:
   - icon: download
     title: 'Tải bộ cài'
-    text: 'Bấm nút **Tải Pet Desktop** ở trên để tải `PetComputer-win-Setup.exe`. Muốn chạy không cần cài thì chọn bản Portable (.zip).'
+    text: 'Bấm nút **Tải Pet Desktop bản mới nhất cho Windows** ở trên để tải `PetComputer-win-Setup.exe`. Muốn chạy không cần cài thì chọn bản Portable (.zip).'
   - icon: archive
     title: 'Giữ file lại'
     text: 'Nếu trình duyệt báo file ít người tải, bấm **Keep** (Chrome) hoặc **… → Keep → Show more → Keep anyway** (Edge).'
@@ -41,12 +41,16 @@ gallery:
     alt: Bảng chiến thắng sau khi hạ Slime King, kèm thời gian, số slime đã hạ và các nâng cấp của lượt chơi.
 ---
 
-## Một người bạn nhỏ trên desktop
-
 Pet Desktop đưa chú mèo Chilo lên desktop Windows của bạn. Mèo tự đi dạo, câu cá, nấu ăn ngay trên màn hình. Bạn có thể nhấc mèo lên, kéo thả, vuốt ve, cho ăn, chơi cùng mèo, và đổi ngoại hình, phụ kiện cho mèo.
+
+## Chế độ chiến đấu
 
 Chế độ chiến đấu là phần thêm, chơi hay không tùy bạn: desktop biến thành nơi phiêu lưu với slime, kỹ năng và trang bị. Không đánh nhau thì mèo vẫn ở đó làm bạn với bạn trên desktop.
 
 ## Công nghệ
 
 Mình viết Pet Desktop bằng C# / WPF trên .NET 10, kèm một dịch vụ hành vi bằng Python (không bắt buộc). Chuyển động, tương tác, hoạt ảnh và chiến đấu đều chạy bằng C#, nên dịch vụ Python có tắt thì mèo vẫn hoạt động bình thường.
+
+## Yêu cầu hệ thống
+
+App cần Windows 10 hoặc 11 bản 64-bit (x64), không cần quyền admin. App miễn phí, có tiếng Anh, tiếng Việt và tiếng Nhật. Bản phát hành nằm ở [repo GitHub công khai](https://github.com/tnpt003/Pet-Computer); repo này chỉ có bản phát hành, không có mã nguồn.

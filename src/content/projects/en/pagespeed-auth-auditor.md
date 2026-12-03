@@ -56,8 +56,14 @@ PageSpeed Insights is intended for public pages. Lighthouse is a separate method
 
 The results table stays responsive with thousands of URLs: it shows the newest 500 rows, while the Excel report always contains every result. Crawl progress is saved to disk as it runs, so if the app is closed mid-crawl, freezes, or the Login Browser is closed, the next start can restore it to export or continue.
 
-## Reports and requirements
+## Excel reports
 
 The application exports Site Health and audit results as Excel reports, including Performance, Accessibility, Best Practices, and SEO scores when available.
 
-It needs Windows 10 or later and Google Chrome. Releases live in a [public GitHub repository](https://github.com/tnpt003/pagespeed-auth-auditor-releases) with a step-by-step picture guide; it holds releases only, not the source code.
+## Technology
+
+I built it with Electron and Node.js. Puppeteer drives Google Chrome to check URLs, crawl and run Lighthouse; ExcelJS writes the Excel reports.
+
+## Requirements
+
+It needs Windows 10 or later and Google Chrome, and no admin rights. Releases live in a [public GitHub repository](https://github.com/tnpt003/pagespeed-auth-auditor-releases) with a step-by-step picture guide; it holds releases only, not the source code.
