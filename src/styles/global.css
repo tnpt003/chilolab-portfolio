@@ -1273,7 +1273,8 @@ a:has(> .icon),
   .me-teaser,
   .about-hero,
   .built-grid,
-  .detail-body {
+  .detail-body,
+  .detail-body.with-versions {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
