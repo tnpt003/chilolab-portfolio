@@ -23,7 +23,7 @@ updated: 2026-12-03
 
 ## Ứng dụng tải về
 
-- Pet Desktop và PageSpeed-Auth-Auditor miễn phí. Mỗi ứng dụng dùng theo giấy phép đi kèm bản phát hành của nó; với Pet Desktop là tệp EULA.txt.
+- Pet Desktop và Auth Auditor miễn phí. Mỗi ứng dụng dùng theo giấy phép đi kèm bản phát hành của nó; với Pet Desktop là tệp EULA.txt.
 - Ứng dụng chưa được ký số và được cung cấp như hiện có. Mình sửa lỗi theo những gì mọi người báo, nhưng không cam kết ứng dụng không bao giờ lỗi.
 
 ## Nội dung trên website

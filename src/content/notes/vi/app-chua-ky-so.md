@@ -2,11 +2,11 @@
 slug: app-chua-ky-so
 locale: vi
 title: Vì sao Windows cảnh báo khi bạn tải app của mình
-summary: Bộ cài Pet Desktop và PageSpeed-Auth-Auditor chưa được ký số, nên trình duyệt và Windows sẽ hỏi lại trước khi cho chạy. Cảnh báo đó nghĩa là gì, và mình làm gì để bạn yên tâm hơn.
+summary: Bộ cài Pet Desktop và Auth Auditor chưa được ký số, nên trình duyệt và Windows sẽ hỏi lại trước khi cho chạy. Cảnh báo đó nghĩa là gì, và mình làm gì để bạn yên tâm hơn.
 draft: true
 ---
 
-Lần đầu tải Pet Desktop hay PageSpeed-Auth-Auditor, bạn sẽ gặp ít nhất một cảnh báo. Trình duyệt báo file ít người tải. Windows hiện màn hình xanh "Windows protected your PC". Nhìn thì đáng sợ, nên mình giải thích luôn ở đây.
+Lần đầu tải Pet Desktop hay Auth Auditor, bạn sẽ gặp ít nhất một cảnh báo. Trình duyệt báo file ít người tải. Windows hiện màn hình xanh "Windows protected your PC". Nhìn thì đáng sợ, nên mình giải thích luôn ở đây.
 
 ## Cảnh báo đó nói gì
 

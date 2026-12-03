@@ -23,7 +23,7 @@ updated: 2026-12-03
 
 ## Downloaded apps
 
-- Pet Desktop and PageSpeed-Auth-Auditor are free. Each app is used under the licence that comes with its release; for Pet Desktop that is the EULA.txt file.
+- Pet Desktop and Auth Auditor are free. Each app is used under the licence that comes with its release; for Pet Desktop that is the EULA.txt file.
 - The apps are not code-signed yet and are provided as they are. I fix what people report, but cannot promise an app will never fail.
 
 ## Content on the website

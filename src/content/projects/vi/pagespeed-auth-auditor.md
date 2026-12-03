@@ -1,5 +1,5 @@
 ---
-title: PageSpeed-Auth-Auditor
+title: Auth Auditor
 slug: pagespeed-auth-auditor
 locale: vi
 description: Ứng dụng QA website trên Windows. Kiểm tra trạng thái từng URL, crawl cả site, đo PageSpeed hoặc Lighthouse kể cả trang cần đăng nhập, rồi xuất mọi kết quả ra Excel.
@@ -10,7 +10,7 @@ downloadNote: 'App chưa được ký số, nên trình duyệt và Windows có 
 install:
   - icon: download
     title: 'Tải bộ cài'
-    text: 'Bấm nút **Tải PageSpeed-Auth-Auditor bản mới nhất cho Windows** ở trên để tải `PageSpeed-Auth-Auditor-Setup-win.exe`. Muốn chạy không cần cài thì chọn **Bản Portable**.'
+    text: 'Bấm nút **Tải Auth Auditor bản mới nhất cho Windows** ở trên để tải `PageSpeed-Auth-Auditor-Setup-win.exe`. Muốn chạy không cần cài thì chọn **Bản Portable**.'
   - icon: archive
     title: 'Giữ file lại'
     text: 'Nếu trình duyệt báo file ít người tải, bấm **Keep** (Chrome) hoặc **… → Keep → Show more → Keep anyway** (Edge).'
@@ -24,7 +24,7 @@ install:
     text: 'Trong app, bấm **Open Login Browser**; đăng nhập ở cửa sổ Chrome đó nếu website cần. Xong là kiểm tra URL, crawl hoặc đo tốc độ được. Bản cài tự kiểm tra cập nhật.'
 preview:
   image: ../../../assets/auditor-main-screen.png
-  alt: Màn hình chính của PageSpeed-Auth-Auditor 1.2.2 với bước 1 mở Login Browser và bước 2 chọn URL, nhập tay hoặc crawl website.
+  alt: Màn hình chính của Auth Auditor 1.2.2 với bước 1 mở Login Browser và bước 2 chọn URL, nhập tay hoặc crawl website.
 gallery:
   - image: ../../../assets/auditor-gallery/crawl-running.png
     alt: Đang crawl chilolab.com, bảng kết quả hiện trạng thái, mã HTTP và thời gian tải của từng trang, kèm ô lọc kết quả.
@@ -40,7 +40,7 @@ gallery:
     alt: Phiên crawl đã khôi phục, có nút Continue Stopped Crawl để crawl tiếp và nút xuất báo cáo.
 ---
 
-PageSpeed-Auth-Auditor là app desktop (Electron) mình làm cho việc QA website, với ba luồng làm việc:
+Auth Auditor (trước đây tên là PageSpeed-Auth-Auditor) là app desktop (Electron) mình làm cho việc QA website, với ba luồng làm việc:
 
 - Kiểm tra sức khỏe các URL được nhập trực tiếp.
 - Crawl từ một URL ban đầu để khám phá trang và tạo báo cáo Site Health.

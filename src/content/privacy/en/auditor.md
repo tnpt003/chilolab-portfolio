@@ -1,10 +1,10 @@
 ---
 locale: en
 part: auditor
-title: The PageSpeed-Auth-Auditor app
+title: The Auth Auditor app
 ---
 
-This section covers the PageSpeed-Auth-Auditor app installed on Windows, not the website. The app has no accounts, ads or analytics, and sends nothing to ChiloLab.
+This section covers the Auth Auditor app installed on Windows, not the website. The app has no accounts, ads or analytics, and sends nothing to ChiloLab.
 
 ### Stays on your computer
 

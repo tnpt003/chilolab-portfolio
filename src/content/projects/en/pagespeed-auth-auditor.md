@@ -1,5 +1,5 @@
 ---
-title: PageSpeed-Auth-Auditor
+title: Auth Auditor
 slug: pagespeed-auth-auditor
 locale: en
 description: A website QA app for Windows. Check URL health, crawl a whole site, run PageSpeed or Lighthouse audits (including pages behind a login) and export everything to Excel.
@@ -10,7 +10,7 @@ downloadNote: 'The app is not code-signed yet, so your browser and Windows may w
 install:
   - icon: download
     title: 'Download the installer'
-    text: 'Press **Download the latest PageSpeed-Auth-Auditor for Windows** above to get `PageSpeed-Auth-Auditor-Setup-win.exe`. To run it without installing, pick the **Portable build**.'
+    text: 'Press **Download the latest Auth Auditor for Windows** above to get `PageSpeed-Auth-Auditor-Setup-win.exe`. To run it without installing, pick the **Portable build**.'
   - icon: archive
     title: 'Keep the file'
     text: 'If your browser says the file is not commonly downloaded, choose **Keep** (Chrome) or **… → Keep → Show more → Keep anyway** (Edge).'
@@ -24,7 +24,7 @@ install:
     text: 'In the app, click **Open Login Browser** and sign in there if the website needs it. Then check URLs, crawl or measure speed. The installed app checks for updates itself.'
 preview:
   image: ../../../assets/auditor-main-screen.png
-  alt: PageSpeed-Auth-Auditor 1.2.2 main screen with step 1, open the Login Browser, and step 2, choose URLs by typing them or crawling a website.
+  alt: Auth Auditor 1.2.2 main screen with step 1, open the Login Browser, and step 2, choose URLs by typing them or crawling a website.
 gallery:
   - image: ../../../assets/auditor-gallery/crawl-running.png
     alt: Crawling chilolab.com; the results table shows each page's status, HTTP code and load time, with a filter box above it.
@@ -40,7 +40,7 @@ gallery:
     alt: The restored crawl, with a Continue Stopped Crawl button and the report export controls.
 ---
 
-PageSpeed-Auth-Auditor is a desktop app (Electron) I made for website QA, with three workflows:
+Auth Auditor (formerly PageSpeed-Auth-Auditor) is a desktop app (Electron) I made for website QA, with three workflows:
 
 - Check the health of manually supplied URLs.
 - Crawl from a start URL to discover pages and produce a Site Health report.

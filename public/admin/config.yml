@@ -123,7 +123,7 @@ collections:
       - { label: Nội dung, name: body, widget: markdown, i18n: true }
     i18n: true
 
-  # ---------- PageSpeed-Auth-Auditor: phiên bản ----------
+  # ---------- Auth Auditor: phiên bản ----------
   - name: auditor_versions
     label: Auditor — Phiên bản
     label_singular: Phiên bản Auditor
@@ -837,7 +837,7 @@ collections:
   # ---------- Chính sách quyền riêng tư (/privacy) ----------
   - name: privacy
     label: Quyền riêng tư / Privacy
-    description: 'Trang /privacy và /en/privacy. Phần "Website", phần "Ứng dụng Desktop Pet" (hiện dưới mục #desktop-pet, nơi EULA của app trỏ tới) và phần PageSpeed-Auth-Auditor (#pagespeed-auth-auditor). Sửa nội dung thì đổi "Ngày cập nhật" ở cả hai ngôn ngữ cho giống nhau. Thu thập loại dữ liệu mới thì cập nhật trang này trước (docs/DATA-ROADMAP.md).'
+    description: 'Trang /privacy và /en/privacy. Phần "Website", phần "Ứng dụng Desktop Pet" (hiện dưới mục #desktop-pet, nơi EULA của app trỏ tới) và phần Auth Auditor (#pagespeed-auth-auditor). Sửa nội dung thì đổi "Ngày cập nhật" ở cả hai ngôn ngữ cho giống nhau. Thu thập loại dữ liệu mới thì cập nhật trang này trước (docs/DATA-ROADMAP.md).'
     files:
       - name: privacy_site
         label: Website
@@ -884,7 +884,7 @@ collections:
           - { label: Nội dung, name: body, widget: markdown, i18n: true }
         i18n: true
       - name: privacy_auditor
-        label: Ứng dụng PageSpeed-Auth-Auditor
+        label: Ứng dụng Auth Auditor
         file: /src/content/privacy/{{locale}}/auditor.md
         fields:
           - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
@@ -1002,7 +1002,7 @@ collections:
                   label: 'Mô tả trang chủ cho Google',
                   name: 'metaDescription',
                   widget: text,
-                  hint: 'Mặc định: Portfolio của Nguyễn Tấn Phát, BA/QC tại WeebPal, tốt nghiệp Công nghệ thông tin tại HUFLIT. Kinh nghiệm, kỹ năng và hai ứng dụng Windows tự làm: Pet Desktop và PageSpeed-Auth-Auditor.',
+                  hint: 'Mặc định: Portfolio của Nguyễn Tấn Phát, BA/QC tại WeebPal, tốt nghiệp Công nghệ thông tin tại HUFLIT. Kinh nghiệm, kỹ năng và hai ứng dụng Windows tự làm: Pet Desktop và Auth Auditor.',
                   i18n: true,
                 }
               - {

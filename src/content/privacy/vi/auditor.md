@@ -1,10 +1,10 @@
 ---
 locale: vi
 part: auditor
-title: Ứng dụng PageSpeed-Auth-Auditor
+title: Ứng dụng Auth Auditor
 ---
 
-Phần này nói về ứng dụng PageSpeed-Auth-Auditor cài trên máy Windows, không phải website. Ứng dụng không có tài khoản, quảng cáo hay analytics, và không gửi gì về cho ChiloLab.
+Phần này nói về ứng dụng Auth Auditor cài trên máy Windows, không phải website. Ứng dụng không có tài khoản, quảng cáo hay analytics, và không gửi gì về cho ChiloLab.
 
 ### Ở lại trên máy
 
