@@ -246,6 +246,10 @@ chrome:
     dontRun: "Don't run"
   video: 'Video giới thiệu {project}'
   openVideo: Mở video
+  watchVideo: Xem video
+  media: Video và hình ảnh
+  downloadInstall: Tải và cài đặt
+  showShots: Xem hình hai cảnh báo
 versions:
   heading: Phiên bản
   intro: Mỗi bản cập nhật có gì mới, sửa gì, mình ghi lại ở đây.

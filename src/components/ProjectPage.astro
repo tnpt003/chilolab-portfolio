@@ -46,10 +46,11 @@ const installer = latest?.downloadUrl?.split('/').at(-1);
 // The website itself lives at /about (src/pages/about.astro).
 const pageSlug = data.kind === 'site' ? 'about' : data.slug;
 const hasLinks = Boolean(data.demoUrl || data.downloadUrl);
+// The poster is the video's own thumbnail; the screenshot is the hero.
+const posterImage = data.videoPoster ?? data.preview?.image;
 const poster =
-  data.video && data.preview
-    ? (await getImage({ src: data.preview.image, width: 800, format: 'webp' }))
-        .src
+  data.video && posterImage
+    ? (await getImage({ src: posterImage, width: 1280, format: 'webp' })).src
     : undefined;
 ---
 
@@ -65,178 +66,244 @@ const poster =
     <a class="back" href={`${pathFor(data.locale)}#projects`}>
       {t.back}
     </a>
-    <header class="detail-heading" data-edit={editPage}>
-      <h1 {...field(project.filePath, 'title')}>{data.title}</h1>
-      <p class="lead" {...field(project.filePath, 'description')}>
-        {data.description}
-      </p>
-      <SlimeHost say={ui.slime.project.replace('{title}', data.title)} />
-    </header>
-    {latest ? (
-      <section
-        class="download-panel"
-        aria-labelledby="download-heading"
-        data-edit={editVersion(data.locale, data.slug, featured!.id)}
-      >
-        <div>
-          <h2 id="download-heading">{v.latestHeading}</h2>
-          <p class="download-release">
+    {/* First screen: what it is, one button, and a real picture of it. */}
+    <header class="detail-heading project-hero" data-edit={editPage}>
+      <div class="hero-text">
+        <h1 {...field(project.filePath, 'title')}>{data.title}</h1>
+        <p class="lead" {...field(project.filePath, 'description')}>
+          {data.description}
+        </p>
+        {latest && (
+          <div class="actions hero-actions">
+            <a
+              class="button"
+              href={alwaysLatest(latest.downloadUrl!)}
+              data-download={`${data.slug}/${latest.version}/setup`}
+            >
+              <Icon name="download" />
+              {v.latestInstaller.replace('{project}', data.title)}
+            </a>
+            {data.video && (
+              <a href="#media-heading">
+                <Icon name="play" />
+                {ui.chrome.watchVideo}
+              </a>
+            )}
+          </div>
+        )}
+        {latest && (
+          <p class="hero-meta">
             <strong>v{latest.version}</strong>
-            <span>{latest.title}</span>
             {latest.releasedAt && (
               <time datetime={latest.releasedAt}>{latest.releasedAt}</time>
             )}
             <DownloadStat project={data.slug} locale={data.locale} />
-          </p>
-        </div>
-        <div class="actions">
-          <a
-            class="button"
-            href={alwaysLatest(latest.downloadUrl!)}
-            data-download={`${data.slug}/${latest.version}/setup`}
-          >
-            <Icon name="download" />
-            {v.latestInstaller.replace('{project}', data.title)}
-          </a>
-          {latest.portableUrl && (
-            <a
-              href={alwaysLatest(latest.portableUrl)}
-              data-download={`${data.slug}/${latest.version}/portable`}
-            >
-              <Icon name="archive" />
-              {v.portable}
-            </a>
-          )}
-          <a href={versionPath(data.locale, data.slug, latest.version)}>
-            <Icon name="history" />
-            {v.latestNotes}
-          </a>
-          <a href={feedbackPath(data.locale, data.slug)}>
-            <Icon name="message" />
-            {v.feedback}
-          </a>
-          <a href={`${userPath(data.locale, 'account')}#updates`}>
-            <Icon name="mail" />
-            {ui.updates.projectLink}
-          </a>
-        </div>
-        {data.downloadNote && (
-          <p class="download-note">
-            <Icon name="shield" />
-            <span>
-              {data.downloadNote}{' '}
-              {data.install.length > 0 && (
-                <a href="#install-heading">{ui.chrome.installSteps}</a>
-              )}
-            </span>
+            {data.install.length > 0 && (
+              <a href="#download-heading">{ui.chrome.installSteps}</a>
+            )}
           </p>
         )}
-      </section>
-    ) : null}
-    {/* The video poster is the same screenshot; show it only once. */}
-    {!data.video && (
-      <ProjectVisual
-        kind={data.kind}
-        label={t.preview}
-        title={data.title}
-        meta={latest ? `v${latest.version}` : undefined}
-        preview={data.preview}
-        file={project.filePath}
-      />
-    )}
-    {data.video && (
-      <figure class="project-video">
-        <div class="window">
-          <WindowBar title={data.title} />
-          <video
-            poster={poster}
-            controls
-            preload="none"
-            width="1280"
-            height="720"
-            aria-label={ui.chrome.video.replace('{project}', data.title)}
-          >
-            <source src={data.video} type="video/mp4" />
-            <a href={data.video}>{ui.chrome.openVideo}</a>
-          </video>
+      </div>
+      <div class="hero-visual">
+        <SlimeHost say={ui.slime.project.replace('{title}', data.title)} />
+        <ProjectVisual
+          kind={data.kind}
+          label={t.preview}
+          title={data.title}
+          meta={latest ? `v${latest.version}` : undefined}
+          preview={data.preview}
+          file={project.filePath}
+          eager
+        />
+      </div>
+    </header>
+    {/* Second screen: the video with the app pictures beside it. */}
+    {(data.video || data.gallery.length > 0) && (
+      <section
+        class:list={[
+          'project-media',
+          { 'with-video': data.video && data.gallery.length > 0 },
+        ]}
+        aria-labelledby="media-heading"
+      >
+        <h2 id="media-heading">
+          {data.video ? ui.chrome.media : ui.chrome.gallery}
+        </h2>
+        <div class="media-grid">
+          {data.video && (
+            <figure class="project-video">
+              <div class="window">
+                <WindowBar title={data.title} />
+                <video
+                  poster={poster}
+                  controls
+                  preload="none"
+                  width="1280"
+                  height="720"
+                  aria-label={ui.chrome.video.replace('{project}', data.title)}
+                >
+                  <source src={data.video} type="video/mp4" />
+                  <a href={data.video}>{ui.chrome.openVideo}</a>
+                </video>
+              </div>
+              {data.videoCaption && (
+                <figcaption>{data.videoCaption}</figcaption>
+              )}
+            </figure>
+          )}
+          {data.gallery.length > 0 && (
+            <Gallery
+              shots={data.gallery}
+              locale={data.locale}
+              file={project.filePath}
+              bare
+            />
+          )}
         </div>
-        {data.videoCaption && <figcaption>{data.videoCaption}</figcaption>}
-      </figure>
+      </section>
     )}
-    {data.gallery.length > 0 && (
-      <Gallery
-        shots={data.gallery}
-        locale={data.locale}
-        file={project.filePath}
-      />
-    )}
-    {data.install.length > 0 && (
-      <InstallSteps
-        steps={data.install}
-        locale={data.locale}
-        file={installer}
-      />
-    )}
+    {/* Third screen: the buttons and the steps that follow them. */}
     {latest && (
       <section
-        class="whats-new"
-        aria-labelledby="whats-new-heading"
+        class:list={['get-app', { 'with-steps': data.install.length > 0 }]}
+        aria-labelledby="download-heading"
         data-edit={editVersion(data.locale, data.slug, featured!.id)}
       >
-        <div class="whats-new-head">
-          <h2 id="whats-new-heading">
-            <a href={versionPath(data.locale, data.slug, latest.version)}>
-              {v.whatsNew.replace('{version}', latest.version)}
-            </a>
-          </h2>
-          <p class="whats-new-title">
-            <strong {...field(featured!.filePath, 'title')}>
-              {latest.title}
-            </strong>
-          </p>
-          <p class="whats-new-intro">{v.whatsNewIntro}</p>
-        </div>
-        {latest.media.length > 0 && (
-          <div class="whats-new-media">
-            {latest.media.map((shot) => (
-              <figure>
-                <Image
-                  src={shot.image}
-                  alt={shot.alt}
-                  widths={[360, 720]}
-                  sizes="(min-width: 52rem) 30vw, 92vw"
-                  loading="lazy"
-                />
-                {shot.caption && <figcaption>{shot.caption}</figcaption>}
-              </figure>
-            ))}
+        <h2 id="download-heading">
+          {data.install.length > 0
+            ? ui.chrome.downloadInstall
+            : v.latestHeading}
+        </h2>
+        <div class="get-app-grid">
+          <div class="download-panel">
+            <h3>{v.latestHeading}</h3>
+            <p class="download-release">
+              <strong>v{latest.version}</strong>
+              <span>{latest.title}</span>
+              {latest.releasedAt && (
+                <time datetime={latest.releasedAt}>{latest.releasedAt}</time>
+              )}
+            </p>
+            <div class="actions">
+              <a
+                class="button"
+                href={alwaysLatest(latest.downloadUrl!)}
+                data-download={`${data.slug}/${latest.version}/setup`}
+              >
+                <Icon name="download" />
+                {v.latestInstaller.replace('{project}', data.title)}
+              </a>
+              {latest.portableUrl && (
+                <a
+                  href={alwaysLatest(latest.portableUrl)}
+                  data-download={`${data.slug}/${latest.version}/portable`}
+                >
+                  <Icon name="archive" />
+                  {v.portable}
+                </a>
+              )}
+              <a href={versionPath(data.locale, data.slug, latest.version)}>
+                <Icon name="history" />
+                {v.latestNotes}
+              </a>
+              <a href={feedbackPath(data.locale, data.slug)}>
+                <Icon name="message" />
+                {v.feedback}
+              </a>
+              <a href={`${userPath(data.locale, 'account')}#updates`}>
+                <Icon name="mail" />
+                {ui.updates.projectLink}
+              </a>
+            </div>
+            {data.downloadNote && (
+              <p class="download-note">
+                <Icon name="shield" />
+                <span>{data.downloadNote}</span>
+              </p>
+            )}
           </div>
-        )}
-        <div class="prose whats-new-notes">
-          <p
-            class="whats-new-summary"
-            {...field(featured!.filePath, 'summary')}
-          >
-            {latest.summary}
-          </p>
-          {highlights && <Fragment set:html={highlights} />}
+          {data.install.length > 0 && (
+            <InstallSteps
+              steps={data.install}
+              locale={data.locale}
+              file={installer}
+            />
+          )}
         </div>
-        <p class="whats-new-more">
-          <a href={versionPath(data.locale, data.slug, latest.version)}>
-            {v.read}
-          </a>
-          <a
-            href={`${versionPath(data.locale, data.slug, latest.version)}#comments`}
-          >
-            {v.discuss}
-          </a>
-          <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
-        </p>
       </section>
     )}
-    {/* Without side links, the versions sit beside the text so the
-        readable column does not leave the right side empty. */}
-    <div class:list={['detail-body', { 'with-versions': !hasLinks }]}>
+    {/* Fourth screen: the newest release beside the version list. */}
+    <div class:list={['release-row', { 'with-news': Boolean(latest) }]}>
+      {latest && (
+        <section
+          class="whats-new"
+          aria-labelledby="whats-new-heading"
+          data-edit={editVersion(data.locale, data.slug, featured!.id)}
+        >
+          <div class="whats-new-head">
+            <h2 id="whats-new-heading">
+              <a href={versionPath(data.locale, data.slug, latest.version)}>
+                {v.whatsNew.replace('{version}', latest.version)}
+              </a>
+            </h2>
+            <p class="whats-new-title">
+              <strong {...field(featured!.filePath, 'title')}>
+                {latest.title}
+              </strong>
+            </p>
+            <p class="whats-new-intro">{v.whatsNewIntro}</p>
+          </div>
+          {latest.media.length > 0 && (
+            <div class="whats-new-media">
+              {latest.media.map((shot) => (
+                <figure>
+                  <Image
+                    src={shot.image}
+                    alt={shot.alt}
+                    widths={[360, 720]}
+                    sizes="(min-width: 52rem) 30vw, 92vw"
+                    loading="lazy"
+                  />
+                  {shot.caption && <figcaption>{shot.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+          <div class="prose whats-new-notes">
+            <p
+              class="whats-new-summary"
+              {...field(featured!.filePath, 'summary')}
+            >
+              {latest.summary}
+            </p>
+            {highlights && <Fragment set:html={highlights} />}
+          </div>
+          <p class="whats-new-more">
+            <a href={versionPath(data.locale, data.slug, latest.version)}>
+              {v.read}
+            </a>
+            <a
+              href={`${versionPath(data.locale, data.slug, latest.version)}#comments`}
+            >
+              {v.discuss}
+            </a>
+            {versions.length === 0 && (
+              <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
+            )}
+          </p>
+        </section>
+      )}
+      {versions.length > 0 && (
+        <section class="version-section" aria-labelledby="version-heading">
+          <div class="section-heading">
+            <h2 id="version-heading">{v.heading}</h2>
+            <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
+          </div>
+          <VersionList entries={versions.slice(0, 3)} locale={data.locale} />
+        </section>
+      )}
+    </div>
+    <div class:list={['detail-body', { 'with-links': hasLinks }]}>
       {hasLinks && (
         <aside class="notice">
           <div class="actions">
@@ -252,25 +319,7 @@ const poster =
       <article class="prose" data-edit={editPage}>
         <Content />
       </article>
-      {!hasLinks && versions.length > 0 && (
-        <section class="version-section" aria-labelledby="version-heading">
-          <div class="section-heading">
-            <h2 id="version-heading">{v.heading}</h2>
-            <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
-          </div>
-          <VersionList entries={versions.slice(0, 3)} locale={data.locale} />
-        </section>
-      )}
     </div>
-    {hasLinks && versions.length > 0 && (
-      <section class="version-section" aria-labelledby="version-heading">
-        <div class="section-heading">
-          <h2 id="version-heading">{v.heading}</h2>
-          <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
-        </div>
-        <VersionList entries={versions.slice(0, 3)} locale={data.locale} />
-      </section>
-    )}
     <Comments locale={data.locale} project={data.slug} />
   </div>
   <DownloadCounter />

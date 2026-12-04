@@ -11,8 +11,10 @@ interface Props {
   preview?: { image: ImageMetadata; alt: string; caption?: string };
   /** The project file, so the owner can swap the picture on the page. */
   file?: string;
+  /** In the first screen: load at once, not when scrolled to. */
+  eager?: boolean;
 }
-const { kind, label, title, meta, preview, file } = Astro.props;
+const { kind, label, title, meta, preview, file, eager = false } = Astro.props;
 ---
 
 <figure class:list={['project-visual', kind]}>
@@ -26,7 +28,8 @@ const { kind, label, title, meta, preview, file } = Astro.props;
         widths={[480, 800, 1200]}
         sizes="(max-width: 720px) 100vw, 60vw"
         format="webp"
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
         {...imageField(file, 'preview.image')}
       />
     ) : (

@@ -1174,26 +1174,12 @@ a:has(> .icon),
   height: 360px;
 }
 .detail-body {
+  margin-top: 4rem;
+}
+.detail-body.with-links {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: 4rem;
-  margin-top: 3rem;
-}
-.detail-body.with-versions {
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-}
-.detail-body.with-versions .version-section {
-  margin-top: 0;
-}
-.detail-body.with-versions .section-heading {
-  margin-bottom: 1rem;
-}
-.detail-body.with-versions .version-list li {
-  padding-block: 1.25rem;
-}
-.detail-body.with-versions .version-list h3 {
-  font-size: 1.2rem;
-  margin-block: 0.5rem;
 }
 .notice {
   font-size: 0.95rem;
@@ -1273,8 +1259,7 @@ a:has(> .icon),
   .me-teaser,
   .about-hero,
   .built-grid,
-  .detail-body,
-  .detail-body.with-versions {
+  .detail-body.with-links {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
@@ -2504,9 +2489,6 @@ a:has(> .icon),
 .lightbox-next {
   right: 0.5rem;
 }
-.detail-body.with-versions .version-section h2 {
-  font-size: 2rem;
-}
 
 /* Install guide on project pages: the About pipeline, with icons. */
 .install {
@@ -3249,4 +3231,200 @@ a:has(> .icon),
   color: inherit;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
+}
+
+/* Project page, one idea per screen: the hero (what it is, one button, a
+   real picture), the video with the pictures beside it, the download beside
+   its steps, the newest release beside the version list, then the text. */
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2rem 3.5rem;
+  padding-block: 2rem 3rem;
+}
+.project-hero .lead {
+  max-width: 34rem;
+}
+.hero-actions {
+  margin-top: 1.8rem;
+}
+.hero-actions a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+.hero-actions .button {
+  gap: 0.5rem;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.hero-meta strong {
+  color: var(--ink);
+}
+.hero-visual {
+  display: grid;
+  min-width: 0;
+}
+.project-hero > .hero-visual {
+  grid-column: 2;
+  grid-row: 1;
+}
+/* The slime perches on the window's title bar, its line to the left. */
+.hero-visual > .slime-host {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  margin: 0 1.2rem -0.55rem 0;
+}
+.hero-visual .project-visual {
+  margin: 0;
+}
+.project-media,
+.get-app {
+  margin-top: 4.5rem;
+}
+.project-media > h2,
+.get-app > h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+.media-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+.project-media .project-video {
+  margin: 0;
+}
+.project-media .project-gallery {
+  margin: 0;
+}
+.project-media .project-gallery ul {
+  margin: 0;
+}
+@media (min-width: 60rem) {
+  .project-media.with-video .media-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  /* Beside the video the pictures are a 2 × 3 strip of thumbnails. */
+  .project-media.with-video .project-gallery ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+}
+.get-app-grid {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: start;
+}
+@media (min-width: 60rem) {
+  .get-app.with-steps .get-app-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+}
+.get-app .download-panel {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+.get-app .download-panel h3 {
+  font-size: 1.3rem;
+}
+.get-app .download-panel .actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.get-app .download-panel .actions a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.get-app .download-release {
+  margin-top: 0;
+}
+.get-app .install {
+  margin-top: 0;
+}
+.get-app .install h3 {
+  margin-bottom: 1.1rem;
+  font-size: 1.3rem;
+}
+/* Beside the buttons the four steps sit in two rows of two. */
+.get-app .install-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem 1.5rem;
+}
+.install-steps h4 {
+  font-size: 1.05rem;
+}
+.install-more {
+  margin-top: 1.5rem;
+}
+.install-more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+.install-more[open] > summary {
+  margin-bottom: 0.5rem;
+}
+.install-more .install-shots {
+  margin-top: 1rem;
+}
+.release-row {
+  display: grid;
+  gap: 2rem 3rem;
+  margin-top: 4.5rem;
+}
+.release-row .whats-new,
+.release-row .version-section {
+  margin: 0;
+}
+.release-row .version-section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+.release-row .version-list li {
+  padding-block: 1.1rem;
+}
+.release-row .version-list h3 {
+  font-size: 1.15rem;
+  margin-block: 0.4rem;
+}
+@media (min-width: 60rem) {
+  .release-row.with-news {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  /* The description is four short parts: two columns, not one long one. */
+  .detail-body:not(.with-links) .prose {
+    max-width: none;
+    columns: 2;
+    column-gap: 3.5rem;
+  }
+  .detail-body:not(.with-links) .prose > * {
+    break-inside: avoid;
+  }
+  .detail-body:not(.with-links) .prose h2 {
+    break-after: avoid;
+  }
+}
+@media (max-width: 860px) {
+  .project-hero {
+    grid-template-columns: 1fr;
+    padding-block: 1.5rem 2rem;
+  }
+  .project-hero > .hero-visual {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }

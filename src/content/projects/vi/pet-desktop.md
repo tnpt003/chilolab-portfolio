@@ -6,11 +6,11 @@ description: Một chú mèo nhỏ sống ngay trên desktop Windows của bạn
 kind: pet
 order: 1
 stack: ['C#', 'WPF', '.NET 10', 'Python']
-downloadNote: 'Bộ cài chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Bấm Keep rồi Run anyway như các bước bên dưới. Không cần quyền admin.'
+downloadNote: 'Bộ cài chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Bấm Keep rồi Run anyway như các bước cài đặt. Không cần quyền admin.'
 install:
   - icon: download
     title: 'Tải bộ cài'
-    text: 'Bấm nút **Tải Desktop Pet bản mới nhất cho Windows** ở trên để tải `PetComputer-win-Setup.exe`. Muốn chạy không cần cài thì chọn bản Portable (.zip).'
+    text: 'Bấm nút **Tải Desktop Pet bản mới nhất cho Windows** để tải `PetComputer-win-Setup.exe`. Muốn chạy không cần cài thì chọn bản Portable (.zip).'
   - icon: archive
     title: 'Giữ file lại'
     text: 'Nếu trình duyệt báo file ít người tải, bấm **Keep** (Chrome) hoặc **… → Keep → Show more → Keep anyway** (Edge).'
@@ -26,6 +26,7 @@ preview:
   image: ../../../assets/pet-battle-hub.png
   alt: Giao diện chọn chế độ phiêu lưu và chiến đấu trong Desktop Pet.
 video: /media/pet-promo.mp4
+videoPoster: ../../../assets/pet-video-poster.png
 gallery:
   - image: ../../../assets/pet-gallery/fishing.png
     alt: Mèo Chilo ngồi câu cá bên hồ nhỏ ở góc desktop.

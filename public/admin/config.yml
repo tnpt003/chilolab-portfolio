@@ -289,6 +289,11 @@ collections:
         required: false
         pattern: ['^/media/[a-z0-9-]+\.mp4$', 'Dạng /media/ten-video.mp4']
         i18n: true
+      - label: Ảnh bìa video (hiện trước khi bấm chạy)
+        name: videoPoster
+        widget: image
+        required: false
+        i18n: duplicate
       - label: Chú thích video
         name: videoCaption
         widget: string
@@ -2627,6 +2632,34 @@ collections:
                   name: 'openVideo',
                   widget: string,
                   hint: 'Mặc định: Mở video',
+                  i18n: true,
+                }
+              - {
+                  label: 'Nút xem video (đầu trang dự án)',
+                  name: 'watchVideo',
+                  widget: string,
+                  hint: 'Mặc định: Xem video',
+                  i18n: true,
+                }
+              - {
+                  label: 'Tiêu đề Video và hình ảnh',
+                  name: 'media',
+                  widget: string,
+                  hint: 'Mặc định: Video và hình ảnh',
+                  i18n: true,
+                }
+              - {
+                  label: 'Tiêu đề Tải và cài đặt',
+                  name: 'downloadInstall',
+                  widget: string,
+                  hint: 'Mặc định: Tải và cài đặt',
+                  i18n: true,
+                }
+              - {
+                  label: 'Nút mở hình cảnh báo',
+                  name: 'showShots',
+                  widget: string,
+                  hint: 'Mặc định: Xem hình hai cảnh báo',
                   i18n: true,
                 }
             i18n: true

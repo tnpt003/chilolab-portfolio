@@ -63,8 +63,10 @@ for (const route of routes) {
       .analyze();
     expect(results.violations).toEqual([]);
     if (route.endsWith('/pet-desktop')) {
-      // The screenshot is shown once, as the video poster.
-      await expect(page.locator('.product-screenshot')).toHaveCount(0);
+      // The screenshot is the hero picture; the video has its own thumbnail.
+      await expect(
+        page.locator('.project-hero .product-screenshot'),
+      ).toHaveCount(1);
       const poster = await page.locator('video').getAttribute('poster');
       expect(poster).toMatch(/\.webp$/);
       expect((await page.request.get(poster!)).status()).toBe(200);

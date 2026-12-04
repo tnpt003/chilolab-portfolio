@@ -246,6 +246,10 @@ chrome:
     dontRun: "Don't run"
   video: '{project} introduction video'
   openVideo: Open video
+  watchVideo: Watch the video
+  media: Video and pictures
+  downloadInstall: Download and install
+  showShots: Show what the two warnings look like
 versions:
   heading: Versions
   intro: What’s new and what’s fixed in each update, written down here.

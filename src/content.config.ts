@@ -30,6 +30,8 @@ const projects = defineCollection({
         .string()
         .regex(/^\/media\/[a-z0-9-]+\.mp4$/)
         .optional(),
+      // The still shown before the video plays (a thumbnail, 16:9).
+      videoPoster: image().optional(),
       // One short line under the Download button (e.g. SmartScreen).
       downloadNote: z.string().min(1).optional(),
       // Install guide shown as icon cards; **bold** marks button names.
@@ -648,6 +650,12 @@ const ui = defineCollection({
         }),
         video: line,
         openVideo: line,
+        // Project page: hero link to the video, the video-and-pictures
+        // heading, the download-and-install heading, the warning drawings.
+        watchVideo: line,
+        media: line,
+        downloadInstall: line,
+        showShots: line,
       }),
       // Header menu and footer columns; the language switch and the
       // projects column are added by Base.astro.

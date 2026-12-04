@@ -6,11 +6,11 @@ description: Ứng dụng QA website trên Windows. Kiểm tra trạng thái t�
 kind: auditor
 order: 2
 stack: ['Electron', 'Node.js', 'Lighthouse', 'Puppeteer', 'ExcelJS']
-downloadNote: 'App chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Bấm Keep rồi Run anyway như các bước bên dưới. Không cần quyền admin. Cần có Google Chrome.'
+downloadNote: 'App chưa được ký số, nên trình duyệt và Windows có thể cảnh báo lúc tải và lúc chạy. Bấm Keep rồi Run anyway như các bước cài đặt. Không cần quyền admin. Cần có Google Chrome.'
 install:
   - icon: download
     title: 'Tải bộ cài'
-    text: 'Bấm nút **Tải Auth Auditor bản mới nhất cho Windows** ở trên để tải `PageSpeed-Auth-Auditor-Setup-win.exe`. Muốn chạy không cần cài thì chọn **Bản Portable**.'
+    text: 'Bấm nút **Tải Auth Auditor bản mới nhất cho Windows** để tải `PageSpeed-Auth-Auditor-Setup-win.exe`. Muốn chạy không cần cài thì chọn **Bản Portable**.'
   - icon: archive
     title: 'Giữ file lại'
     text: 'Nếu trình duyệt báo file ít người tải, bấm **Keep** (Chrome) hoặc **… → Keep → Show more → Keep anyway** (Edge).'

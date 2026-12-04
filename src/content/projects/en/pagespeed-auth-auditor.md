@@ -6,11 +6,11 @@ description: A website QA app for Windows. Check URL health, crawl a whole site,
 kind: auditor
 order: 2
 stack: ['Electron', 'Node.js', 'Lighthouse', 'Puppeteer', 'ExcelJS']
-downloadNote: 'The app is not code-signed yet, so your browser and Windows may warn you when you download and run it. Choose Keep, then Run anyway, as in the steps below. You don’t need admin rights. Google Chrome is required.'
+downloadNote: 'The app is not code-signed yet, so your browser and Windows may warn you when you download and run it. Choose Keep, then Run anyway, as in the install steps. You don’t need admin rights. Google Chrome is required.'
 install:
   - icon: download
     title: 'Download the installer'
-    text: 'Press **Download the latest Auth Auditor for Windows** above to get `PageSpeed-Auth-Auditor-Setup-win.exe`. To run it without installing, pick the **Portable build**.'
+    text: 'Press **Download the latest Auth Auditor for Windows** to get `PageSpeed-Auth-Auditor-Setup-win.exe`. To run it without installing, pick the **Portable build**.'
   - icon: archive
     title: 'Keep the file'
     text: 'If your browser says the file is not commonly downloaded, choose **Keep** (Chrome) or **… → Keep → Show more → Keep anyway** (Edge).'

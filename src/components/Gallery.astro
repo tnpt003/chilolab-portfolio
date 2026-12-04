@@ -9,8 +9,11 @@ interface Props {
   locale: 'vi' | 'en';
   /** The project file, so the owner can swap a picture on the page. */
   file?: string;
+  /** Inside a section that already has a heading (beside the video). */
+  bare?: boolean;
 }
-const { shots, locale, file } = Astro.props;
+const { shots, locale, file, bare = false } = Astro.props;
+const Tag = bare ? 'div' : 'section';
 const c = (await getUi(locale)).chrome;
 const items = await Promise.all(
   shots.map(async (shot) => ({
@@ -26,8 +29,11 @@ const items = await Promise.all(
 );
 ---
 
-<section class="project-gallery" aria-labelledby="gallery-heading">
-  <h2 id="gallery-heading">{c.gallery}</h2>
+<Tag
+  class:list={['project-gallery', { 'gallery-bare': bare }]}
+  aria-labelledby={bare ? undefined : 'gallery-heading'}
+>
+  {!bare && <h2 id="gallery-heading">{c.gallery}</h2>}
   <ul>
     {items.map((shot, index) => (
       <li>
@@ -63,7 +69,7 @@ const items = await Promise.all(
       ×
     </button>
   </dialog>
-</section>
+</Tag>
 
 <script>
   for (const gallery of document.querySelectorAll<HTMLElement>(

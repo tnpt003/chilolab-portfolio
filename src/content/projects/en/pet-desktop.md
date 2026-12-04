@@ -6,11 +6,11 @@ description: A little cat that lives right on your Windows desktop. Pick it up, 
 kind: pet
 order: 1
 stack: ['C#', 'WPF', '.NET 10', 'Python']
-downloadNote: 'The installer is not code-signed yet, so your browser and Windows may warn you when you download and run it. Choose Keep, then Run anyway, as in the steps below. You don’t need admin rights.'
+downloadNote: 'The installer is not code-signed yet, so your browser and Windows may warn you when you download and run it. Choose Keep, then Run anyway, as in the install steps. You don’t need admin rights.'
 install:
   - icon: download
     title: 'Download the installer'
-    text: 'Press **Download the latest Desktop Pet for Windows** above to get `PetComputer-win-Setup.exe`. To run it without installing, pick the Portable build (.zip).'
+    text: 'Press **Download the latest Desktop Pet for Windows** to get `PetComputer-win-Setup.exe`. To run it without installing, pick the Portable build (.zip).'
   - icon: archive
     title: 'Keep the file'
     text: 'If your browser says the file is not commonly downloaded, choose **Keep** (Chrome) or **… → Keep → Show more → Keep anyway** (Edge).'
@@ -26,6 +26,7 @@ preview:
   image: ../../../assets/pet-battle-hub.png
   alt: Desktop Pet interface for choosing adventure and battle modes.
 video: /media/pet-promo.mp4
+videoPoster: ../../../assets/pet-video-poster.png
 gallery:
   - image: ../../../assets/pet-gallery/fishing.png
     alt: Chilo the cat fishing at a small pond in the corner of the desktop.
