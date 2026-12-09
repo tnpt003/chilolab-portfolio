@@ -1,0 +1,43 @@
+---
+import { highlightHeadings } from '../lib/versions';
+// Version notes open with a short summary; the long topics below it fold.
+//
+// The rendered note (the default slot) keeps two `##` sections open: the
+// first ("What is this version about?") and its highlights (or, when it has
+// none, the section after the first). Every later section becomes a
+// <details> whose <summary> holds the heading, so a reader sees the summary
+// and the list of topics, and opens only what they care about. Works without
+// JavaScript; the browser's find-in-page opens a folded topic by itself.
+// Notes with two sections or fewer are short enough to leave as they are.
+const html = await Astro.slots.render('default');
+
+const plain = (value: string) =>
+  value
+    .replace(/<[^>]+>/g, '')
+    .replaceAll('&amp;', '&')
+    .trim();
+const parts = html.split(/(?=<h2[\s>])/);
+const prelude = parts[0]!.startsWith('<h2') ? '' : parts.shift()!;
+const sections = parts.map((part) => {
+  const end = part.indexOf('</h2>') + '</h2>'.length;
+  return { heading: part.slice(0, end), body: part.slice(end) };
+});
+const names = highlightHeadings.flat();
+const featured =
+  names
+    .map((name) => sections.findIndex(({ heading }) => plain(heading) === name))
+    .find((index) => index > 0) ?? 1;
+const folded =
+  sections.length <= 2
+    ? html
+    : prelude +
+      sections
+        .map(({ heading, body }, index) =>
+          index === 0 || index === featured
+            ? heading + body
+            : `<details class="note-topic"><summary>${heading}</summary><div class="note-topic-body">${body}</div></details>`,
+        )
+        .join('');
+---
+
+<Fragment set:html={folded} />

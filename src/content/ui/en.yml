@@ -250,6 +250,8 @@ chrome:
   media: Video and pictures
   downloadInstall: Download and install
   showShots: Show what the two warnings look like
+  moreItems: '{count} more'
+  onThisPage: On this page
 versions:
   heading: Versions
   intro: What’s new and what’s fixed in each update, written down here.

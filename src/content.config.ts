@@ -656,6 +656,10 @@ const ui = defineCollection({
         media: line,
         downloadInstall: line,
         showShots: line,
+        // A long skill list shows a few items, then this to open the rest
+        // ({count} is how many); the privacy page's jump list heading.
+        moreItems: line,
+        onThisPage: line,
       }),
       // Header menu and footer columns; the language switch and the
       // projects column are added by Base.astro.

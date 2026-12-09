@@ -8,14 +8,23 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const slime = (await getUi(locale)).slime;
+const ui = await getUi(locale);
+const slime = ui.slime;
 // Text lives in src/content/privacy/<locale>/{site,app,auditor}.md
 // (CMS: Quyền riêng tư).
 const { site, app, auditor } = await getPrivacy(locale);
-const { Content: SiteContent } = await render(site);
+const { Content: SiteContent, headings } = await render(site);
 const { Content: AppContent } = await render(app);
 const { Content: AuditorContent } = await render(auditor);
 const { data } = site;
+// A jump list of the parts, so a reader goes straight to the one they need.
+const toc = [
+  ...headings
+    .filter(({ depth }) => depth === 2)
+    .map(({ slug, text }) => ({ href: `#${slug}`, text })),
+  { href: '#desktop-pet', text: app.data.title },
+  { href: '#pagespeed-auth-auditor', text: auditor.data.title },
+];
 ---
 
 <Base
@@ -36,6 +45,16 @@ const { data } = site;
       {data.updatedLabel}
       <time datetime={data.updated}>{data.updated}</time>
     </p>
+    <nav class="page-toc" aria-labelledby="toc-heading">
+      <h2 id="toc-heading">{ui.chrome.onThisPage}</h2>
+      <ol>
+        {toc.map(({ href, text }) => (
+          <li>
+            <a href={href}>{text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
     <SiteContent />
     {/* The app's EULA links to this anchor; keep the id. */}
     <section data-edit={editPrivacy(locale, 'app')}>

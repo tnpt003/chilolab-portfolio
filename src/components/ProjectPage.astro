@@ -299,7 +299,11 @@ const poster =
             <h2 id="version-heading">{v.heading}</h2>
             <a href={versionPath(data.locale, data.slug)}>{v.all}</a>
           </div>
-          <VersionList entries={versions.slice(0, 3)} locale={data.locale} />
+          <VersionList
+            entries={versions.slice(0, 5)}
+            locale={data.locale}
+            compact
+          />
         </section>
       )}
     </div>

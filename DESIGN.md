@@ -191,6 +191,8 @@ The About page (`/about`, `/en/about`, data in `src/lib/profile.ts`) opens on th
 
 Project pages keep the shared navigation and offer the download panel, the media in a window (Desktop Pet shows its silent 32-second introduction video with controls, no autoplay, the screenshot as poster), and a readable article. Version pages use a readable article layout: each product has a version index, an explicit status label and a detail article; preview notices stay visible and history follows the editorial order field. Lists use separators, not repeated cards.
 
+**The Summary First Rule** (2026-12-09, from visitor feedback that pages showed everything at once). Each screen shows the summary; detail opens on request. Version notes keep their first section and their highlights open and fold every later `##` topic into a `<details>` row (`src/components/VersionTopics.astro`; notes with two sections or fewer stay whole). The project page lists versions one line each (`VersionList` `compact`); long skill groups on About me show four items and fold the rest; the privacy page opens with an "On this page" jump list. Use native `<details>`, never script, so it works without JavaScript and find-in-page still reaches folded text.
+
 Below 720px every row and hero collapses to one column with media above text, facts stack, definition lists drop to one column, and the taskbar keeps one row and scrolls sideways.
 
 ## Elevation & Depth

@@ -1056,7 +1056,7 @@ a:has(> .icon),
 }
 .built-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 2rem;
 }
 .built-card {
@@ -3426,5 +3426,108 @@ a:has(> .icon),
   .project-hero > .hero-visual {
     grid-column: 1;
     grid-row: auto;
+  }
+}
+
+/* Version notes: the summary and highlights stay open; each later topic is
+   a row that opens on click (src/lib/rehype-version-topics.mjs). */
+.prose .note-topic {
+  border-top: 1px solid var(--line);
+}
+.prose .note-topic:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.prose h2 + .note-topic,
+.prose :not(.note-topic) + .note-topic {
+  margin-top: 2.5rem;
+}
+.note-topic > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.note-topic > summary::-webkit-details-marker {
+  display: none;
+}
+.note-topic > summary::after {
+  content: '+';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.note-topic[open] > summary::after {
+  content: '−';
+}
+.prose .note-topic > summary h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.note-topic > summary:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.note-topic-body {
+  padding-bottom: 1.5rem;
+}
+
+/* Long skill lists show a few items; the rest open on request. */
+.more-items {
+  margin-top: 0.4rem;
+}
+.more-items > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+.more-items[open] > summary {
+  margin-bottom: 0.3rem;
+}
+
+/* Project page: the version list is a compact index, the notes are a click away. */
+.version-list.compact li {
+  padding-block: 0.8rem;
+}
+.version-list.compact .version-meta {
+  margin-block: 0 0.3rem;
+}
+.version-list.compact h3 {
+  margin-block: 0;
+}
+
+/* Privacy: a jump list of the parts above the full text. */
+.page-toc {
+  margin-block: 1.5rem 2.5rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--window);
+}
+.page-toc h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+.page-toc ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  columns: 2;
+  column-gap: 2rem;
+}
+.page-toc li {
+  break-inside: avoid;
+  margin-bottom: 0.3rem;
+}
+@media (max-width: 720px) {
+  .page-toc ol {
+    columns: 1;
   }
 }

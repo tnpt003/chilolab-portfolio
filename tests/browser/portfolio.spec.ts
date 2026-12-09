@@ -169,7 +169,7 @@ test('auditor download panel points at the newest public release', async ({
 }) => {
   await page.goto('/pagespeed-auth-auditor');
   const panel = page.locator('.download-panel');
-  await expect(panel.locator('.download-release strong')).toHaveText('v1.3.0');
+  await expect(panel.locator('.download-release strong')).toHaveText('v1.5.1');
   // Version-free file names keep the latest/download links valid.
   await expect(
     panel.getByRole('link', {
@@ -185,6 +185,27 @@ test('auditor download panel points at the newest public release', async ({
     'href',
     /\/releases\/latest\/download\/PageSpeed-Auth-Auditor-Portable-win\.exe$/,
   );
-  await page.goto('/pagespeed-auth-auditor/versions/1.3.0');
+  await page.goto('/pagespeed-auth-auditor/versions/1.5.1');
   await expect(page.locator('.version-status')).toHaveText('Đã phát hành');
+});
+
+test('long version notes open on the summary and fold the topics', async ({
+  page,
+}) => {
+  await page.goto('/en/pet-desktop/versions/1.5.3');
+  const article = page.locator('.version-article');
+  await expect(
+    article.getByRole('heading', { name: 'Highlights' }),
+  ).toBeVisible();
+  const topics = article.locator('details.note-topic');
+  await expect(topics).toHaveCount(7);
+  const fixes = topics.filter({
+    has: page.getByRole('heading', { name: 'Fixes', exact: true }),
+  });
+  await expect(fixes).not.toHaveAttribute('open');
+  await fixes.locator('summary').click();
+  await expect(fixes).toHaveAttribute('open');
+  // Short notes stay whole.
+  await page.goto('/en/pet-desktop/versions/1.4.0');
+  await expect(page.locator('details.note-topic')).toHaveCount(0);
 });

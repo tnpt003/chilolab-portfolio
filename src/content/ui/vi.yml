@@ -250,6 +250,8 @@ chrome:
   media: Video và hình ảnh
   downloadInstall: Tải và cài đặt
   showShots: Xem hình hai cảnh báo
+  moreItems: 'Xem thêm {count}'
+  onThisPage: Trên trang này
 versions:
   heading: Phiên bản
   intro: Mỗi bản cập nhật có gì mới, sửa gì, mình ghi lại ở đây.

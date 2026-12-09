@@ -32,6 +32,12 @@ const pf = (path: string) => field(profileFile(locale), path);
 const portrait = p.portrait;
 const t = (await getUi(locale)).site;
 const slime = (await getUi(locale)).slime;
+const chrome = (await getUi(locale)).chrome;
+// A long skill group shows its first few items; the rest open on request.
+// Hiding one or two items is not worth a click, so short groups stay whole.
+const shownSkills = 4;
+const skillShown = (items: string[]) =>
+  items.length > shownSkills + 2 ? shownSkills : items.length;
 // Which sections show, in which order (CMS: Chữ giao diện → Bố cục).
 const layout = (await getUi(locale)).layout;
 // Blocks added at /admin/manage/content, after the section they follow;
@@ -239,7 +245,20 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
             {p.skills.map((group, index) => (
               <div>
                 <dt {...pf(`skills.${index}.name`)}>{group.name}</dt>
-                <dd>{group.items.join(', ')}</dd>
+                <dd>
+                  {group.items.slice(0, skillShown(group.items)).join(', ')}
+                  {group.items.length > skillShown(group.items) && (
+                    <details class="more-items">
+                      <summary>
+                        {chrome.moreItems.replace(
+                          '{count}',
+                          String(group.items.length - shownSkills),
+                        )}
+                      </summary>
+                      {group.items.slice(shownSkills).join(', ')}
+                    </details>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

@@ -2662,6 +2662,20 @@ collections:
                   hint: 'Mặc định: Xem hình hai cảnh báo',
                   i18n: true,
                 }
+              - {
+                  label: 'Nút mở phần còn lại của danh sách kỹ năng ({count} là số mục)',
+                  name: 'moreItems',
+                  widget: string,
+                  hint: 'Mặc định: Xem thêm {count}',
+                  i18n: true,
+                }
+              - {
+                  label: 'Tiêu đề mục lục trang Quyền riêng tư',
+                  name: 'onThisPage',
+                  widget: string,
+                  hint: 'Mặc định: Trên trang này',
+                  i18n: true,
+                }
             i18n: true
           - label: 'Trang phiên bản'
             name: versions

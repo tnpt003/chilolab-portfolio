@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SlimeHost from './SlimeHost.astro';
+import VersionTopics from './VersionTopics.astro';
 import { getUi, projectPath } from '../lib/content';
 import { alwaysLatest, featuredDownload, versionPath } from '../lib/versions';
 import DownloadCounter from './DownloadCounter.astro';
@@ -92,7 +93,9 @@ const latest = (
       </div>
     )}
     <article class="prose version-article" data-edit={editPage}>
-      <Content />
+      <VersionTopics>
+        <Content />
+      </VersionTopics>
     </article>
     <nav class="version-bottom" aria-label={t.heading}>
       <a href={versionPath(data.locale, data.project)}>{t.all}</a>
