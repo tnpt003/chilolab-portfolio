@@ -124,6 +124,13 @@ journey:
 releaseTitle: 'Phát hành Desktop Pet {version}: {title}'
 releaseCount: '{count} bản Desktop Pet đã đăng ghi chú trên ChiloLab.'
 coursesTitle: Chứng chỉ mình đã đạt được
+credentials:
+  - name: Google AI Fundamentals
+    issuer: Google, cấp qua Coursera
+    text: Nền tảng về mô hình và ứng dụng AI, cách viết prompt, và cách dùng AI có trách nhiệm, gồm kiểm tra lại độ chính xác, thiên lệch và rủi ro về quyền riêng tư.
+    image: ../../assets/badge-google-ai-fundamentals.png
+    url: https://www.credly.com/badges/a660d0fb-d8e2-4b6c-bd1c-fe616544bbcb
+credentialVerify: Xác minh trên Credly
 courses:
   - Quản trị mạng cơ bản (ACBN)
   - Quản trị mạng Cisco (chương trình CCNA)

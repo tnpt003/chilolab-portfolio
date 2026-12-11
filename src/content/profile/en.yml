@@ -124,6 +124,13 @@ journey:
 releaseTitle: 'Released Desktop Pet {version}: {title}'
 releaseCount: '{count} Desktop Pet releases have notes on ChiloLab.'
 coursesTitle: Certificates I’ve earned
+credentials:
+  - name: Google AI Fundamentals
+    issuer: Google, issued by Coursera
+    text: The basics of AI models and applications, prompting, and using AI responsibly, including checking outputs for accuracy, bias and privacy risks.
+    image: ../../assets/badge-google-ai-fundamentals.png
+    url: https://www.credly.com/badges/a660d0fb-d8e2-4b6c-bd1c-fe616544bbcb
+credentialVerify: Verify on Credly
 courses:
   - Basic Network Administration (ACBN)
   - Cisco Network Administration (CCNA programme)

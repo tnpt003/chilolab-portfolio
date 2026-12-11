@@ -764,6 +764,34 @@ collections:
               widget: string,
               i18n: true,
             }
+          - label: Chứng chỉ có badge
+            name: credentials
+            widget: list
+            required: false
+            hint: Chứng chỉ có trang xác minh công khai (ví dụ Credly). Không ghi ngày. Link phải giống nhau ở hai ngôn ngữ.
+            fields:
+              - { label: Tên chứng chỉ, name: name, widget: string, i18n: true }
+              - { label: Đơn vị cấp, name: issuer, widget: string, i18n: true }
+              - { label: Mô tả ngắn, name: text, widget: text, i18n: true }
+              - label: Ảnh badge
+                name: image
+                widget: image
+                media_folder: /src/assets
+                public_folder: ../../assets
+                i18n: duplicate
+              - {
+                  label: Link xác minh (https),
+                  name: url,
+                  widget: string,
+                  i18n: duplicate,
+                }
+            i18n: true
+          - {
+              label: Chữ của link xác minh,
+              name: credentialVerify,
+              widget: string,
+              i18n: true,
+            }
           - label: Khóa học
             name: courses
             widget: list

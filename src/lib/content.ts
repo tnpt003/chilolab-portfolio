@@ -65,6 +65,10 @@ export async function getProfile(locale: Locale) {
   );
   if (vi.toeicScore !== en.toeicScore || vi.toeicYear !== en.toeicYear)
     throw new Error('TOEIC score and year must match in both profile files.');
+  const badges = (data: typeof vi) =>
+    data.credentials.map(({ url }) => url).join();
+  if (badges(vi) !== badges(en))
+    throw new Error('Credentials must match in both profile files.');
   return entries.find(({ data }) => data.locale === locale)!.data;
 }
 

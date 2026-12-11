@@ -323,6 +323,48 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
           <h2 id="courses-title" {...pf('coursesTitle')}>
             {p.coursesTitle}
           </h2>
+          {p.credentials.length > 0 && (
+            <ul class="credential-list">
+              {p.credentials.map((credential, index) => (
+                <li>
+                  {/* Decorative: the name beside it says the same thing. */}
+                  <Image
+                    src={credential.image}
+                    alt=""
+                    widths={[120, 240]}
+                    sizes="120px"
+                    format="webp"
+                    loading="lazy"
+                    {...imageField(
+                      profileFile(locale),
+                      `credentials.${index}.image`,
+                    )}
+                  />
+                  <div>
+                    <h3 {...pf(`credentials.${index}.name`)}>
+                      {credential.name}
+                    </h3>
+                    <p
+                      class="course-provider"
+                      {...pf(`credentials.${index}.issuer`)}
+                    >
+                      {credential.issuer}
+                    </p>
+                    <p {...pf(`credentials.${index}.text`)}>
+                      {credential.text}
+                    </p>
+                    <a
+                      href={credential.url}
+                      aria-label={`${p.credentialVerify}: ${credential.name}`}
+                      {...pf('credentialVerify')}
+                    >
+                      {p.credentialVerify}
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
           <ul class="course-list">
             {p.courses.map((course, index) => (
               <li>

@@ -350,6 +350,19 @@ const profile = defineCollection({
       releaseTitle: line,
       releaseCount: line,
       coursesTitle: line,
+      /** Certificates with a badge and a public page that verifies them. */
+      credentials: z
+        .array(
+          z.object({
+            name: line,
+            issuer: line,
+            text: line,
+            image: image(),
+            url: z.url({ protocol: /^https$/ }),
+          }),
+        )
+        .default([]),
+      credentialVerify: line,
       courses: z.array(line).default([]),
       coursesNote: line,
       builtTitle: line,

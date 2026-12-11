@@ -1864,6 +1864,42 @@ a:has(> .icon),
   gap: 1rem;
   font-size: 0.9rem;
 }
+/* Certificates with a badge, above the plain course list. */
+.credential-list {
+  display: grid;
+  gap: 2rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.credential-list li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.credential-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.credential-list h3 {
+  margin: 0;
+}
+.credential-list p {
+  max-width: 65ch;
+  margin: 0.35rem 0 0;
+}
+.credential-list a {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+@media (max-width: 480px) {
+  .credential-list li {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
 /* Courses: undated on purpose (owner's choice), so a plain list, not a line. */
 .course-list {
   display: grid;
