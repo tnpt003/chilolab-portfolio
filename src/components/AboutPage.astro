@@ -246,7 +246,13 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
               <div>
                 <dt {...pf(`skills.${index}.name`)}>{group.name}</dt>
                 <dd>
-                  {group.items.slice(0, skillShown(group.items)).join(', ')}
+                  <ul class="skill-tags">
+                    {group.items
+                      .slice(0, skillShown(group.items))
+                      .map((item) => (
+                        <li>{item}</li>
+                      ))}
+                  </ul>
                   {group.items.length > skillShown(group.items) && (
                     <details class="more-items">
                       <summary>
@@ -255,7 +261,11 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                           String(group.items.length - shownSkills),
                         )}
                       </summary>
-                      {group.items.slice(shownSkills).join(', ')}
+                      <ul class="skill-tags">
+                        {group.items.slice(shownSkills).map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
                     </details>
                   )}
                 </dd>

@@ -17,7 +17,7 @@ stack:
   ]
 preview:
   image: ../../../assets/chilolab-home.png
-  alt: The chilolab.com homepage on a desktop screen, with the greeting, a portrait in a cat-ear frame and the project bar at the bottom.
+  alt: The chilolab.com homepage on a desktop screen, with the greeting, the slime mascot saying "Welcome to ChiloLab!" and the cat walking on the project bar at the bottom.
 ---
 
 This is where I publish the apps I make. What you see is a static, bilingual site. Behind it, a Cloudflare Worker handles sign-in with Google or a 6-digit email code, comments on each version, feedback with screenshots, download counts and an admin panel only I can open.

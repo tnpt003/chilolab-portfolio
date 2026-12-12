@@ -52,16 +52,23 @@ skills:
   - icon: testing
     name: Kiểm thử
     items:
-      - Kiểm thử API thanh toán MoMo, VNPay
-      - Unit test với NUnit, báo cáo Excel
-      - Tự làm công cụ QA website
-      - Test case trên Excel, Google Sheets; bug report trên Jira
-      - Kiểm thử web với Chrome DevTools
       - Kiểm thử tự động trên trình duyệt với Playwright
+      - Kiểm thử API, gồm API thanh toán MoMo, VNPay
+      - Test case trên Excel, Google Sheets; bug report trên Jira
+      - Kiểm thử hồi quy và viết release notes cho từng phiên bản
       - Kiểm thử khả năng truy cập với axe-core (WCAG 2.1 AA)
       - Đo hiệu năng web với Lighthouse và PageSpeed
       - Chạy test mỗi lần push với GitHub Actions (CI)
-      - Kiểm thử hồi quy và viết release notes cho từng phiên bản
+      - Kiểm thử web với Chrome DevTools
+      - Unit test với NUnit, báo cáo Excel
+      - Tự làm công cụ QA website
+  - icon: braces
+    name: Ngôn ngữ lập trình
+    items:
+      - C#
+      - Java
+      - PHP
+      - Python
   - icon: code
     name: Web
     items:
@@ -84,28 +91,14 @@ skills:
       - SQL Server
       - MongoDB
       - Firebase Realtime Database
-  - icon: braces
-    name: Ngôn ngữ lập trình
-    items:
-      - C#
-      - Java
-      - PHP
-      - Python
   - icon: terminal
     name: Hệ thống & công cụ
     items:
-      - Linux
-      - Mạng máy tính
       - Git
       - GitHub
       - GitLab
-  - icon: chip
-    name: IoT
-    items:
-      - Arduino
-      - ESP32
-      - ThingSpeak
-      - Firebase
+      - Linux
+      - Mạng máy tính
 journeyTitle: Nhật ký của mình
 journeyKinds:
   study: Học

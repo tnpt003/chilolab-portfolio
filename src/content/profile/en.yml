@@ -52,16 +52,23 @@ skills:
   - icon: testing
     name: Testing
     items:
-      - Tested the MoMo and VNPay payment APIs
-      - NUnit unit tests, Excel reports
-      - Built my own website QA tool
-      - Test cases in Excel and Google Sheets, bug reports in Jira
-      - Web testing with Chrome DevTools
       - Browser test automation with Playwright
+      - API testing, including the MoMo and VNPay payment APIs
+      - Test cases in Excel and Google Sheets, bug reports in Jira
+      - Regression testing and release notes for each version
       - Accessibility testing with axe-core (WCAG 2.1 AA)
       - Web performance audits with Lighthouse and PageSpeed
       - Tests on every push with GitHub Actions (CI)
-      - Regression testing and release notes for each version
+      - Web testing with Chrome DevTools
+      - NUnit unit tests, Excel reports
+      - Built my own website QA tool
+  - icon: braces
+    name: Languages
+    items:
+      - C#
+      - Java
+      - PHP
+      - Python
   - icon: code
     name: Web
     items:
@@ -84,28 +91,14 @@ skills:
       - SQL Server
       - MongoDB
       - Firebase Realtime Database
-  - icon: braces
-    name: Languages
-    items:
-      - C#
-      - Java
-      - PHP
-      - Python
   - icon: terminal
     name: Systems & tools
     items:
-      - Linux
-      - Networking
       - Git
       - GitHub
       - GitLab
-  - icon: chip
-    name: IoT
-    items:
-      - Arduino
-      - ESP32
-      - ThingSpeak
-      - Firebase
+      - Linux
+      - Networking
 journeyTitle: My journal
 journeyKinds:
   study: Study

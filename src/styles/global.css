@@ -2746,7 +2746,7 @@ a:has(> .icon),
     margin: 1.6cm;
   }
   body {
-    background: #fff;
+    background: var(--window);
     color: #000;
     font-size: 11pt;
   }
@@ -3514,6 +3514,25 @@ a:has(> .icon),
 }
 .note-topic-body {
   padding-bottom: 1.5rem;
+}
+
+/* Each skill is a tag, so a group reads at a glance. */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-tags li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--window);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 /* Long skill lists show a few items; the rest open on request. */

@@ -329,10 +329,10 @@ layout:
   about:
     - hero
     - experience
+    - built
     - how
     - skills
     - journey
     - courses
-    - built
     - languages
     - contact

@@ -17,7 +17,7 @@ stack:
   ]
 preview:
   image: ../../../assets/chilolab-home.png
-  alt: Trang chủ chilolab.com trên màn hình desktop, với lời chào, ảnh chân dung trong khung tai mèo và thanh dự án ở cuối.
+  alt: Trang chủ chilolab.com trên màn hình desktop, với lời chào, slime linh vật nói "Chào mừng bạn đến ChiloLab!", chú mèo đi trên thanh dự án ở cuối.
 ---
 
 Đây là nơi mình đăng các app tự làm. Phần nhìn thấy là một site tĩnh song ngữ. Phía sau là một Cloudflare Worker lo đăng nhập bằng Google hoặc mã 6 số qua email, bình luận theo từng phiên bản, góp ý kèm ảnh chụp màn hình, đếm lượt tải và trang quản trị riêng cho mình.
