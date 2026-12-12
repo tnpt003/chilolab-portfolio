@@ -461,6 +461,13 @@ collections:
               i18n: true,
             }
           - {
+              label: Họ tên đầy đủ,
+              name: fullName,
+              widget: string,
+              required: false,
+              i18n: duplicate,
+            }
+          - {
               label: Lời chào (tiêu đề lớn),
               name: heading,
               widget: text,
@@ -816,6 +823,19 @@ collections:
               widget: text,
               i18n: true,
             }
+          - label: Vai trò của mình ở từng dự án
+            name: builtRoles
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - {
+                  label: Slug dự án,
+                  name: project,
+                  widget: string,
+                  i18n: duplicate,
+                }
+              - { label: Vai trò, name: text, widget: text, i18n: true }
           - {
               label: Tiêu đề mục Ngoại ngữ,
               name: languagesTitle,

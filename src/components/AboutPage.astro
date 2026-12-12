@@ -44,6 +44,9 @@ const layout = (await getUi(locale)).layout;
 // a block whose section is hidden goes to the end.
 const blocks = await listBlocks(locale, 'about');
 const projects = await listProjects(locale);
+// What the owner did on each project (profile builtRoles), by slug.
+const roleIndex = (slug: string) =>
+  p.builtRoles.findIndex((role) => role.project === slug);
 const toeicText = [p.toeicScore, p.toeicYear && `(${p.toeicYear})`]
   .filter(Boolean)
   .join(' ');
@@ -110,6 +113,11 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
         <div class="desk">
           <section class="about-hero wrap" data-edit={editProfile(locale)}>
             <div class="about-hero-copy">
+              {p.fullName && (
+                <p class="about-name" {...pf('fullName')}>
+                  {p.fullName}
+                </p>
+              )}
               <h1 {...pf('heading')}>{p.heading}</h1>
               <p class="lead" {...pf('lead')}>
                 {p.lead}
@@ -125,7 +133,11 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                 </a>
                 <a
                   class="button button-quiet"
-                  href={`${pathFor(locale)}#projects`}
+                  href={
+                    layout.about.includes('built')
+                      ? '#built-title'
+                      : `${pathFor(locale)}#projects`
+                  }
                   {...pf('seeProjects')}
                 >
                   {p.seeProjects}
@@ -432,6 +444,14 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                   <span class="built-text" {...field(filePath, 'description')}>
                     {data.description}
                   </span>
+                  {roleIndex(data.slug) >= 0 && (
+                    <span
+                      class="built-role"
+                      {...pf(`builtRoles.${roleIndex(data.slug)}.text`)}
+                    >
+                      {p.builtRoles[roleIndex(data.slug)]!.text}
+                    </span>
+                  )}
                 </div>
               </li>
             ))}

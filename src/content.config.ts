@@ -294,6 +294,8 @@ const profile = defineCollection({
       locale: z.enum(['vi', 'en']),
       pageTitle: line,
       metaDescription: line,
+      // Full name, shown small above the About heading.
+      fullName: line.optional(),
       heading: line,
       lead: line,
       teaser: line,
@@ -367,6 +369,8 @@ const profile = defineCollection({
       coursesNote: line,
       builtTitle: line,
       builtIntro: line,
+      // One line per project on what the owner did, by project slug.
+      builtRoles: z.array(z.object({ project: line, text: line })).default([]),
       languagesTitle: line,
       english: line,
       // TOEIC: leave empty until the owner has the real certificate. Must be

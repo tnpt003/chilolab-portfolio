@@ -3516,6 +3516,25 @@ a:has(> .icon),
   padding-bottom: 1.5rem;
 }
 
+/* About: the full name above the friendly heading. */
+.about-name {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+/* About: one line per project on the owner's own role. */
+.built-role {
+  display: block;
+  margin-top: 0.6rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--mint);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
 /* Each skill is a tag, so a group reads at a glance. */
 .skill-tags {
   display: flex;

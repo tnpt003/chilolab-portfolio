@@ -3,6 +3,7 @@
 locale: vi
 pageTitle: Về mình
 metaDescription: 'Nguyễn Tấn Phát: BA/QC tại WeebPal từ 08/2025, tốt nghiệp Công nghệ thông tin tại HUFLIT, tự làm và phát hành phần mềm Windows tại ChiloLab. Kinh nghiệm, kỹ năng, hành trình và liên hệ.'
+fullName: Nguyễn Tấn Phát
 heading: Mình là Phát. Mình làm BA/QC, và thích tự làm những phần mềm nhỏ.
 lead: 'Mình học Công nghệ thông tin ở HUFLIT. Trong giờ làm, mình là BA/QC: trao đổi với khách hàng nước ngoài cho tới khi yêu cầu thật rõ, rồi kiểm thử sản phẩm trước khi bàn giao. Ngoài giờ, mình tự viết, phát hành và sửa dần các app bạn thấy trên trang này.'
 teaser: Mình đang làm BA/QC ở WeebPal và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Kinh nghiệm và kỹ năng của mình ở trang Về mình.
@@ -131,6 +132,13 @@ courses:
 coursesNote: Chứng nhận hoàn thành khóa học do Trung tâm Athena cấp.
 builtTitle: Mình tự làm
 builtIntro: Hai app mình tự viết từ đầu, đang phát hành và sửa dần theo góp ý ở đây, cùng chính trang web này.
+builtRoles:
+  - project: pet-desktop
+    text: 'Vai trò: làm một mình, từ ý tưởng, code C#/WPF, test tự động đến phát hành và viết ghi chú cho từng phiên bản.'
+  - project: pagespeed-auth-auditor
+    text: 'Vai trò: làm một mình. Công cụ QA bằng Electron, có bộ test tự động; mình dùng nó để kiểm tra chính chilolab.com.'
+  - project: chilolab-website
+    text: 'Vai trò: làm một mình, từ giao diện, máy chủ đến bộ test tự động chạy mỗi lần đẩy code lên.'
 languagesTitle: Ngoại ngữ
 english: 'Tiếng Anh: mình dùng hằng ngày khi làm việc với khách hàng nước ngoài.'
 toeicLabel: TOEIC
