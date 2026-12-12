@@ -16,7 +16,7 @@ stack:
     'GitHub Actions',
   ]
 preview:
-  image: ../../../assets/chilolab-home.png
+  image: ../../../assets/chilolab-home-en.png
   alt: The chilolab.com homepage on a desktop screen, with the greeting, the slime mascot saying "Welcome to ChiloLab!" and the cat walking on the project bar at the bottom.
 ---
 
