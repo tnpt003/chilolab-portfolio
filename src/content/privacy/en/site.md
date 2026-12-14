@@ -5,7 +5,7 @@ title: Privacy policy
 description: What ChiloLab and the Desktop Pet and Auth Auditor apps collect, why, where it is stored and how to delete it.
 lead: ChiloLab is the personal website of Nguyễn Tấn Phát. This page describes exactly what the website stores, and how the Desktop Pet and Auth Auditor apps handle data.
 updatedLabel: 'Last updated:'
-updated: 2026-12-03
+updated: 2026-12-14
 ---
 
 ## Who is responsible

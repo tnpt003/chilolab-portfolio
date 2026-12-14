@@ -5,7 +5,7 @@ title: Chính sách quyền riêng tư
 description: ChiloLab cùng hai ứng dụng Desktop Pet và Auth Auditor thu thập dữ liệu gì, vì sao, lưu ở đâu và cách xóa.
 lead: ChiloLab là website cá nhân của Nguyễn Tấn Phát. Trang này mô tả đúng những gì website lưu lại, và cách hai ứng dụng Desktop Pet và Auth Auditor dùng dữ liệu.
 updatedLabel: 'Cập nhật lần cuối:'
-updated: 2026-12-03
+updated: 2026-12-14
 ---
 
 ## Ai chịu trách nhiệm

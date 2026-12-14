@@ -169,7 +169,7 @@ test('auditor download panel points at the newest public release', async ({
 }) => {
   await page.goto('/pagespeed-auth-auditor');
   const panel = page.locator('.download-panel');
-  await expect(panel.locator('.download-release strong')).toHaveText('v1.5.1');
+  await expect(panel.locator('.download-release strong')).toHaveText('v1.6.0');
   // Version-free file names keep the latest/download links valid.
   await expect(
     panel.getByRole('link', {
@@ -185,7 +185,7 @@ test('auditor download panel points at the newest public release', async ({
     'href',
     /\/releases\/latest\/download\/PageSpeed-Auth-Auditor-Portable-win\.exe$/,
   );
-  await page.goto('/pagespeed-auth-auditor/versions/1.5.1');
+  await page.goto('/pagespeed-auth-auditor/versions/1.6.0');
   await expect(page.locator('.version-status')).toHaveText('Đã phát hành');
 });
 

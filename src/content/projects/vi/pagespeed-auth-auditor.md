@@ -52,9 +52,13 @@ Auth Auditor (trước đây tên là PageSpeed-Auth-Auditor) là app desktop (E
 
 PageSpeed Insights phục vụ các trang công khai. Lighthouse là phương thức riêng để đo các trang cần phiên đăng nhập từ Login Browser. Lỗi PageSpeed không tự động chuyển phương thức sang Lighthouse.
 
+## Crawl an toàn khi đang đăng nhập
+
+Crawl qua Login Browser là thao tác bằng chính tài khoản của bạn, nên crawler không bao giờ mở các link làm thay đổi dữ liệu: xóa, đăng xuất, thao tác giỏ hàng hay quản trị, link hỏi "Bạn có chắc không?" và link do script gửi. Danh sách Never-open giữ các mẫu link này giữa các lần crawl và tự học thêm mẫu mới. Nếu website ngừng trả lời hoặc Login Browser bị đăng xuất, crawl tạm dừng thay vì báo hàng loạt lỗi giả; nếu bị đăng xuất, crawl tự chạy tiếp khi bạn đăng nhập lại.
+
 ## Crawl site lớn
 
-Bảng kết quả luôn mượt kể cả khi có hàng nghìn URL: bảng hiện 500 dòng mới nhất, còn file Excel luôn đủ mọi kết quả. Tiến trình crawl được lưu xuống máy liên tục, nên tắt app giữa chừng, app bị treo hay lỡ đóng Login Browser thì lần mở sau vẫn khôi phục được để xuất báo cáo hoặc crawl tiếp.
+Bảng kết quả luôn mượt kể cả khi có hàng nghìn URL: bảng hiện 500 dòng mới nhất, còn file Excel luôn đủ mọi kết quả. Tiến trình crawl được lưu xuống máy liên tục, nên tắt app giữa chừng, app bị treo hay lỡ đóng Login Browser thì lần mở sau vẫn khôi phục được để xuất báo cáo hoặc crawl tiếp. Lịch sử crawl giữ tới 30 phiên, phiên nào cũng có thể crawl tiếp, mở lại hoặc xuất báo cáo.
 
 ## Báo cáo Excel
 

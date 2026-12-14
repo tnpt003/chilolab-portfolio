@@ -8,7 +8,8 @@ Phần này nói về ứng dụng Auth Auditor cài trên máy Windows, không 
 
 ### Ở lại trên máy
 
-- Tiến trình crawl được lưu trong thư mục dữ liệu của app để khôi phục khi app bị tắt giữa chừng.
+- Tiến trình crawl được lưu trong thư mục dữ liệu của app để khôi phục khi app bị tắt giữa chừng. Lịch sử crawl giữ tới 30 phiên ở đó (các trang tìm được và kết quả kiểm tra); bạn có thể xóa bất kỳ phiên nào trong app.
+- Never-open list (các mẫu link crawler không được mở, kèm một địa chỉ ví dụ cho mỗi mẫu) cũng được lưu trong thư mục đó.
 - Login Browser dùng một hồ sơ Chrome riêng của app. Phiên đăng nhập vào các website bạn kiểm tra nằm trong hồ sơ đó, trên máy của bạn.
 - Báo cáo Excel được lưu vào thư mục bạn chọn.
 

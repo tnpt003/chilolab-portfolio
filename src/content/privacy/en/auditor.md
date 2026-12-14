@@ -8,7 +8,8 @@ This section covers the Auth Auditor app installed on Windows, not the website. 
 
 ### Stays on your computer
 
-- Crawl progress is saved in the app's data folder so a crawl can be restored if the app closes mid-way.
+- Crawl progress is saved in the app's data folder so a crawl can be restored if the app closes mid-way. Crawl History keeps up to 30 crawls there (the pages found and their results); you can delete any of them in the app.
+- The Never-open list (link patterns the crawler must not open, with an example address for each) is saved in the same folder.
 - The Login Browser uses a Chrome profile of its own. Your sign-ins to the websites you test stay in that profile, on your computer.
 - Excel reports are saved where you choose.
 

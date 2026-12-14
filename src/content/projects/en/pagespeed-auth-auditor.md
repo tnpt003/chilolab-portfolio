@@ -52,9 +52,13 @@ The screenshots below show the real app crawling this very site, chilolab.com.
 
 PageSpeed Insights is intended for public pages. Lighthouse is a separate method for pages requiring the Login Browser session. A PageSpeed error does not automatically switch the audit to Lighthouse.
 
+## Crawling safely while signed in
+
+A crawl through the Login Browser acts with your account, so the crawler never opens links that change something: delete, logout, cart or admin actions, links that ask "Are you sure?" and links sent by script. A Never-open list keeps these patterns between crawls and learns new ones. If the site stops answering or the Login Browser is signed out, the crawl pauses instead of reporting a pile of false errors; after a sign-out it carries on by itself once you sign in again.
+
 ## Crawling large sites
 
-The results table stays responsive with thousands of URLs: it shows the newest 500 rows, while the Excel report always contains every result. Crawl progress is saved to disk as it runs, so if the app is closed mid-crawl, freezes, or the Login Browser is closed, the next start can restore it to export or continue.
+The results table stays responsive with thousands of URLs: it shows the newest 500 rows, while the Excel report always contains every result. Crawl progress is saved to disk as it runs, so if the app is closed mid-crawl, freezes, or the Login Browser is closed, the next start can restore it to export or continue. Crawl History keeps up to 30 crawls, each ready to continue, open or export.
 
 ## Excel reports
 
