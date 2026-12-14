@@ -24,20 +24,24 @@ install:
     text: 'In the app, click **Open Login Browser** and sign in there if the website needs it. Then check URLs, crawl or measure speed. The installed app checks for updates itself.'
 preview:
   image: ../../../assets/auditor-main-screen.png
-  alt: Auth Auditor 1.2.2 main screen with step 1, open the Login Browser, and step 2, choose URLs by typing them or crawling a website.
+  alt: Auth Auditor 1.6.0 main screen with step 1, open the Login Browser, and step 2, choose URLs by typing them or crawling a website.
 gallery:
   - image: ../../../assets/auditor-gallery/crawl-running.png
-    alt: Crawling chilolab.com; the results table shows each page's status, HTTP code and load time, with a filter box above it.
+    alt: Crawling chilolab.com; the app shows the page being checked, how many are checked and waiting, and four summary numbers.
   - image: ../../../assets/auditor-gallery/batch-complete.png
-    alt: A batch of 12 pages is done and the app asks whether to continue with the next batch or finish and keep the results.
+    alt: A batch of 12 pages is done and the app asks whether to continue with the next 12 or finish and keep the results.
   - image: ../../../assets/auditor-gallery/export-report.png
-    alt: Notification that the Site Health report was exported to Excel, with buttons to open the file or its folder.
+    alt: Notification that the Site Health report was exported to Excel, with buttons to open the file or its folder, above the results table with a filter under every column.
   - image: ../../../assets/auditor-gallery/audit-completed.png
-    alt: The performance audit section after a run, with Performance, Accessibility and Best Practices selected for export.
+    alt: A Lighthouse audit of 3 pages is done and the results are saved to an Excel file, with a button to open it.
   - image: ../../../assets/auditor-gallery/restore-prompt.png
-    alt: After the app was closed mid-crawl, it reopens with a saved crawl of 35 results and Restore or Discard buttons.
+    alt: After the app was closed mid-crawl, it reopens with a saved crawl of 26 results and Open or Crawl History buttons.
   - image: ../../../assets/auditor-gallery/restored-crawl.png
-    alt: The restored crawl, with a Continue Stopped Crawl button and the report export controls.
+    alt: The reopened crawl, with a Continue Stopped Crawl button and the report export controls.
+  - image: ../../../assets/auditor-gallery/crawl-history.png
+    alt: The Crawl History dialog lists a saved crawl with Open, Export, Rename and Delete buttons.
+  - image: ../../../assets/auditor-gallery/never-open-list.png
+    alt: The Never-open list, with a box to add a link or path and the built-in rules that never open logout, delete or one-time email links.
 ---
 
 Auth Auditor (formerly PageSpeed-Auth-Auditor) is a desktop app (Electron) I made for website QA, with three workflows:
