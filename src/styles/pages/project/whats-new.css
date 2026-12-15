@@ -1,0 +1,93 @@
+/* Project page: the newest release, its notes and pictures. */
+
+/* Project page: the newest release's notes and pictures, read from its
+   version post, so the page follows each release by itself. */
+.whats-new {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 0 3rem;
+  padding: 1.8rem;
+  background: var(--window);
+  border: 1.5px solid var(--line);
+  border-left: 6px solid var(--apricot);
+  border-radius: 12px;
+}
+
+.whats-new-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.whats-new-title {
+  margin-top: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.whats-new-intro {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.whats-new-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.whats-new-media figure {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.whats-new-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 30rem;
+  object-fit: contain;
+  background: var(--desk);
+  border-radius: 8px;
+}
+
+.whats-new-media figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.whats-new-notes h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.8rem;
+}
+
+.whats-new-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .whats-new {
+    padding: 1.2rem;
+  }
+}
+
+.whats-new-summary {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.whats-new-notes li + li {
+  margin-top: 0.4rem;
+}
+
+.whats-new {
+  margin-top: 3.5rem;
+}
+
+.whats-new-head h2 a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
