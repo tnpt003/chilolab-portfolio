@@ -34,7 +34,7 @@ fetch('/', { credentials: 'same-origin' })
   })
   .catch(() => {});
 
-// One entry holds both languages (config.yml i18n), so one template each.
+// One entry holds both languages (config/settings.yml i18n), so one template each.
 CMS.registerPreviewTemplate('profile', ProfilePreview);
 CMS.registerPreviewTemplate('ui', UiPreview);
 CMS.registerPreviewTemplate('projects', ProjectPreview);

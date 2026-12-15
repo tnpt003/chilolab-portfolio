@@ -61,7 +61,7 @@ Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-i
 
 - On the live site: the owner edits text and pictures in place, or uses `/admin` and `/admin/manage/content`. See [docs/content/CMS.md](docs/content/CMS.md).
 - `src/content/`: Markdown and YAML for projects, version notes, notes, the About me profile, interface text (`ui`), privacy and terms, one file per language.
-- `src/content.config.ts` and `src/collections/`: validated schema, one file per collection; keep `public/admin/config.yml` in step with it.
+- `src/content.config.ts` and `src/collections/`: validated schema, one file per collection; keep the CMS configuration in `public/admin/config/` in step with it.
 - `src/lib/content.ts`: content loading and path helpers.
 - `src/styles/`: `tokens.css` (colours, type, spacing); `global.css` only lists the other files in cascade order: `base.css`, `layout.css`, `pages/<page>.css` (one per folder in `src/components`), `shared/` (parts used on several pages) and `print.css`.
 - `src/components/<page>/`: page layouts, one folder per page; `src/components/shared/`: parts used on several pages.

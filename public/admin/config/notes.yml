@@ -1,0 +1,45 @@
+# Notes.
+# One part of the CMS configuration: public/admin/index.html loads every file in
+# public/admin/config/ in order, and Sveltia CMS merges them (lists such as
+# collections are joined). Guide: docs/content/CMS.md
+
+collections:
+  - name: notes
+    label: Ghi chép
+    label_singular: Ghi chép
+    folder: /src/content/notes/{{locale}}
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.slug}}'
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields: [publishedAt, title]
+    fields:
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+      - { label: Tiêu đề, name: title, widget: string, i18n: true }
+      - label: Slug
+        name: slug
+        widget: string
+        hint: Đường dẫn /notes/<slug>. Giữ cố định và giống bản tiếng Anh.
+        pattern:
+          ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chữ thường, số, dấu gạch ngang']
+        i18n: duplicate
+      - { label: Tóm tắt, name: summary, widget: text, i18n: true }
+      - label: Nháp (chỉ hiện khi chạy trên máy)
+        name: draft
+        widget: boolean
+        default: true
+        required: false
+        hint: Bỏ chọn ở cả hai bản để đăng.
+        i18n: duplicate
+      - label: Ngày đăng
+        name: publishedAt
+        widget: datetime
+        type: date
+        picker_utc: true
+        required: false
+        hint: Bắt buộc khi đăng; giống hệt bản tiếng Anh.
+        i18n: duplicate
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true

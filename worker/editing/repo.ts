@@ -7,7 +7,7 @@ import type { Env } from '../env';
 // createCommitOnBranch, which fails instead of overwriting when main moved
 // since it was read.
 
-/** The repository the CMS saves to (public/admin/config.yml, backend.repo). */
+/** The repository the CMS saves to (public/admin/config/settings.yml, backend.repo). */
 export const SITE_REPO = 'tnpt003/chilolab-portfolio';
 
 export class RepoError extends Error {

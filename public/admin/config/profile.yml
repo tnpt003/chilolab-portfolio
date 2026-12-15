@@ -1,0 +1,454 @@
+# The About page (profile).
+# One part of the CMS configuration: public/admin/index.html loads every file in
+# public/admin/config/ in order, and Sveltia CMS merges them (lists such as
+# collections are joined). Guide: docs/content/CMS.md
+
+collections:
+  - name: profile
+    label: Về mình / About
+    files:
+      - name: profile
+        label: Về mình
+        file: /src/content/profile/{{locale}}.yml
+        fields:
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+          - {
+              label: 'Tiêu đề trang (tab, menu)',
+              name: pageTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Mô tả cho Google (meta description),
+              name: metaDescription,
+              widget: text,
+              i18n: true,
+            }
+          - {
+              label: Họ tên đầy đủ,
+              name: fullName,
+              widget: string,
+              required: false,
+              i18n: duplicate,
+            }
+          - {
+              label: Lời chào (tiêu đề lớn),
+              name: heading,
+              widget: text,
+              i18n: true,
+            }
+          - { label: Đoạn giới thiệu, name: lead, widget: text, i18n: true }
+          - {
+              label: Đoạn ngắn ở trang chủ,
+              name: teaser,
+              widget: text,
+              i18n: true,
+            }
+          - {
+              label: Nút "tìm hiểu thêm" ở trang chủ,
+              name: readMore,
+              widget: string,
+              i18n: true,
+            }
+          - label: Ý chính (dưới lời chào)
+            name: facts
+            widget: list
+            fields:
+              - {
+                  label: Biểu tượng,
+                  name: icon,
+                  widget: select,
+                  options:
+                    [
+                      briefcase,
+                      graduation,
+                      testing,
+                      code,
+                      phone,
+                      database,
+                      braces,
+                      terminal,
+                      chip,
+                      globe,
+                      award,
+                      download,
+                      archive,
+                      history,
+                      message,
+                      shield,
+                      user,
+                      folder,
+                      sparkle,
+                      branch,
+                      cat,
+                      image,
+                      mail,
+                      login,
+                      network,
+                    ],
+                  i18n: true,
+                }
+              - { label: Nội dung, name: text, widget: string, i18n: true }
+            i18n: true
+          - { label: Nút gửi email, name: emailMe, widget: string, i18n: true }
+          - {
+              label: Nút xem dự án,
+              name: seeProjects,
+              widget: string,
+              i18n: true,
+            }
+          - { label: Nút GitHub, name: github, widget: string, i18n: true }
+          - { label: Nút LinkedIn, name: linkedin, widget: string, i18n: true }
+          - {
+              label: Mô tả ảnh Pet (alt),
+              name: petAlt,
+              widget: text,
+              i18n: true,
+            }
+          - label: Ảnh chân dung
+            name: portrait
+            widget: image
+            media_folder: /src/assets
+            public_folder: ../../assets
+            hint: 'Ảnh ở trang chủ và trang Về mình. Mô tả ảnh nằm ở Chữ giao diện → Mô tả ảnh chân dung.'
+            i18n: duplicate
+          - {
+              label: Tiêu đề mục Kinh nghiệm,
+              name: experienceTitle,
+              widget: string,
+              i18n: true,
+            }
+          - { label: Vị trí, name: role, widget: string, i18n: true }
+          - label: Công ty
+            name: company
+            widget: string
+            hint: Để trống thì không hiện tên công ty (chủ site chọn 2026-12-15). Không ghi tên khách hàng (NDA).
+            required: false
+            i18n: true
+          - {
+              label: Thời gian làm,
+              name: jobPeriod,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Nhãn "Hiện tại",
+              name: current,
+              widget: string,
+              i18n: true,
+            }
+          - label: Công việc
+            name: duties
+            widget: list
+            required: false
+            hint: Mỗi dòng một việc. Mô tả khách hàng theo loại, không nêu tên.
+            i18n: true
+          - {
+              label: Tiêu đề mục Học vấn,
+              name: educationTitle,
+              widget: string,
+              i18n: true,
+            }
+          - { label: Học vấn, name: education, widget: text, i18n: true }
+          - {
+              label: Thời gian / tốt nghiệp,
+              name: educationPeriod,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Tiêu đề mục Cách làm việc,
+              name: howTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Giới thiệu mục Cách làm việc,
+              name: howIntro,
+              widget: text,
+              i18n: true,
+            }
+          - label: Các bước làm việc
+            name: steps
+            widget: list
+            required: false
+            fields:
+              - {
+                  label: Biểu tượng,
+                  name: icon,
+                  widget: select,
+                  options:
+                    [
+                      briefcase,
+                      graduation,
+                      testing,
+                      code,
+                      phone,
+                      database,
+                      braces,
+                      terminal,
+                      chip,
+                      globe,
+                      award,
+                      download,
+                      archive,
+                      history,
+                      message,
+                      shield,
+                      user,
+                      folder,
+                      sparkle,
+                      branch,
+                      cat,
+                      image,
+                      mail,
+                      login,
+                      network,
+                    ],
+                  i18n: true,
+                }
+              - { label: Tiêu đề, name: title, widget: string, i18n: true }
+              - { label: Nội dung, name: text, widget: text, i18n: true }
+            i18n: true
+          - {
+              label: Tiêu đề mục Kỹ năng,
+              name: skillsTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Giới thiệu mục Kỹ năng,
+              name: skillsIntro,
+              widget: text,
+              i18n: true,
+            }
+          - label: Nhóm kỹ năng
+            name: skills
+            widget: list
+            required: false
+            hint: Trang chủ hiện 3 mục đầu của mỗi nhóm.
+            fields:
+              - {
+                  label: Biểu tượng,
+                  name: icon,
+                  widget: select,
+                  options:
+                    [
+                      briefcase,
+                      graduation,
+                      testing,
+                      code,
+                      phone,
+                      database,
+                      braces,
+                      terminal,
+                      chip,
+                      globe,
+                      award,
+                      download,
+                      archive,
+                      history,
+                      message,
+                      shield,
+                      user,
+                      folder,
+                      sparkle,
+                      branch,
+                      cat,
+                      image,
+                      mail,
+                      login,
+                      network,
+                    ],
+                  i18n: true,
+                }
+              - { label: Tên nhóm, name: name, widget: string, i18n: true }
+              - { label: Các kỹ năng, name: items, widget: list, i18n: true }
+            i18n: true
+          - {
+              label: Tiêu đề mục Hành trình,
+              name: journeyTitle,
+              widget: string,
+              i18n: true,
+            }
+          - label: Nhãn loại mốc
+            name: journeyKinds
+            widget: object
+            fields:
+              - { label: Học, name: study, widget: string, i18n: true }
+              - { label: Công việc, name: work, widget: string, i18n: true }
+              - { label: Phát hành, name: release, widget: string, i18n: true }
+            i18n: true
+          - label: Mốc hành trình
+            name: journey
+            widget: list
+            required: false
+            hint: Mốc phát hành Desktop Pet tự lấy từ ghi chú phiên bản, không cần thêm ở đây. Giữ năm và ngày giống bản kia.
+            fields:
+              - {
+                  label: Loại,
+                  name: kind,
+                  widget: select,
+                  options: [study, work],
+                  i18n: true,
+                }
+              - {
+                  label: Năm,
+                  name: year,
+                  widget: number,
+                  value_type: int,
+                  i18n: true,
+                }
+              - label: Tháng (YYYY-MM) hoặc ngày (YYYY-MM-DD)
+                name: date
+                widget: string
+                required: false
+                pattern: ['^d{4}-d{2}(-d{2})?$', 'Dạng 2025-08 hoặc 2025-08-15']
+                i18n: true
+              - {
+                  label: Nhãn thời gian hiển thị,
+                  name: label,
+                  widget: string,
+                  required: false,
+                  i18n: true,
+                }
+              - { label: Tiêu đề, name: title, widget: string, i18n: true }
+              - {
+                  label: Nội dung,
+                  name: text,
+                  widget: text,
+                  required: false,
+                  i18n: true,
+                }
+            i18n: true
+          - label: Mẫu tiêu đề mốc phát hành
+            name: releaseTitle
+            widget: string
+            hint: Giữ nguyên {version} và {title}.
+            i18n: true
+          - label: Mẫu câu đếm bản phát hành
+            name: releaseCount
+            widget: string
+            hint: Giữ nguyên {count}.
+            i18n: true
+          - {
+              label: Tiêu đề mục Khóa học,
+              name: coursesTitle,
+              widget: string,
+              i18n: true,
+            }
+          - label: Chứng chỉ có badge
+            name: credentials
+            widget: list
+            required: false
+            hint: Chứng chỉ có trang xác minh công khai (ví dụ Credly). Không ghi ngày. Link phải giống nhau ở hai ngôn ngữ.
+            fields:
+              - { label: Tên chứng chỉ, name: name, widget: string, i18n: true }
+              - { label: Đơn vị cấp, name: issuer, widget: string, i18n: true }
+              - { label: Mô tả ngắn, name: text, widget: text, i18n: true }
+              - label: Ảnh badge
+                name: image
+                widget: image
+                media_folder: /src/assets
+                public_folder: ../../assets
+                i18n: duplicate
+              - {
+                  label: Link xác minh (https),
+                  name: url,
+                  widget: string,
+                  i18n: duplicate,
+                }
+            i18n: true
+          - {
+              label: Chữ của link xác minh,
+              name: credentialVerify,
+              widget: string,
+              i18n: true,
+            }
+          - label: Khóa học
+            name: courses
+            widget: list
+            required: false
+            hint: Khóa học hoàn thành tại Athena, không phải chứng chỉ Cisco/LPI. Không ghi ngày học.
+            i18n: true
+          - {
+              label: Ghi chú khóa học,
+              name: coursesNote,
+              widget: text,
+              i18n: true,
+            }
+          - {
+              label: Tiêu đề mục Tự làm,
+              name: builtTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Giới thiệu mục Tự làm,
+              name: builtIntro,
+              widget: text,
+              i18n: true,
+            }
+          - label: Vai trò của mình ở từng dự án
+            name: builtRoles
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - {
+                  label: Slug dự án,
+                  name: project,
+                  widget: string,
+                  i18n: duplicate,
+                }
+              - { label: Vai trò, name: text, widget: text, i18n: true }
+          - {
+              label: Tiêu đề mục Ngoại ngữ,
+              name: languagesTitle,
+              widget: string,
+              i18n: true,
+            }
+          - { label: Tiếng Anh, name: english, widget: text, i18n: true }
+          - label: Điểm TOEIC
+            name: toeicScore
+            widget: number
+            value_type: int
+            required: false
+            min: 10
+            max: 990
+            hint: Chỉ điền điểm thật trên chứng chỉ. Giống hệt ở bản VI và EN.
+            i18n: duplicate
+          - label: Năm thi TOEIC
+            name: toeicYear
+            widget: number
+            value_type: int
+            required: false
+            hint: Giống hệt ở bản VI và EN.
+            i18n: duplicate
+          - { label: Nhãn TOEIC, name: toeicLabel, widget: string, i18n: true }
+          - {
+              label: Mô tả ảnh TOEIC (alt),
+              name: toeicAlt,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Chữ nút xem ảnh TOEIC,
+              name: toeicOpen,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Tiêu đề mục Liên hệ,
+              name: contactTitle,
+              widget: string,
+              i18n: true,
+            }
+          - {
+              label: Lời mời liên hệ,
+              name: contactText,
+              widget: text,
+              i18n: true,
+            }
+        i18n: true
+    i18n: true

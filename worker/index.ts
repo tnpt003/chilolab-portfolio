@@ -219,10 +219,14 @@ export default {
     }
 
     // Sveltia CMS: opens only for the owner session (worker/editing/cms.ts).
+    // Its configuration is public/admin/config/*.yml; /admin/config.yml stays
+    // guarded so an old copy can never be served to anyone else.
     if (
       path === '/admin' ||
       path === '/admin/index.html' ||
-      path === '/admin/config.yml'
+      path === '/admin/config.yml' ||
+      path === '/admin/config' ||
+      path.startsWith('/admin/config/')
     )
       return cmsPage(request, env);
     if (path === '/api/cms/auth' && request.method === 'GET')

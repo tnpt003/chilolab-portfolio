@@ -24,13 +24,20 @@ test('/admin: anonymous is sent to sign in, a member is refused, the owner gets 
     '/user/login?return=%2Fadmin',
   );
   assert.equal((await t.call('/admin', { cookie: member })).status, 403);
-  assert.equal(
-    (await t.call('/admin/config.yml', { cookie: member })).status,
-    403,
-  );
+  for (const path of [
+    '/admin/config.yml',
+    '/admin/config/settings.yml',
+    '/admin/config/ui.yml',
+  ]) {
+    assert.equal((await t.call(path, { cookie: member })).status, 403);
+    assert.equal((await t.call(path)).status, 302);
+  }
   const page = await t.call('/admin', { cookie: owner });
   assert.equal(page.status, 200);
   assert.equal(await page.text(), 'asset /admin');
+  const config = await t.call('/admin/config/ui.yml', { cookie: owner });
+  assert.equal(config.status, 200);
+  assert.equal(await config.text(), 'asset /admin/config/ui.yml');
 });
 
 test('/api/cms/token hands the token to the owner only', async () => {

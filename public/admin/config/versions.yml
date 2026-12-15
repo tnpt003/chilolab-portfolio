@@ -1,0 +1,196 @@
+# Version notes of Desktop Pet and Auth Auditor.
+# One part of the CMS configuration: public/admin/index.html loads every file in
+# public/admin/config/ in order, and Sveltia CMS merges them (lists such as
+# collections are joined). Guide: docs/content/CMS.md
+
+collections:
+  # ---------- Desktop Pet: phiên bản ----------
+  - name: pet_versions
+    label: Desktop Pet — Phiên bản
+    label_singular: Phiên bản Pet
+    folder: /src/content/versions/{{locale}}/pet-desktop
+    media_folder: /src/assets/versions
+    public_folder: ../../../../assets/versions
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{version}}'
+    identifier_field: version
+    summary: 'v{{version}} — {{title}}'
+    sortable_fields: [order, version, releasedAt]
+    fields:
+      - { name: project, widget: hidden, default: pet-desktop, i18n: duplicate }
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+      - label: Phiên bản
+        name: version
+        widget: string
+        hint: Dạng 1.5.1. Là tên file và đường dẫn /pet-desktop/versions/<phiên bản>. Không đổi sau khi đăng.
+        pattern: ['^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$', 'Dạng x.y.z, ví dụ 1.5.1']
+        i18n: duplicate
+      - { label: Tiêu đề, name: title, widget: string, i18n: true }
+      - { label: Tóm tắt, name: summary, widget: text, i18n: true }
+      - label: Trạng thái sản phẩm
+        name: status
+        widget: select
+        default: development
+        options:
+          - { label: Đang phát triển, value: development }
+          - { label: Xem trước, value: preview }
+          - { label: Đã phát hành, value: released }
+        hint: Chỉ bản "Đã phát hành" được có ngày phát hành và link tải.
+        i18n: duplicate
+      - label: Thứ tự
+        name: order
+        widget: number
+        value_type: int
+        min: 0
+        hint: Số lớn hơn hiện trước. Quy ước 1.5.0 → 150, 1.5.1 → 151.
+        i18n: duplicate
+      - label: Nháp (ẩn khỏi website)
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        i18n: duplicate
+      - label: Ngày phát hành
+        name: releasedAt
+        widget: datetime
+        type: date
+        picker_utc: true
+        required: false
+        hint: Ngày thật trên trang Release/CHANGELOG. Bỏ trống nếu chưa phát hành.
+        i18n: duplicate
+      - label: Link nguồn (release/changelog)
+        name: sourceUrl
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Cần là URL http(s)']
+        i18n: duplicate
+      - label: Link tải bộ cài (Setup.exe)
+        name: downloadUrl
+        widget: string
+        required: false
+        hint: Link cố định theo phiên bản, ví dụ https://github.com/tnpt003/Pet-Computer/releases/download/v1.5.2/PetComputer-win-Setup.exe. Không dùng releases/latest.
+        pattern: ['^https?://', 'Cần là URL http(s)']
+        i18n: duplicate
+      - label: Link bản Portable (.zip)
+        name: portableUrl
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Cần là URL http(s)']
+        i18n: duplicate
+      - label: Ảnh của phiên bản
+        name: media
+        widget: list
+        required: false
+        hint: Ảnh chụp app thật của bản này. Hiện trong bài và, với bản phát hành mới nhất, ở mục "Có gì mới" trên trang sản phẩm. Ghi rõ ở chú thích nếu ảnh chụp từ bản khác.
+        fields:
+          - { label: Ảnh, name: image, widget: image, i18n: true }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+          - {
+              label: Chú thích (ảnh từ đâu),
+              name: caption,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
+        i18n: true
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true
+
+  # ---------- Auth Auditor: phiên bản ----------
+  - name: auditor_versions
+    label: Auditor — Phiên bản
+    label_singular: Phiên bản Auditor
+    folder: /src/content/versions/{{locale}}/pagespeed-auth-auditor
+    media_folder: /src/assets/versions
+    public_folder: ../../../../assets/versions
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{version}}'
+    identifier_field: version
+    summary: 'v{{version}} — {{title}} ({{status}})'
+    fields:
+      - {
+          name: project,
+          widget: hidden,
+          default: pagespeed-auth-auditor,
+          i18n: duplicate,
+        }
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+      - label: Phiên bản
+        name: version
+        widget: string
+        pattern: ['^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$', 'Dạng x.y.z']
+        i18n: duplicate
+      - { label: Tiêu đề, name: title, widget: string, i18n: true }
+      - { label: Tóm tắt, name: summary, widget: text, i18n: true }
+      - label: Trạng thái sản phẩm
+        name: status
+        widget: select
+        default: development
+        options:
+          - { label: Đang phát triển, value: development }
+          - { label: Xem trước, value: preview }
+          - { label: Đã phát hành, value: released }
+        i18n: duplicate
+      - {
+          label: Thứ tự,
+          name: order,
+          widget: number,
+          value_type: int,
+          min: 0,
+          i18n: duplicate,
+        }
+      - {
+          label: Nháp,
+          name: draft,
+          widget: boolean,
+          default: false,
+          required: false,
+          i18n: duplicate,
+        }
+      - {
+          label: Ngày phát hành,
+          name: releasedAt,
+          widget: datetime,
+          type: date,
+          picker_utc: true,
+          required: false,
+          i18n: duplicate,
+        }
+      - {
+          label: Link nguồn,
+          name: sourceUrl,
+          widget: string,
+          required: false,
+          pattern: ['^https?://', 'URL http(s)'],
+          i18n: duplicate,
+        }
+      - {
+          label: Link tải,
+          name: downloadUrl,
+          widget: string,
+          required: false,
+          pattern: ['^https?://', 'URL http(s)'],
+          i18n: duplicate,
+        }
+      - label: Ảnh của phiên bản
+        name: media
+        widget: list
+        required: false
+        hint: Ảnh chụp app thật của bản này. Hiện trong bài và, với bản phát hành mới nhất, ở mục "Có gì mới" trên trang sản phẩm. Ghi rõ ở chú thích nếu ảnh chụp từ bản khác.
+        fields:
+          - { label: Ảnh, name: image, widget: image, i18n: true }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+          - {
+              label: Chú thích (ảnh từ đâu),
+              name: caption,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
+        i18n: true
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true

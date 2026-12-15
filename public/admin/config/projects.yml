@@ -1,0 +1,182 @@
+# Project pages.
+# One part of the CMS configuration: public/admin/index.html loads every file in
+# public/admin/config/ in order, and Sveltia CMS merges them (lists such as
+# collections are joined). Guide: docs/content/CMS.md
+
+collections:
+  - name: projects
+    label: Dự án
+    label_singular: Dự án
+    folder: /src/content/projects/{{locale}}
+    extension: md
+    format: frontmatter
+    create: false
+    slug: '{{fields.slug}}'
+    media_folder: /src/assets
+    public_folder: ../../../assets
+    fields:
+      - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+      - { label: Tên dự án, name: title, widget: string, i18n: true }
+      - label: Slug
+        name: slug
+        widget: string
+        hint: Đường dẫn /<slug>. Giữ cố định và giống bản tiếng Anh.
+        pattern:
+          ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Chữ thường, số, dấu gạch ngang']
+        i18n: duplicate
+      - { label: Mô tả ngắn, name: description, widget: text, i18n: true }
+      - label: Loại minh họa
+        name: kind
+        widget: select
+        options: [pet, auditor, site]
+        i18n: duplicate
+      - {
+          label: Thứ tự,
+          name: order,
+          widget: number,
+          value_type: int,
+          i18n: duplicate,
+        }
+      - label: Công nghệ
+        name: stack
+        widget: list
+        required: false
+        hint: Mỗi dòng một công nghệ thật sự dùng trong dự án. Giữ giống bản tiếng Anh.
+        i18n: true
+      - {
+          label: Nháp,
+          name: draft,
+          widget: boolean,
+          default: false,
+          required: false,
+          i18n: duplicate,
+        }
+      - label: Ảnh xem trước
+        name: preview
+        widget: object
+        required: false
+        fields:
+          - { label: Ảnh, name: image, widget: image, i18n: duplicate }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+          - {
+              label: Chú thích,
+              name: caption,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
+        i18n: true
+      - label: Video (/media/ten-video.mp4)
+        name: video
+        widget: string
+        required: false
+        pattern: ['^/media/[a-z0-9-]+\.mp4$', 'Dạng /media/ten-video.mp4']
+        i18n: true
+      - label: Ảnh bìa video (hiện trước khi bấm chạy)
+        name: videoPoster
+        widget: image
+        required: false
+        i18n: duplicate
+      - label: Chú thích video
+        name: videoCaption
+        widget: string
+        required: false
+        hint: Độ dài, có âm thanh hay không, quay từ bản nào.
+        i18n: true
+      - label: Thư viện ảnh
+        name: gallery
+        widget: list
+        required: false
+        hint: Ảnh chụp ứng dụng thật, hiện thành lưới dưới video.
+        fields:
+          - { label: Ảnh, name: image, widget: image, i18n: true }
+          - { label: Mô tả ảnh (alt), name: alt, widget: string, i18n: true }
+        i18n: true
+      - {
+          label: Link dùng thử,
+          name: demoUrl,
+          widget: string,
+          required: false,
+          i18n: true,
+        }
+      - {
+          label: Link mã nguồn,
+          name: repoUrl,
+          widget: string,
+          required: false,
+          i18n: true,
+        }
+      - label: Link tải (dự phòng)
+        name: downloadUrl
+        widget: string
+        required: false
+        hint: Nút tải trên trang dự án lấy từ phiên bản đã phát hành mới nhất; chỉ cần trường này khi dự án không có bài phiên bản.
+        i18n: true
+      - label: Phiên bản hiển thị ở khối Tải xuống
+        name: featuredVersion
+        widget: string
+        required: false
+        pattern: ['^\d+\.\d+\.\d+(-[a-z0-9.-]+)?$', 'Dạng 1.5.0']
+        hint: Bỏ trống để tự lấy bản đã phát hành mới nhất. Phải là phiên bản đã phát hành và có link tải. Đặt giống nhau ở bản VI và EN.
+        i18n: duplicate
+      - label: Lưu ý dưới nút Tải
+        name: downloadNote
+        widget: string
+        required: false
+        hint: Một câu ngắn, ví dụ cách vượt cảnh báo SmartScreen.
+        i18n: true
+      - label: Các bước cài đặt
+        name: install
+        widget: list
+        required: false
+        hint: Hiện thành thẻ có icon. Dùng **chữ đậm** cho tên nút, `chữ code` cho tên file.
+        fields:
+          - label: Icon
+            name: icon
+            widget: select
+            options:
+              [
+                download,
+                archive,
+                shield,
+                cat,
+                folder,
+                sparkle,
+                history,
+                message,
+                user,
+                login,
+                image,
+              ]
+            i18n: true
+          - { label: Tiêu đề, name: title, widget: string, i18n: true }
+          - { label: Nội dung, name: text, widget: text, i18n: true }
+          - label: Hình vẽ cảnh báo
+            name: shot
+            widget: select
+            required: false
+            options:
+              - { label: 'Trình duyệt hỏi giữ file (Keep)', value: keep }
+              - {
+                  label: 'Windows SmartScreen (Run anyway)',
+                  value: smartscreen,
+                }
+            hint: Hình vẽ minh họa bước này. Có ảnh chụp thật thì thêm ở trường Ảnh chụp, ảnh sẽ thay hình vẽ.
+            i18n: true
+          - {
+              label: Ảnh chụp thật (thay hình vẽ),
+              name: image,
+              widget: image,
+              required: false,
+              i18n: true,
+            }
+          - {
+              label: Mô tả ảnh chụp (alt),
+              name: imageAlt,
+              widget: string,
+              required: false,
+              i18n: true,
+            }
+        i18n: true
+      - { label: Nội dung, name: body, widget: markdown, i18n: true }
+    i18n: true

@@ -1,0 +1,104 @@
+# Privacy policy and terms of use.
+# One part of the CMS configuration: public/admin/index.html loads every file in
+# public/admin/config/ in order, and Sveltia CMS merges them (lists such as
+# collections are joined). Guide: docs/content/CMS.md
+
+collections:
+  - name: privacy
+    label: Quyền riêng tư / Privacy
+    description: 'Trang /privacy và /en/privacy. Phần "Website", phần "Ứng dụng Desktop Pet" (hiện dưới mục #desktop-pet, nơi EULA của app trỏ tới) và phần Auth Auditor (#pagespeed-auth-auditor). Sửa nội dung thì đổi "Ngày cập nhật" ở cả hai ngôn ngữ cho giống nhau. Thu thập loại dữ liệu mới thì cập nhật trang này trước (docs/roadmap/DATA-ROADMAP.md).'
+    files:
+      - name: privacy_site
+        label: Website
+        file: /src/content/privacy/{{locale}}/site.md
+        fields:
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+          - { name: part, widget: hidden, default: site, i18n: duplicate }
+          - { label: Tiêu đề trang, name: title, widget: string, i18n: true }
+          - {
+              label: Mô tả cho Google (meta description),
+              name: description,
+              widget: text,
+              i18n: true,
+            }
+          - { label: Đoạn mở đầu, name: lead, widget: text, i18n: true }
+          - {
+              label: 'Chữ trước ngày cập nhật',
+              name: updatedLabel,
+              widget: string,
+              i18n: true,
+            }
+          - label: Ngày cập nhật
+            name: updated
+            widget: datetime
+            type: date
+            picker_utc: true
+            hint: Giống nhau ở bản VI và EN; build báo lỗi nếu khác.
+            i18n: duplicate
+          - { label: Nội dung, name: body, widget: markdown, i18n: true }
+        i18n: true
+      - name: privacy_app
+        label: Ứng dụng Desktop Pet
+        file: /src/content/privacy/{{locale}}/app.md
+        fields:
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+          - { name: part, widget: hidden, default: app, i18n: duplicate }
+          - {
+              label: Tiêu đề mục,
+              name: title,
+              widget: string,
+              hint: 'Hiện như một mục lớn có neo #desktop-pet. Phần này phải khớp với EULA.txt trong app.',
+              i18n: true,
+            }
+          - { label: Nội dung, name: body, widget: markdown, i18n: true }
+        i18n: true
+      - name: privacy_auditor
+        label: Ứng dụng Auth Auditor
+        file: /src/content/privacy/{{locale}}/auditor.md
+        fields:
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+          - { name: part, widget: hidden, default: auditor, i18n: duplicate }
+          - {
+              label: Tiêu đề mục,
+              name: title,
+              widget: string,
+              hint: 'Hiện như một mục lớn có neo #pagespeed-auth-auditor.',
+              i18n: true,
+            }
+          - { label: Nội dung, name: body, widget: markdown, i18n: true }
+        i18n: true
+    i18n: true
+
+  # ---------- Điều khoản sử dụng (/terms) ----------
+  - name: terms
+    label: Điều khoản sử dụng / Terms
+    description: 'Trang /terms và /en/terms. Sửa nội dung thì đổi "Ngày cập nhật"; ngày dùng chung cho cả hai ngôn ngữ.'
+    files:
+      - name: terms
+        label: Điều khoản sử dụng
+        file: /src/content/terms/{{locale}}/terms.md
+        fields:
+          - { name: locale, widget: hidden, default: '{{locale}}', i18n: true }
+          - { label: Tiêu đề trang, name: title, widget: string, i18n: true }
+          - {
+              label: Mô tả cho Google (meta description),
+              name: description,
+              widget: text,
+              i18n: true,
+            }
+          - { label: Đoạn mở đầu, name: lead, widget: text, i18n: true }
+          - {
+              label: 'Chữ trước ngày cập nhật',
+              name: updatedLabel,
+              widget: string,
+              i18n: true,
+            }
+          - label: Ngày cập nhật
+            name: updated
+            widget: datetime
+            type: date
+            picker_utc: true
+            i18n: duplicate
+          - { label: Nội dung, name: body, widget: markdown, i18n: true }
+        i18n: true
+    i18n: true

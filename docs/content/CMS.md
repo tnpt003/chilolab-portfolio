@@ -3,7 +3,7 @@
 ChiloLab dùng [Sveltia CMS](https://sveltiacms.app/), một CMS miễn phí chạy trên Git. CMS chỉ là giao diện soạn thảo: nó đọc và ghi đúng các file Markdown trong `src/content/`, nên không cần database, hosting CMS hay tài khoản trả phí. Markdown vẫn là nguồn nội dung chính thức.
 
 - Trang quản trị: `public/admin/index.html` → `/admin/index.html`.
-- Cấu hình: `public/admin/config.yml` (các collection, trường, gợi ý nhập liệu).
+- Cấu hình: thư mục `public/admin/config/`, mỗi file một nhóm: `settings.yml` (GitHub, thư mục ảnh, ngôn ngữ), `versions.yml`, `projects.yml`, `notes.yml`, `profile.yml`, `legal.yml` (quyền riêng tư, điều khoản), `ui.yml` (chữ giao diện). `public/admin/index.html` liệt kê các file theo thứ tự bằng `<link rel="cms-config-url">`; Sveltia ghép chúng lại (danh sách collection nối tiếp nhau theo thứ tự đó). Thêm file mới thì phải thêm dòng `<link>`. Worker chỉ cho chủ web đọc các file này.
 - Script CMS được ghim phiên bản `0.264.0` kèm mã SRI. Trang admin có `noindex` và bị chặn trong `robots.txt`.
 
 ## Cách dùng trên máy (không cần đăng nhập)
@@ -16,17 +16,17 @@ Cần trình duyệt Chromium (Chrome, Edge). Firefox/Safari không hỗ trợ c
 4. Soạn hoặc sửa nội dung rồi bấm Save. CMS ghi thẳng vào file Markdown; xem kết quả ở tab website đang chạy dev.
 5. Kiểm tra (`npm.cmd run format`, `npm.cmd run verify`), xem diff rồi tự commit/push bằng Git.
 
-Sau khi đổi `config.yml` hoặc pull thay đổi mới, tải lại trang CMS.
+Sau khi đổi cấu hình trong `public/admin/config/` hoặc pull thay đổi mới, tải lại trang CMS.
 
 ## Hai ngôn ngữ trong một mục
 
-Từ 2026-12-01, mỗi mục (một phiên bản, một dự án, một ghi chép, trang Về mình, chữ giao diện, quyền riêng tư) chứa cả tiếng Việt và tiếng Anh, thay vì hai collection (VI) và (EN) riêng. File vẫn nằm đúng chỗ cũ (`src/content/<loại>/vi/...` và `.../en/...`); CMS dùng chế độ i18n của Sveltia (`i18n` trong `config.yml`).
+Từ 2026-12-01, mỗi mục (một phiên bản, một dự án, một ghi chép, trang Về mình, chữ giao diện, quyền riêng tư) chứa cả tiếng Việt và tiếng Anh, thay vì hai collection (VI) và (EN) riêng. File vẫn nằm đúng chỗ cũ (`src/content/<loại>/vi/...` và `.../en/...`); CMS dùng chế độ i18n của Sveltia (`i18n` trong `public/admin/config/settings.yml`).
 
 - Mở một mục là thấy tiếng Việt; chọn **English** ở đầu trình soạn (hoặc bật hiện hai ngôn ngữ cạnh nhau) để sửa bản tiếng Anh. Save lưu cả hai file trong một commit.
 - Trường dùng chung (`i18n: duplicate`): trạng thái, thứ tự, nháp, ngày phát hành, link nguồn và link tải, slug, ảnh minh họa dự án, ngày đăng ghi chép, điểm và năm TOEIC, ngày cập nhật quyền riêng tư. Chỉ nhập ở tiếng Việt; bản tiếng Anh tự nhận cùng giá trị và không sửa được ở đó, nên hai bên không còn lệch nhau.
 - Trường cần dịch (`i18n: true`): mọi chữ hiển thị, các danh sách (kỹ năng, hành trình, menu, bước cài đặt…) và link menu (bản tiếng Anh dùng `/en/...`). Sửa chữ tiếng Việt thì nhớ sửa bản tiếng Anh tương ứng.
 - Trường `locale` ẩn, tự điền `vi` hoặc `en` theo ngôn ngữ.
-- Thêm trường mới vào `config.yml`: chữ thì đặt `i18n: true`; giá trị phải giống nhau ở hai ngôn ngữ thì đặt `i18n: duplicate`. Trong một danh sách (`list`), mọi trường con dùng `i18n: true`.
+- Thêm trường mới vào file cấu hình của collection đó trong `public/admin/config/`: chữ thì đặt `i18n: true`; giá trị phải giống nhau ở hai ngôn ngữ thì đặt `i18n: duplicate`. Trong một danh sách (`list`), mọi trường con dùng `i18n: true`.
 
 ### Dịch máy (tùy chọn)
 
@@ -140,4 +140,4 @@ Người không phải owner mở `/admin` bị chuyển sang trang đăng nhậ
 curl -sL https://unpkg.com/@sveltia/cms@<phiên-bản>/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A
 ```
 
-Cập nhật cả URL schema ở dòng đầu `config.yml`.
+Các file trong `public/admin/config/` không ghi URL schema ở đầu (mỗi file chỉ là một phần nên trình soạn sẽ báo thiếu trường); không cần sửa gì ở đó khi nâng cấp. Phiên bản Sveltia phải còn hỗ trợ nhiều thẻ `<link rel="cms-config-url">` (có từ trước 0.264.0).

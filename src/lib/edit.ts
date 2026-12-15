@@ -3,7 +3,7 @@ import type { Locale } from './content';
 // Links from the public pages into Sveltia CMS (/admin), used by the owner
 // bar and the per-section edit buttons in Base.astro. They only appear for
 // a confirmed owner session; /admin itself stays owner-only (worker/editing/cms.ts).
-// Collection and file names must match public/admin/config.yml. Each entry
+// Collection and file names must match public/admin/config/*.yml. Each entry
 // holds both languages (Sveltia i18n), so the link is the same for VI and EN;
 // the locale argument is kept for callers and future per-language links.
 

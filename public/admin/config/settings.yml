@@ -1,0 +1,32 @@
+# Settings: GitHub backend, media folders, output and languages.
+# One part of the CMS configuration: public/admin/index.html loads every file in
+# public/admin/config/ in order, and Sveltia CMS merges them (lists such as
+# collections are joined). Guide: docs/content/CMS.md
+
+# VI và EN soạn chung một mục (i18n): trường có i18n: duplicate (ngày, trạng thái,
+# link, ảnh, thứ tự) chỉ nhập ở tiếng Việt và tự chép sang tiếng Anh; trường có
+# i18n: true dịch riêng từng ngôn ngữ. Trường locale tự điền và ẩn.
+
+backend:
+  name: github
+  repo: tnpt003/chilolab-portfolio
+  branch: main
+  # "Sign In with GitHub" goes through the site's owner sign-in (Google or
+  # email code): worker/editing/cms.ts hands back the CMS_GITHUB_TOKEN secret.
+  base_url: https://chilolab.com
+  auth_endpoint: api/cms/auth
+
+logo_url: /favicon.svg
+media_folder: /public/media
+public_folder: /media
+
+output:
+  omit_empty_optional_fields: true
+  yaml:
+    quote: single
+i18n:
+  structure: multiple_folders
+  locales:
+    - vi
+    - en
+  default_locale: vi
