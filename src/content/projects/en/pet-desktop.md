@@ -55,3 +55,7 @@ I built Desktop Pet with C# / WPF on .NET 10, plus an optional Python behavior s
 ## Requirements
 
 It needs 64-bit (x64) Windows 10 or 11 and no admin rights. It is free, in English, Vietnamese and Japanese. Releases live in a [public GitHub repository](https://github.com/tnpt003/Pet-Computer); it holds releases only, not the source code.
+
+## Videos
+
+I post short videos about Chilo, and about how I build the app, on the [ChiloLab YouTube channel](https://www.youtube.com/@chilolab).

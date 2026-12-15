@@ -55,3 +55,7 @@ Mình viết Desktop Pet bằng C# / WPF trên .NET 10, kèm một dịch vụ h
 ## Yêu cầu hệ thống
 
 App cần Windows 10 hoặc 11 bản 64-bit (x64), không cần quyền admin. App miễn phí, có tiếng Anh, tiếng Việt và tiếng Nhật. Bản phát hành nằm ở [repo GitHub công khai](https://github.com/tnpt003/Pet-Computer); repo này chỉ có bản phát hành, không có mã nguồn.
+
+## Video
+
+Mình đăng video ngắn về Chilo và quá trình làm app trên [kênh YouTube ChiloLab](https://www.youtube.com/@chilolab).
