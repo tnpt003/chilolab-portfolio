@@ -1,6 +1,6 @@
 # ChiloLab portfolio
 
-Bilingual Astro + TypeScript foundation for `chilolab.com`.
+Source of https://chilolab.com: a bilingual Astro + TypeScript static site served by a Cloudflare Worker (`worker/`) that adds sign-in, comments, feedback, download counts, on-page editing and the owner admin panel, with data in Cloudflare D1 and R2.
 
 ## Run locally
 
@@ -11,47 +11,54 @@ npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Astro. In PowerShell, use `npm.cmd` instead of `npm` if script execution policy blocks npm.ps1.
+Open the localhost URL printed by Astro. In PowerShell, use `npm.cmd` instead of `npm` if script execution policy blocks npm.ps1. `npm run dev` serves the static pages only; to run them with the Worker and a local D1, see [docs/DATABASE.md](docs/DATABASE.md) ("Chạy trên máy").
 
 ```sh
-npm run verify
 npm run format:check
-npm run preview
+npm run verify
+npm run test:worker
+npm run test:browser
 ```
 
-`verify` checks Astro/TypeScript, builds static output, then validates generated bilingual routes, page links, metadata and sitemap. It does not replace visual browser/accessibility testing.
+`verify` checks Astro/TypeScript and the Worker types, builds static output, then validates generated bilingual routes, page links, metadata, sitemap and every on-page editable field. `test:worker` runs the Worker against a real SQLite database built from `migrations/`; `test:browser` runs Playwright with axe on desktop and mobile. CI (`.github/workflows/ci.yml`) runs all of them on every push.
 
 ## Routes
 
 | Vietnamese                | English                      |
 | ------------------------- | ---------------------------- |
 | `/`                       | `/en/`                       |
+| `/introduce` (About me)   | `/en/introduce`              |
+| `/about` (this website)   | `/en/about`                  |
 | `/pet-desktop`            | `/en/pet-desktop`            |
 | `/pagespeed-auth-auditor` | `/en/pagespeed-auth-auditor` |
+| `/notes`                  | `/en/notes`                  |
+| `/privacy`, `/terms`      | `/en/privacy`, `/en/terms`   |
 
-`public/_redirects` prepares a host-level redirect from `/PageSpeed-Auth-Auditor` to the lowercase route. Confirm support on the chosen host; this is not a second local page. Static output is in `dist/`. The site has no runtime secrets, database or server dependency.
+Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-in pages live under `/user/`; `/admin` (Sveltia CMS) and `/admin/manage` (admin panel) open only for the owner. `public/_redirects` holds the retired routes (`/PageSpeed-Auth-Auditor`, `/chilolab-website`). Visitors arriving from outside are sent to English first (`worker/locale.ts`). Static output is in `dist/`.
 
 ## Edit content
 
-- `src/content/projects/{vi,en}`: Markdown project content.
-- `src/content.config.ts`: validated frontmatter schema.
-- `src/lib/content.ts`: content loading, localized UI text and path helpers.
-- `src/styles/tokens.css`: visual tokens.
+- On the live site: the owner edits text and pictures in place, or uses `/admin` and `/admin/manage/content`. See [docs/CMS.md](docs/CMS.md).
+- `src/content/`: Markdown and YAML for projects, version notes, notes, the About me profile, interface text (`ui`), privacy and terms, one file per language.
+- `src/content.config.ts`: validated schema; keep `public/admin/config.yml` in step with it.
+- `src/lib/content.ts`: content loading and path helpers.
+- `src/styles/tokens.css`, `src/styles/global.css`: visual tokens and styles.
 - `src/components`: shared page components.
-
-Project details are provisional and concept drawings are labeled. Add real information and assets before public launch.
 
 ## Project guidance
 
-- [Product context](PRODUCT.md)
-- [DevOps hands-on lab](docs/DEVOPS-LAB.md)
-- [Visual foundation](DESIGN.md)
-- [CMS and launch roadmap](docs/CMS-ROADMAP.md)
-- [Edit content step by step](docs/EDITING.md)
-- [Publish product version notes](docs/VERSIONS.md)
-- [Cloudflare deployment](docs/DEPLOYMENT.md)
-- [Prepare the public repository](docs/PUBLIC-REPO.md)
-- [Installed and optional skills](docs/SKILLS.md)
 - [Agent conventions](AGENTS.md)
+- [Product context](PRODUCT.md)
+- [Visual foundation](DESIGN.md)
+- [Edit content step by step](docs/EDITING.md)
+- [CMS](docs/CMS.md) and [CMS roadmap](docs/CMS-ROADMAP.md)
+- [Publish product version notes](docs/VERSIONS.md)
+- [Visitor data and the Worker](docs/DATABASE.md)
+- [Cloudflare deployment](docs/DEPLOYMENT.md)
+- [Public repository rules](docs/PUBLIC-REPO.md)
+- [DevOps hands-on lab](docs/DEVOPS-LAB.md)
+- [Installed and optional skills](docs/SKILLS.md)
 
-GitHub Actions is prepared but requires pushing this folder to a GitHub repository. No remote repository, domain, hosting, CMS account or production deployment has been created.
+## Status
+
+Live at https://chilolab.com since the domain was connected (bought at Porkbun, DNS on Cloudflare). The repository is public at https://github.com/tnpt003/chilolab-portfolio; every push to `main` is built and deployed by Cloudflare Workers Builds, while GitHub Actions runs the checks in parallel (it does not block the deploy). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

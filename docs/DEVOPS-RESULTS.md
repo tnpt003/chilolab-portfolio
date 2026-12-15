@@ -21,10 +21,10 @@ Lần build đầu timeout TLS khi lấy Dockerfile frontend từ Docker Hub. B�
 
 ## Những phần chưa được xác minh
 
-- GitHub Actions chưa chạy online; workflow được chuẩn bị trong repo.
+- GitHub Actions chưa chạy online tại thời điểm chạy lab. Cập nhật 2026-12-15: CI đã chạy ở mỗi push, gồm cả bước build image và smoke test container.
 - Chưa có image registry, máy chủ production, external uptime alert hoặc tự động rollback.
 - Bài lỗi mô phỏng healthcheck thất bại; không phải bằng chứng về một sự cố production.
 - Hai release khác metadata để minh họa đổi phiên bản; chưa có thay đổi tính năng giữa v1 và v2.
 - Base images dùng tag di động; pin digest và chính sách cập nhật là bước mở rộng tiếp theo.
 
-Làm lại từng bước theo [DEVOPS-LAB.md](DEVOPS-LAB.md). Website public vẫn có hướng deploy Cloudflare Pages độc lập với lab container.
+Làm lại từng bước theo [DEVOPS-LAB.md](DEVOPS-LAB.md). Website public được deploy bằng Cloudflare Workers Builds, độc lập với lab container ([DEPLOYMENT.md](DEPLOYMENT.md)).

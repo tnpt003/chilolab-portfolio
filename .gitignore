@@ -23,3 +23,6 @@ restore*.sql
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Internal planning dashboard (local only, never deployed)
+.agent/

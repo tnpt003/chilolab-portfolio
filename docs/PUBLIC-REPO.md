@@ -1,22 +1,19 @@
-# Chuẩn bị GitHub public
+# GitHub public
 
-Repo dự kiến: `tnpt003/chilolab-portfolio`. Chưa tạo hoặc push repo online.
+Repo `tnpt003/chilolab-portfolio` đang public. Mỗi push lên `main` được Cloudflare Workers Builds deploy (xem [DEPLOYMENT.md](DEPLOYMENT.md)). Vì ai cũng đọc được repo, các quy tắc dưới đây vẫn áp dụng cho mọi commit.
 
-## Đã chuẩn bị
+## Quy tắc khi commit
 
-- Git local nhánh main; lockfile npm; CI dùng standard Ubuntu runner.
-- .gitignore loại node_modules, dist, .setup, .env và browser reports.
-- Skill có giấy phép/nguồn gốc. Media Pet có ghi chú bản quyền riêng trong public/media/CREDITS.md.
+- Chạy `git status --short` và xem diff trước khi commit. Chỉ stage source và tài liệu dự định công khai; không dùng force-add cho file đang bị ignore.
+- `.gitignore` loại node_modules, dist, .setup, .env, `.dev.vars`, file backup/restore và browser reports. Không commit secret, token, backup D1 hay file khôi phục (chứa email khách).
 - Không copy source Auditor, báo cáo QA hoặc phiên đăng nhập vào portfolio.
+- Tài liệu có tên chủ sở hữu, GitHub và đường dẫn workspace đã được chủ sở hữu cung cấp; đường dẫn local không được nhúng vào nội dung trang công khai.
+- Skill giữ giấy phép và nguồn gốc gốc. Media Pet có ghi chú bản quyền riêng trong `public/media/CREDITS.md`.
 
-## Trước lần push đầu
+## Giấy phép
 
-Chạy `git status --short` và `git ls-files --cached`. Nếu chưa stage thì lệnh thứ hai trống. Chỉ stage source và tài liệu dự định công khai; không dùng force-add cho file đang bị ignore. Tài liệu hiện có tên chủ sở hữu, GitHub và đường dẫn workspace đã cung cấp; đường dẫn local không được nhúng vào nội dung trang công khai.
+Chưa đặt giấy phép cho toàn bộ source portfolio vì chủ sở hữu chưa chọn (repo chưa có file LICENSE, kiểm tra ngày 2026-12-15). Public repository cho phép đọc source, không tự động cấp giấy phép MIT cho toàn bộ repo. Không áp giấy phép của skill lên source riêng.
 
-Chưa đặt giấy phép cho toàn bộ source portfolio vì chủ sở hữu chưa chọn. Public repository cho phép đọc source, không tự động cấp giấy phép MIT cho toàn bộ repo. Không áp giấy phép của skill lên source riêng.
+## Lịch sử
 
-## Kết nối
-
-Nếu không có GitHub CLI, tạo empty repository tên chilolab-portfolio ở github.com/new, chọn Public và không thêm README/gitignore/license vì project đã có. Sau đó dùng Git/GitHub Desktop hoặc CLI đã xác thực để add remote, commit và push main. Không gửi token hoặc mật khẩu vào chat.
-
-Sau khi repo tồn tại, kết nối Cloudflare Pages theo DEPLOYMENT.md. Không cần nâng cấp gói hoặc mua domain trước khi xem bản pages.dev.
+Repo được tạo trống ở github.com/new (Public, không thêm README/gitignore/license), rồi push nhánh `main` từ máy. Cloudflare được nối sau đó bằng Workers Builds (không phải Cloudflare Pages như kế hoạch ban đầu). Không gửi token hoặc mật khẩu vào chat.

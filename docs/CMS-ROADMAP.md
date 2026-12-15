@@ -15,8 +15,8 @@ Giao diện soạn thảo tại `/admin/index.html`, ghi trực tiếp vào Mark
 - Chủ sở hữu: Nguyễn Tấn Phát.
 - Frontend: Astro static + TypeScript, song ngữ Việt–Anh.
 - Hosting: Cloudflare Worker với static assets cho bản static hiện tại.
-- Domain: dự kiến mua chilolab.com tại Porkbun sau setup; chưa mua hoặc cấu hình DNS.
-- CMS đang nghiêng về WordPress; chưa cài đặt hay kết nối.
+- Domain: chilolab.com mua ở Porkbun, DNS trên Cloudflare, website đang chạy (xem [DEPLOYMENT.md](DEPLOYMENT.md)).
+- Đang dùng để sửa nội dung: Sveltia CMS, sửa trực tiếp trên trang và khối nội dung, đều ghi vào Markdown trong repo ([CMS.md](CMS.md)). WordPress chưa cài đặt hay kết nối; AGENTS.md vẫn ghi là ứng viên, chờ chủ site quyết định có giữ trong kế hoạch không.
 
 ## Đánh giá WordPress
 
@@ -27,14 +27,14 @@ Hướng đề xuất: **WordPress headless + Astro static trên Cloudflare Work
 ```text
 Porkbun: đăng ký và gia hạn domain
 Cloudflare DNS: DNS sau khi đổi nameserver
-chilolab.com: Astro static trên Cloudflare Pages
+chilolab.com: Astro static trên Cloudflare Worker (như hiện tại)
 cms.chilolab.com: WordPress trên hosting PHP + database riêng
 WordPress publish → deploy webhook → Astro build → website mới
 ```
 
 Đây là kiến trúc dự kiến, hostname và webhook chưa được tạo. Website tiếp tục phục vụ bản build đã triển khai khi CMS ngừng hoạt động; build mới phụ thuộc CMS có thể thất bại và cần giữ bản triển khai trước.
 
-WordPress truyền thống cần PHP và MySQL/MariaDB. Không đưa WordPress admin vào dist hoặc coi Pages là hosting PHP. Cloudflare có hướng dẫn xuất WordPress thành static; đó là phương án khác với Astro headless.
+WordPress truyền thống cần PHP và MySQL/MariaDB. Không đưa WordPress admin vào dist hoặc coi Worker/static assets là hosting PHP. Cloudflare có hướng dẫn xuất WordPress thành static; đó là phương án khác với Astro headless.
 
 ## Các đánh đổi
 
@@ -47,11 +47,11 @@ WordPress truyền thống cần PHP và MySQL/MariaDB. Không đưa WordPress a
 
 ## Lộ trình
 
-### Đợt 1: hoàn thiện portfolio
+### Đợt 1: hoàn thiện portfolio (đã xong)
 
-Giữ Markdown có schema và các cặp ngôn ngữ. Thêm media thật, thông tin phát hành, kiểm tra mobile/accessibility và triển khai thử trên pages.dev trước khi mua domain.
+Đã làm: Markdown có schema và các cặp ngôn ngữ, media thật, bài phiên bản, kiểm tra mobile/accessibility tự động, triển khai trên Cloudflare Worker và nối domain chilolab.com.
 
-Pet: bản phát hành ở https://github.com/tnpt003/Pet-Computer (chủ sở hữu chọn ngày 21/11/2026). Preview 1.5, cần đối chiếu release notes khi mô tả bản tải xuống. Auditor ở C:/Project VS/PageSpeed-Auth-Auditor, chưa lên GitHub theo chủ sở hữu. Không công khai .env, báo cáo QA hoặc dữ liệu phiên đăng nhập.
+Pet: bản phát hành ở https://github.com/tnpt003/Pet-Computer (chủ sở hữu chọn ngày 21/11/2026); đối chiếu release notes khi mô tả bản tải xuống. Auditor: source chỉ ở máy (C:/Project VS/PageSpeed-Auth-Auditor); bản phát hành public ở https://github.com/tnpt003/pagespeed-auth-auditor-releases. Không công khai .env, báo cáo QA hoặc dữ liệu phiên đăng nhập.
 
 ### Đợt 2: thử WordPress
 
@@ -67,12 +67,9 @@ Thay loader ở src/content.config.ts và lớp truy cập src/lib/content.ts, g
 
 Không âm thầm trộn CMS với Markdown khi API lỗi. Cần timeout, phân trang, schema validation, kiểm tra cặp bản dịch và chính sách build lỗi. Khi ổn định, chọn một nguồn nội dung chính thức.
 
-## Trước khi ra mắt
+## Trước khi dùng một CMS mới (ví dụ WordPress)
 
-- Hoàn thiện biography và liên hệ nếu muốn công khai.
-- Thay minh họa bằng media thật, duyệt bản dịch và social preview.
-- Triển khai theo [DEPLOYMENT.md](DEPLOYMENT.md), rồi mua domain và kiểm tra DNS, HTTPS, canonical, redirect.
-- CMS cần thử backup/restore, draft, quyền, webhook và build lỗi trước khi dùng chính thức.
+Website đã ra mắt; biography, liên hệ, media thật, domain, HTTPS, canonical và redirect đã xong. Nếu thêm một CMS mới, cần thử backup/restore, draft, quyền, webhook và build lỗi trước khi dùng chính thức.
 
 ## Tài liệu chính thức
 

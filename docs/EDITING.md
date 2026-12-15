@@ -17,17 +17,17 @@ Mở terminal trong Portfolio và chạy `npm.cmd run dev`, rồi mở địa ch
 
 Ảnh đặt trong `src/assets/`. Trường preview có image (đường dẫn tương đối từ file Markdown), alt (mô tả ảnh theo ngôn ngữ), caption (chú thích). Xem Desktop Pet làm ví dụ. Astro tạo WebP nhiều kích thước khi build.
 
-Video MP4 đặt trong `public/media/`, khai báo `video: /media/ten-video.mp4`. Giữ tên chỉ gồm chữ thường, số và dấu gạch ngang. Video hiển thị có điều khiển, không tự phát. Hiện nội dung chú thích video dành cho Desktop Pet; nếu thêm video cho dự án khác, cần mở rộng schema với caption/label riêng.
+Video MP4 đặt trong `public/media/`, khai báo `video: /media/ten-video.mp4`. Giữ tên chỉ gồm chữ thường, số và dấu gạch ngang. Video hiển thị có điều khiển, không tự phát. Trường `videoPoster` (ảnh trước khi phát), `videoCaption` (video dài bao lâu, có tiếng không, build nào) và `gallery` (ảnh chụp thật dưới video) dùng được cho mọi dự án.
 
 Không dùng screenshot chứa tài khoản khách hàng, kết quả audit riêng hoặc thông tin đăng nhập. Ghi nguồn và phiên bản sản phẩm trong chú thích.
 
 ## Thêm dự án
 
-Copy một file đang có vào cả hai thư mục ngôn ngữ. Đổi slug, title, description, order và nội dung. `kind` hiện có pet/auditor; muốn có chủ đề thứ ba cần mở rộng schema và visual fallback trước. Có ảnh preview thật thì ảnh được ưu tiên.
+Copy một file đang có vào cả hai thư mục ngôn ngữ. Đổi slug, title, description, order và nội dung. `kind` hiện có `pet`, `auditor` và `site` (`site` là chính website, hiện ở `/about` và không nằm trong danh sách dự án); muốn có loại khác cần mở rộng schema và visual fallback trước. Có ảnh preview thật thì ảnh được ưu tiên.
 
 ## Sửa trang chủ
 
-Nội dung giao diện và giới thiệu nằm trong `src/lib/content.ts`; sửa cả vi/en. Màu nằm trong `src/styles/tokens.css`. Không cần sửa layout để đổi mô tả dự án.
+Chữ giao diện (tiêu đề, lời giới thiệu, menu, footer, thứ tự section) nằm trong `src/content/ui/{vi,en}.yml`; phần giới thiệu bản thân (facts, kỹ năng, kinh nghiệm) nằm trong `src/content/profile/{vi,en}.yml`. Sửa cả hai ngôn ngữ và giữ nguyên các `{placeholder}`. Cách nhanh nhất là chủ site sửa ngay trên trang hoặc ở CMS (xem [CMS.md](CMS.md)). Màu nằm trong `src/styles/tokens.css`. Không cần sửa layout để đổi mô tả dự án.
 
 ## Kiểm tra và xuất bản
 
@@ -36,6 +36,6 @@ Nội dung giao diện và giới thiệu nằm trong `src/lib/content.ts`; sử
 3. `npm.cmd run test:worker` nếu đã sửa `worker/` hoặc `migrations/` (docs/DATABASE.md).
 4. `npm.cmd run test:browser` nếu đã cài Chromium bằng `npx.cmd playwright install chromium`.
 5. Xem lại cả bản Việt/Anh và màn hình điện thoại.
-6. Sau khi đã kết nối GitHub và Cloudflare, commit/push sẽ kích hoạt CI và build Pages.
+6. Push lên `main` là **deploy thật**: Cloudflare Workers Builds build và đưa lên https://chilolab.com, còn GitHub Actions chạy kiểm tra song song (không chặn deploy). Xem [DEPLOYMENT.md](DEPLOYMENT.md).
 
-Có thể chỉnh Markdown ngay trên GitHub. Khi commit, CI và Cloudflare vẫn kiểm tra/build lại. Website có thể chưa cập nhật ngay vì phải chờ build thành công.
+Có thể chỉnh Markdown ngay trên GitHub. Commit lên `main` cũng là deploy, giống mục 6. Website có thể chưa cập nhật ngay vì phải chờ build thành công.
