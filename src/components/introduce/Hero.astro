@@ -1,0 +1,93 @@
+---
+// Top of the About page: name, lead, facts, buttons, the portrait in the
+// cat-ear frame, the slime and the pet photo.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+import { Image } from 'astro:assets';
+import SlimeHost from '../shared/SlimeHost.astro';
+import petOnDesktop from '../../assets/pet-desktop/pet-on-desktop.png';
+import { getUi, pathFor } from '../../lib/content';
+import { imageField } from '../../lib/edit';
+import { email, linkedinUrl } from '../../lib/profile';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+const portrait = p.portrait;
+const t = (await getUi(locale)).site;
+const slime = (await getUi(locale)).slime;
+// Which sections show (CMS: Chữ giao diện → Bố cục): the projects button
+// points at "What I built" only when that section is on the page.
+const layout = (await getUi(locale)).layout;
+---
+
+<div class="desk">
+  <section class="about-hero wrap" data-edit={editProfile(locale)}>
+    <div class="about-hero-copy">
+      {p.fullName && (
+        <p class="about-name" {...pf('fullName')}>
+          {p.fullName}
+        </p>
+      )}
+      <h1 {...pf('heading')}>{p.heading}</h1>
+      <p class="lead" {...pf('lead')}>
+        {p.lead}
+      </p>
+      <ul class="fact-list">
+        {p.facts.map((fact, index) => (
+          <li {...pf(`facts.${index}.text`)}>{fact.text}</li>
+        ))}
+      </ul>
+      <div class="actions">
+        <a class="button" href={`mailto:${email}`} {...pf('emailMe')}>
+          {p.emailMe}
+        </a>
+        <a
+          class="button button-quiet"
+          href={
+            layout.about.includes('built')
+              ? '#built-title'
+              : `${pathFor(locale)}#projects`
+          }
+          {...pf('seeProjects')}
+        >
+          {p.seeProjects}
+        </a>
+        <a
+          class="button button-quiet"
+          href={linkedinUrl}
+          rel="me"
+          {...pf('linkedin')}
+        >
+          {p.linkedin}
+        </a>
+      </div>
+    </div>
+    <div class="about-hero-art">
+      <figure class="cat-frame">
+        <Image
+          src={portrait}
+          alt={t.portraitAlt}
+          widths={[300, 420]}
+          sizes="(max-width: 720px) 70vw, 380px"
+          format="webp"
+          loading="eager"
+          {...imageField(profileFile(locale), 'portrait')}
+        />
+      </figure>
+      <SlimeHost size="sm" stack say={slime.about} class="about-slime" />
+      <figure class="pet-polaroid">
+        <Image
+          src={petOnDesktop}
+          alt={p.petAlt}
+          widths={[200, 400]}
+          sizes="200px"
+          format="webp"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </section>
+</div>

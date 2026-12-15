@@ -1,0 +1,73 @@
+---
+// What I built: one card per project, with the owner's own role.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+import { Image } from 'astro:assets';
+import WindowBar from '../shared/WindowBar.astro';
+import { listProjects, projectPath } from '../../lib/content';
+import { imageField } from '../../lib/edit';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+const projects = await listProjects(locale);
+// What the owner did on each project (profile builtRoles), by slug.
+const roleIndex = (slug: string) =>
+  p.builtRoles.findIndex((role) => role.project === slug);
+---
+
+<section
+  data-edit={editProfile(locale)}
+  class="about-block wrap"
+  aria-labelledby="built-title"
+>
+  <div class="section-heading">
+    <h2 id="built-title" {...pf('builtTitle')}>
+      {p.builtTitle}
+    </h2>
+    <p {...pf('builtIntro')}>{p.builtIntro}</p>
+  </div>
+  <ul class="built-grid">
+    {projects.map(({ data, filePath }) => (
+      <li>
+        {/* Only the title links to the project, not the picture. */}
+        <div class="built-card">
+          {data.preview && (
+            <div class="window">
+              <WindowBar title={data.title} />
+              <Image
+                src={data.preview.image}
+                alt={data.preview.alt}
+                widths={[400, 700]}
+                sizes="(max-width: 720px) 100vw, 50vw"
+                format="webp"
+                loading="lazy"
+                {...imageField(filePath, 'preview.image')}
+              />
+            </div>
+          )}
+          <a
+            class="built-title"
+            href={projectPath(locale, data)}
+            {...field(filePath, 'title')}
+          >
+            {data.title}
+          </a>
+          <span class="built-text" {...field(filePath, 'description')}>
+            {data.description}
+          </span>
+          {roleIndex(data.slug) >= 0 && (
+            <span
+              class="built-role"
+              {...pf(`builtRoles.${roleIndex(data.slug)}.text`)}
+            >
+              {p.builtRoles[roleIndex(data.slug)]!.text}
+            </span>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

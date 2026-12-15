@@ -1,0 +1,33 @@
+---
+// Contact panel at the end of the page.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+import { email, linkedinUrl } from '../../lib/profile';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+---
+
+<section
+  data-edit={editProfile(locale)}
+  class="contact wrap"
+  aria-labelledby="contact-title"
+>
+  <div class="contact-panel">
+    <h2 id="contact-title" {...pf('contactTitle')}>
+      {p.contactTitle}
+    </h2>
+    <p {...pf('contactText')}>{p.contactText}</p>
+    <div class="actions">
+      <a class="button contact-email" href={`mailto:${email}`}>
+        {email}
+      </a>
+      <a class="button button-quiet" href={linkedinUrl} rel="me">
+        {p.linkedin}
+      </a>
+    </div>
+  </div>
+</section>

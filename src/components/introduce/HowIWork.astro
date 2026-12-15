@@ -1,0 +1,33 @@
+---
+// How I work: the four steps.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+---
+
+<section
+  data-edit={editProfile(locale)}
+  class="about-block wrap"
+  aria-labelledby="how-title"
+>
+  <div class="section-heading">
+    <h2 id="how-title" {...pf('howTitle')}>
+      {p.howTitle}
+    </h2>
+    <p {...pf('howIntro')}>{p.howIntro}</p>
+  </div>
+  <ol class="steps">
+    {p.steps.map((step, index) => (
+      <li>
+        <span class="step-number">{index + 1}</span>
+        <h3 {...pf(`steps.${index}.title`)}>{step.title}</h3>
+        <p {...pf(`steps.${index}.text`)}>{step.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>

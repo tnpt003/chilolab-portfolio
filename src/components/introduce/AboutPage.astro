@@ -1,103 +1,41 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Block from '../shared/Block.astro';
-import Logo from '../shared/Logo.astro';
-import WindowBar from '../shared/WindowBar.astro';
-import SlimeHost from '../shared/SlimeHost.astro';
-import petOnDesktop from '../../assets/pet-desktop/pet-on-desktop.png';
-import {
-  getProfile,
-  getUi,
-  listBlocks,
-  listProjects,
-  projectPath,
-  pathFor,
-  type Locale,
-} from '../../lib/content';
-import { listVersions, versionPath } from '../../lib/versions';
-import { editProfile, field, imageField, profileFile } from '../../lib/edit';
-import {
-  athenaUrl,
-  email,
-  linkedinUrl,
-  toeicImage,
-  type JourneyEntry,
-} from '../../lib/profile';
+import Hero from './Hero.astro';
+import Experience from './Experience.astro';
+import HowIWork from './HowIWork.astro';
+import Skills from './Skills.astro';
+import Journey from './Journey.astro';
+import Courses from './Courses.astro';
+import Built from './Built.astro';
+import Languages from './Languages.astro';
+import Contact from './Contact.astro';
+import { getProfile, getUi, listBlocks, type Locale } from '../../lib/content';
+import { editProfile } from '../../lib/edit';
+// About me (/introduce): one component per section, in the order the owner
+// chose (CMS: Chữ giao diện → Bố cục).
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const p = await getProfile(locale);
-const pf = (path: string) => field(profileFile(locale), path);
-const portrait = p.portrait;
 const t = (await getUi(locale)).site;
-const slime = (await getUi(locale)).slime;
-const chrome = (await getUi(locale)).chrome;
-// A long skill group shows its first few items; the rest open on request.
-// Hiding one or two items is not worth a click, so short groups stay whole.
-const shownSkills = 4;
-const skillShown = (items: string[]) =>
-  items.length > shownSkills + 2 ? shownSkills : items.length;
 // Which sections show, in which order (CMS: Chữ giao diện → Bố cục).
 const layout = (await getUi(locale)).layout;
 // Blocks added at /admin/manage/content, after the section they follow;
 // a block whose section is hidden goes to the end.
 const blocks = await listBlocks(locale, 'about');
-const projects = await listProjects(locale);
-// What the owner did on each project (profile builtRoles), by slug.
-const roleIndex = (slug: string) =>
-  p.builtRoles.findIndex((role) => role.project === slug);
-const toeicText = [p.toeicScore, p.toeicYear && `(${p.toeicYear})`]
-  .filter(Boolean)
-  .join(' ');
-const showToeic = Boolean(p.toeicScore || toeicImage);
-
-// Release milestones come from the published version notes, never by hand.
-const released = (await listVersions(locale, 'pet-desktop'))
-  .filter(({ data }) => data.status === 'released' && data.releasedAt)
-  .sort((a, b) => a.data.releasedAt!.localeCompare(b.data.releasedAt!));
-const formatDay = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString(
-    locale === 'vi' ? 'vi-VN' : 'en-GB',
-    {
-      day: locale === 'vi' ? '2-digit' : 'numeric',
-      month: locale === 'vi' ? '2-digit' : 'short',
-      year: 'numeric',
-      timeZone: 'UTC',
-    },
-  );
-const milestones = [released[0], released.at(-1)]
-  .filter((entry, index, list) => entry && list.indexOf(entry) === index)
-  .map((entry, index, list): JourneyEntry => {
-    const { version, title, releasedAt } = entry!.data;
-    const last = index === list.length - 1 && released.length > 1;
-    return {
-      kind: 'release',
-      year: Number(releasedAt!.slice(0, 4)),
-      date: releasedAt,
-      label: formatDay(releasedAt!),
-      title: p.releaseTitle
-        .replace('{version}', version)
-        .replace('{title}', title),
-      text: last
-        ? p.releaseCount.replace('{count}', String(released.length))
-        : undefined,
-      href: versionPath(locale, 'pet-desktop', version),
-    };
-  });
-// Newest first, as the owner asked; undated entries close their year.
-const entries = [...(p.journey as JourneyEntry[]), ...milestones].sort(
-  (a, b) =>
-    b.year - a.year ||
-    Number(Boolean(b.date)) - Number(Boolean(a.date)) ||
-    (b.date ?? '').localeCompare(a.date ?? ''),
-);
-const years = [...new Set(entries.map((entry) => entry.year))].map((year) => ({
-  year,
-  entries: entries.filter((entry) => entry.year === year),
-}));
-const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
+const sections = {
+  hero: Hero,
+  experience: Experience,
+  how: HowIWork,
+  skills: Skills,
+  journey: Journey,
+  courses: Courses,
+  built: Built,
+  languages: Languages,
+  contact: Contact,
+};
 ---
 
 <Base
@@ -106,431 +44,19 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
   locale={locale}
   slug="introduce"
   edit={editProfile(locale)}
-  share={{ image: portrait, alt: t.portraitAlt }}
+  share={{ image: p.portrait, alt: t.portraitAlt }}
 >
-  {layout.about.map((part) => (
-    <Fragment>
-      {part === 'hero' && (
-        <div class="desk">
-          <section class="about-hero wrap" data-edit={editProfile(locale)}>
-            <div class="about-hero-copy">
-              {p.fullName && (
-                <p class="about-name" {...pf('fullName')}>
-                  {p.fullName}
-                </p>
-              )}
-              <h1 {...pf('heading')}>{p.heading}</h1>
-              <p class="lead" {...pf('lead')}>
-                {p.lead}
-              </p>
-              <ul class="fact-list">
-                {p.facts.map((fact, index) => (
-                  <li {...pf(`facts.${index}.text`)}>{fact.text}</li>
-                ))}
-              </ul>
-              <div class="actions">
-                <a class="button" href={`mailto:${email}`} {...pf('emailMe')}>
-                  {p.emailMe}
-                </a>
-                <a
-                  class="button button-quiet"
-                  href={
-                    layout.about.includes('built')
-                      ? '#built-title'
-                      : `${pathFor(locale)}#projects`
-                  }
-                  {...pf('seeProjects')}
-                >
-                  {p.seeProjects}
-                </a>
-                <a
-                  class="button button-quiet"
-                  href={linkedinUrl}
-                  rel="me"
-                  {...pf('linkedin')}
-                >
-                  {p.linkedin}
-                </a>
-              </div>
-            </div>
-            <div class="about-hero-art">
-              <figure class="cat-frame">
-                <Image
-                  src={portrait}
-                  alt={t.portraitAlt}
-                  widths={[300, 420]}
-                  sizes="(max-width: 720px) 70vw, 380px"
-                  format="webp"
-                  loading="eager"
-                  {...imageField(profileFile(locale), 'portrait')}
-                />
-              </figure>
-              <SlimeHost
-                size="sm"
-                stack
-                say={slime.about}
-                class="about-slime"
-              />
-              <figure class="pet-polaroid">
-                <Image
-                  src={petOnDesktop}
-                  alt={p.petAlt}
-                  widths={[200, 400]}
-                  sizes="200px"
-                  format="webp"
-                  loading="eager"
-                />
-              </figure>
-            </div>
-          </section>
-        </div>
-      )}
-
-      {part === 'experience' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="about-block wrap"
-          aria-labelledby="experience-title"
-        >
-          <h2 id="experience-title" {...pf('experienceTitle')}>
-            {p.experienceTitle}
-          </h2>
-          <div class="job">
-            <div>
-              <p class="job-title">
-                <strong {...pf('role')}>{p.role}</strong>
-                {p.company && <span {...pf('company')}>{p.company}</span>}
-                <span class="badge" {...pf('current')}>
-                  {p.current}
-                </span>
-              </p>
-              <p class="job-period" {...pf('jobPeriod')}>
-                {p.jobPeriod}
-              </p>
-              <ul class="job-duties">
-                {p.duties.map((duty, index) => (
-                  <li {...pf(`duties.${index}`)}>{duty}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div class="job">
-            <div>
-              <h3 {...pf('educationTitle')}>{p.educationTitle}</h3>
-              <p class="job-period" {...pf('educationPeriod')}>
-                {p.educationPeriod}
-              </p>
-              <p {...pf('education')}>{p.education}</p>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {part === 'how' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="about-block wrap"
-          aria-labelledby="how-title"
-        >
-          <div class="section-heading">
-            <h2 id="how-title" {...pf('howTitle')}>
-              {p.howTitle}
-            </h2>
-            <p {...pf('howIntro')}>{p.howIntro}</p>
-          </div>
-          <ol class="steps">
-            {p.steps.map((step, index) => (
-              <li>
-                <span class="step-number">{index + 1}</span>
-                <h3 {...pf(`steps.${index}.title`)}>{step.title}</h3>
-                <p {...pf(`steps.${index}.text`)}>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {part === 'skills' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="about-block wrap"
-          aria-labelledby="skills-title"
-        >
-          <div class="section-heading">
-            <h2 id="skills-title" {...pf('skillsTitle')}>
-              {p.skillsTitle}
-            </h2>
-            <p {...pf('skillsIntro')}>{p.skillsIntro}</p>
-          </div>
-          <dl class="skill-grid">
-            {p.skills.map((group, index) => (
-              <div>
-                <dt {...pf(`skills.${index}.name`)}>{group.name}</dt>
-                <dd>
-                  <ul class="skill-tags">
-                    {group.items
-                      .slice(0, skillShown(group.items))
-                      .map((item) => (
-                        <li>{item}</li>
-                      ))}
-                  </ul>
-                  {group.items.length > skillShown(group.items) && (
-                    <details class="more-items">
-                      <summary>
-                        {chrome.moreItems.replace(
-                          '{count}',
-                          String(group.items.length - shownSkills),
-                        )}
-                      </summary>
-                      <ul class="skill-tags">
-                        {group.items.slice(shownSkills).map((item) => (
-                          <li>{item}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {part === 'journey' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="about-block wrap"
-          aria-labelledby="journey-title"
-        >
-          <h2 id="journey-title" {...pf('journeyTitle')}>
-            {p.journeyTitle}
-          </h2>
-          <div class="journey">
-            {/* The ChiloLab cat rides down the rail as the reader scrolls. */}
-            <div class="journey-rail" aria-hidden="true">
-              <span class="journey-cat">
-                <Logo />
-              </span>
-            </div>
-            <ol class="journey-years">
-              {years.map(({ year, entries }) => (
-                <li>
-                  <h3 class="journey-year">{year}</h3>
-                  <ol class="journey-list">
-                    {entries.map((entry) => (
-                      <li class="journey-entry">
-                        <p class="journey-meta">
-                          <span class:list={['kind', kindTint[entry.kind]]}>
-                            {p.journeyKinds[entry.kind]}
-                          </span>
-                          {entry.date && entry.label && (
-                            <time datetime={entry.date}>{entry.label}</time>
-                          )}
-                        </p>
-                        <h4>
-                          {entry.href ? (
-                            <a href={entry.href}>{entry.title}</a>
-                          ) : (
-                            entry.title
-                          )}
-                        </h4>
-                        {entry.text && <p>{entry.text}</p>}
-                      </li>
-                    ))}
-                  </ol>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
-
-      {part === 'courses' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="about-block wrap"
-          aria-labelledby="courses-title"
-        >
-          <h2 id="courses-title" {...pf('coursesTitle')}>
-            {p.coursesTitle}
-          </h2>
-          {p.credentials.length > 0 && (
-            <ul class="credential-list">
-              {p.credentials.map((credential, index) => (
-                <li>
-                  {/* Decorative: the name beside it says the same thing. */}
-                  <Image
-                    src={credential.image}
-                    alt=""
-                    widths={[120, 240]}
-                    sizes="120px"
-                    format="webp"
-                    loading="lazy"
-                    {...imageField(
-                      profileFile(locale),
-                      `credentials.${index}.image`,
-                    )}
-                  />
-                  <div>
-                    <h3 {...pf(`credentials.${index}.name`)}>
-                      {credential.name}
-                    </h3>
-                    <p
-                      class="course-provider"
-                      {...pf(`credentials.${index}.issuer`)}
-                    >
-                      {credential.issuer}
-                    </p>
-                    <p {...pf(`credentials.${index}.text`)}>
-                      {credential.text}
-                    </p>
-                    <a
-                      href={credential.url}
-                      aria-label={`${p.credentialVerify}: ${credential.name}`}
-                      {...pf('credentialVerify')}
-                    >
-                      {p.credentialVerify}
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul class="course-list">
-            {p.courses.map((course, index) => (
-              <li>
-                <span class="course-name" {...pf(`courses.${index}`)}>
-                  {course}
-                </span>
-                <span class="course-provider">Athena</span>
-              </li>
-            ))}
-          </ul>
-          <p class="course-note">
-            {p.coursesNote} <a href={athenaUrl}>athena.edu.vn</a>
-          </p>
-        </section>
-      )}
-
-      {part === 'built' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="about-block wrap"
-          aria-labelledby="built-title"
-        >
-          <div class="section-heading">
-            <h2 id="built-title" {...pf('builtTitle')}>
-              {p.builtTitle}
-            </h2>
-            <p {...pf('builtIntro')}>{p.builtIntro}</p>
-          </div>
-          <ul class="built-grid">
-            {projects.map(({ data, filePath }) => (
-              <li>
-                {/* Only the title links to the project, not the picture. */}
-                <div class="built-card">
-                  {data.preview && (
-                    <div class="window">
-                      <WindowBar title={data.title} />
-                      <Image
-                        src={data.preview.image}
-                        alt={data.preview.alt}
-                        widths={[400, 700]}
-                        sizes="(max-width: 720px) 100vw, 50vw"
-                        format="webp"
-                        loading="lazy"
-                        {...imageField(filePath, 'preview.image')}
-                      />
-                    </div>
-                  )}
-                  <a
-                    class="built-title"
-                    href={projectPath(locale, data)}
-                    {...field(filePath, 'title')}
-                  >
-                    {data.title}
-                  </a>
-                  <span class="built-text" {...field(filePath, 'description')}>
-                    {data.description}
-                  </span>
-                  {roleIndex(data.slug) >= 0 && (
-                    <span
-                      class="built-role"
-                      {...pf(`builtRoles.${roleIndex(data.slug)}.text`)}
-                    >
-                      {p.builtRoles[roleIndex(data.slug)]!.text}
-                    </span>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {part === 'languages' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="about-block wrap"
-          aria-labelledby="languages-title"
-        >
-          <h2 id="languages-title" {...pf('languagesTitle')}>
-            {p.languagesTitle}
-          </h2>
-          <div class="job">
-            <div>
-              <p {...pf('english')}>{p.english}</p>
-              {showToeic && (
-                <div class="profile-toeic">
-                  <p>
-                    <strong>{p.toeicLabel}</strong>
-                    {toeicText && ` ${toeicText}`}
-                  </p>
-                  {toeicImage && (
-                    <a href={toeicImage.src} aria-label={p.toeicOpen}>
-                      <Image
-                        src={toeicImage}
-                        alt={p.toeicAlt}
-                        widths={[360, 720]}
-                        sizes="(max-width: 720px) 100vw, 360px"
-                        format="webp"
-                      />
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {part === 'contact' && (
-        <section
-          data-edit={editProfile(locale)}
-          class="contact wrap"
-          aria-labelledby="contact-title"
-        >
-          <div class="contact-panel">
-            <h2 id="contact-title" {...pf('contactTitle')}>
-              {p.contactTitle}
-            </h2>
-            <p {...pf('contactText')}>{p.contactText}</p>
-            <div class="actions">
-              <a class="button contact-email" href={`mailto:${email}`}>
-                {email}
-              </a>
-              <a class="button button-quiet" href={linkedinUrl} rel="me">
-                {p.linkedin}
-              </a>
-            </div>
-          </div>
-        </section>
-      )}
-      {blocks.after(part).map((block) => (
-        <Block block={block} />
-      ))}
-    </Fragment>
-  ))}
+  {layout.about.map((part) => {
+    const Section = sections[part as keyof typeof sections];
+    return (
+      <Fragment>
+        {Section && <Section locale={locale} />}
+        {blocks.after(part).map((block) => (
+          <Block block={block} />
+        ))}
+      </Fragment>
+    );
+  })}
   {blocks.end(layout.about).map((block) => (
     <Block block={block} />
   ))}

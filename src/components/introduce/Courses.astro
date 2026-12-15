@@ -1,0 +1,69 @@
+---
+// Certificates with a badge, then the plain course list.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+import { Image } from 'astro:assets';
+import { imageField } from '../../lib/edit';
+import { athenaUrl } from '../../lib/profile';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+---
+
+<section
+  data-edit={editProfile(locale)}
+  class="about-block wrap"
+  aria-labelledby="courses-title"
+>
+  <h2 id="courses-title" {...pf('coursesTitle')}>
+    {p.coursesTitle}
+  </h2>
+  {p.credentials.length > 0 && (
+    <ul class="credential-list">
+      {p.credentials.map((credential, index) => (
+        <li>
+          {/* Decorative: the name beside it says the same thing. */}
+          <Image
+            src={credential.image}
+            alt=""
+            widths={[120, 240]}
+            sizes="120px"
+            format="webp"
+            loading="lazy"
+            {...imageField(profileFile(locale), `credentials.${index}.image`)}
+          />
+          <div>
+            <h3 {...pf(`credentials.${index}.name`)}>{credential.name}</h3>
+            <p class="course-provider" {...pf(`credentials.${index}.issuer`)}>
+              {credential.issuer}
+            </p>
+            <p {...pf(`credentials.${index}.text`)}>{credential.text}</p>
+            <a
+              href={credential.url}
+              aria-label={`${p.credentialVerify}: ${credential.name}`}
+              {...pf('credentialVerify')}
+            >
+              {p.credentialVerify}
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
+  <ul class="course-list">
+    {p.courses.map((course, index) => (
+      <li>
+        <span class="course-name" {...pf(`courses.${index}`)}>
+          {course}
+        </span>
+        <span class="course-provider">Athena</span>
+      </li>
+    ))}
+  </ul>
+  <p class="course-note">
+    {p.coursesNote} <a href={athenaUrl}>athena.edu.vn</a>
+  </p>
+</section>

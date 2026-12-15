@@ -1,0 +1,51 @@
+---
+// Languages, with the TOEIC score and certificate when there is one.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+import { Image } from 'astro:assets';
+import { toeicImage } from '../../lib/profile';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+const toeicText = [p.toeicScore, p.toeicYear && `(${p.toeicYear})`]
+  .filter(Boolean)
+  .join(' ');
+const showToeic = Boolean(p.toeicScore || toeicImage);
+---
+
+<section
+  data-edit={editProfile(locale)}
+  class="about-block wrap"
+  aria-labelledby="languages-title"
+>
+  <h2 id="languages-title" {...pf('languagesTitle')}>
+    {p.languagesTitle}
+  </h2>
+  <div class="job">
+    <div>
+      <p {...pf('english')}>{p.english}</p>
+      {showToeic && (
+        <div class="profile-toeic">
+          <p>
+            <strong>{p.toeicLabel}</strong>
+            {toeicText && ` ${toeicText}`}
+          </p>
+          {toeicImage && (
+            <a href={toeicImage.src} aria-label={p.toeicOpen}>
+              <Image
+                src={toeicImage}
+                alt={p.toeicAlt}
+                widths={[360, 720]}
+                sizes="(max-width: 720px) 100vw, 360px"
+                format="webp"
+              />
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

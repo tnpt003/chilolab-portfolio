@@ -26,9 +26,14 @@ Hai file ở ngoài cùng không phải là test mà là phần dựng môi trư
 
 ## `tests/browser/`
 
-| File                | Kiểm tra gì                                                                                                               |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `pages.spec.ts`     | Từng trang: bố cục, trợ năng, ảnh và video, đổi ngôn ngữ, lịch sử phiên bản, nút tải Auditor bản mới nhất.                |
-| `community.spec.ts` | Phần khách tương tác: bình luận, góp ý, đăng nhập, trang tài khoản, hủy nhận email, thanh công cụ của chủ web, trang 404. |
+| File                          | Kiểm tra gì                                                                                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pages.spec.ts`               | Từng trang: bố cục, trợ năng, ảnh và video, đổi ngôn ngữ, lịch sử phiên bản, nút tải Auditor bản mới nhất. |
+| `community/comments.spec.ts`  | Bình luận: đọc, viết, bị từ chối, đã đóng, API hỏng, chủ web duyệt.                                        |
+| `community/feedback.spec.ts`  | Form góp ý: gửi kèm ảnh, chặn file sai, form đóng, giới hạn số lần.                                        |
+| `community/account.spec.ts`   | Đăng nhập (Google, mã email), trang tài khoản, hủy nhận email.                                             |
+| `community/owner-bar.spec.ts` | Thanh công cụ của chủ web và sửa chữ ngay trên trang.                                                      |
+| `community/not-found.spec.ts` | Trang 404 và mục quyền riêng tư mà EULA của Desktop Pet trỏ tới.                                           |
+| `community/mocks.ts`          | Giả lập API của Worker và Turnstile cho các test trên (preview chỉ phục vụ trang tĩnh).                    |
 
 `pages.spec.ts` ghi cứng phiên bản Auth Auditor mới nhất: khi phát hành bản Auditor mới, sửa cả file này.

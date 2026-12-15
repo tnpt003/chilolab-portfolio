@@ -1,0 +1,60 @@
+---
+// Skills: one group of tags each; long groups open on request.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+import { getUi } from '../../lib/content';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+const chrome = (await getUi(locale)).chrome;
+// A long skill group shows its first few items; the rest open on request.
+// Hiding one or two items is not worth a click, so short groups stay whole.
+const shownSkills = 4;
+const skillShown = (items: string[]) =>
+  items.length > shownSkills + 2 ? shownSkills : items.length;
+---
+
+<section
+  data-edit={editProfile(locale)}
+  class="about-block wrap"
+  aria-labelledby="skills-title"
+>
+  <div class="section-heading">
+    <h2 id="skills-title" {...pf('skillsTitle')}>
+      {p.skillsTitle}
+    </h2>
+    <p {...pf('skillsIntro')}>{p.skillsIntro}</p>
+  </div>
+  <dl class="skill-grid">
+    {p.skills.map((group, index) => (
+      <div>
+        <dt {...pf(`skills.${index}.name`)}>{group.name}</dt>
+        <dd>
+          <ul class="skill-tags">
+            {group.items.slice(0, skillShown(group.items)).map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          {group.items.length > skillShown(group.items) && (
+            <details class="more-items">
+              <summary>
+                {chrome.moreItems.replace(
+                  '{count}',
+                  String(group.items.length - shownSkills),
+                )}
+              </summary>
+              <ul class="skill-tags">
+                {group.items.slice(shownSkills).map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

@@ -1,0 +1,49 @@
+---
+// Work and education.
+import { getProfile, type Locale } from '../../lib/content';
+import { editProfile, field, profileFile } from '../../lib/edit';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = await getProfile(locale);
+const pf = (path: string) => field(profileFile(locale), path);
+---
+
+<section
+  data-edit={editProfile(locale)}
+  class="about-block wrap"
+  aria-labelledby="experience-title"
+>
+  <h2 id="experience-title" {...pf('experienceTitle')}>
+    {p.experienceTitle}
+  </h2>
+  <div class="job">
+    <div>
+      <p class="job-title">
+        <strong {...pf('role')}>{p.role}</strong>
+        {p.company && <span {...pf('company')}>{p.company}</span>}
+        <span class="badge" {...pf('current')}>
+          {p.current}
+        </span>
+      </p>
+      <p class="job-period" {...pf('jobPeriod')}>
+        {p.jobPeriod}
+      </p>
+      <ul class="job-duties">
+        {p.duties.map((duty, index) => (
+          <li {...pf(`duties.${index}`)}>{duty}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <div>
+      <h3 {...pf('educationTitle')}>{p.educationTitle}</h3>
+      <p class="job-period" {...pf('educationPeriod')}>
+        {p.educationPeriod}
+      </p>
+      <p {...pf('education')}>{p.education}</p>
+    </div>
+  </div>
+</section>
