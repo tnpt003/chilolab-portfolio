@@ -2,7 +2,7 @@
 // bypass) opens it; everyone else is sent to sign in or refused.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { setup } from './harness.ts';
+import { setup } from '../harness.ts';
 
 test('anonymous GET is sent to sign in, with the page to return to', async () => {
   const t = setup();

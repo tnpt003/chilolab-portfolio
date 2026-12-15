@@ -141,7 +141,7 @@ npm run dev:worker               # build rồi chạy Worker ở http://localhos
 
 ## Test tự động cho Worker
 
-`npm run test:worker` chạy `tests/worker/*.test.ts` bằng `node:test`, không cần thư viện thêm. D1 được giả lập bằng SQLite có sẵn trong Node, dựng từ chính các file trong `migrations/`. R2 là một bucket giả trong bộ nhớ. Mọi `fetch` ra ngoài (Resend, Turnstile, Google, GitHub) đều bị chặn và ghi lại, nên test không gửi email thật. CI chạy lệnh này sau `verify`.
+`npm run test:worker` chạy mọi file `tests/worker/**/*.test.ts` (chia theo nhóm giống `worker/`) bằng `node:test`, không cần thư viện thêm. D1 được giả lập bằng SQLite có sẵn trong Node, dựng từ chính các file trong `migrations/`. R2 là một bucket giả trong bộ nhớ. Mọi `fetch` ra ngoài (Resend, Turnstile, Google, GitHub) đều bị chặn và ghi lại, nên test không gửi email thật. CI chạy lệnh này sau `verify`.
 
 Mỗi file test một phần:
 

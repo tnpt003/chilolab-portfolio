@@ -37,4 +37,4 @@ Các trang của chilolab.com là file tĩnh do Astro tạo ra (xem `src/README.
 | `site/`      | Việc chung của web. `locale.ts`: chọn ngôn ngữ. `media.ts`: phát video. `maintenance.ts`: dọn dữ liệu hằng ngày và sao lưu hằng tuần lên R2.                                                                                                                                                                                                                                                                                                     |
 | `services/`  | Dịch vụ bên ngoài. `mail.ts`: gửi email (Resend). `github.ts`: lấy lượt tải từ GitHub Releases. `turnstile.ts`: kiểm tra chống spam (Cloudflare Turnstile).                                                                                                                                                                                                                                                                                      |
 
-Kiểm thử của Worker nằm ở `tests/worker/`, mỗi file test mang tên phần nó kiểm tra.
+Kiểm thử của Worker nằm ở `tests/worker/`, chia nhóm giống hệt thư mục này (xem `tests/README.md`).

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { idToken, sessionCookie, setup } from './harness.ts';
+import { idToken, sessionCookie, setup } from '../harness.ts';
 
 const CLIENT = 'client-123.apps.googleusercontent.com';
 type T = ReturnType<typeof setup>;

@@ -8,9 +8,9 @@ import {
   cleanup,
   cleanupPhase2,
   scheduled,
-} from '../../worker/site/maintenance.ts';
-import { sha256 } from '../../worker/env.ts';
-import { bucket, setup } from './harness.ts';
+} from '../../../worker/site/maintenance.ts';
+import { sha256 } from '../../../worker/env.ts';
+import { bucket, setup } from '../harness.ts';
 
 console.log = () => {}; // the cron logs a summary of each step
 

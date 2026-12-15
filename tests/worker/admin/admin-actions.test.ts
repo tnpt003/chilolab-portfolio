@@ -2,7 +2,7 @@
 // confirmation step for destructive ones, and owner accounts out of reach.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { setup } from './harness.ts';
+import { setup } from '../harness.ts';
 
 type T = ReturnType<typeof setup>;
 

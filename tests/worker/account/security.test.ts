@@ -3,9 +3,9 @@
 // the owner to attacks; the owner can end every other session.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cleanupAuthStats } from '../../worker/site/maintenance.ts';
-import { ALERT_AT, countAuth } from '../../worker/account/security.ts';
-import { idToken, sessionCookie, setup } from './harness.ts';
+import { cleanupAuthStats } from '../../../worker/site/maintenance.ts';
+import { ALERT_AT, countAuth } from '../../../worker/account/security.ts';
+import { idToken, sessionCookie, setup } from '../harness.ts';
 
 type T = ReturnType<typeof setup>;
 const OWNER = 'owner@example.com';

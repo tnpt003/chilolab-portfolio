@@ -7,8 +7,8 @@ import {
   parseKey,
   relativePath,
   setField,
-} from '../../worker/editing/live.ts';
-import { bucket, setup } from './harness.ts';
+} from '../../../worker/editing/live.ts';
+import { bucket, setup } from '../harness.ts';
 
 const UI = 'src/content/ui/vi.yml';
 const PNG = new Uint8Array([

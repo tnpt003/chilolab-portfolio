@@ -2,9 +2,9 @@
 // hashes, cookies are locked down, and no visitor IP is ever written.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createSession } from '../../worker/account/session.ts';
-import { sha256 } from '../../worker/env.ts';
-import { setup } from './harness.ts';
+import { createSession } from '../../../worker/account/session.ts';
+import { sha256 } from '../../../worker/env.ts';
+import { setup } from '../harness.ts';
 
 const IP = '203.0.113.77';
 

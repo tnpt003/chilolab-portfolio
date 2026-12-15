@@ -5,8 +5,8 @@ import { test } from 'node:test';
 import {
   deliverNotices,
   NOTICE_DAILY,
-} from '../../worker/community/releases.ts';
-import { setup } from './harness.ts';
+} from '../../../worker/community/releases.ts';
+import { setup } from '../harness.ts';
 
 type T = ReturnType<typeof setup>;
 

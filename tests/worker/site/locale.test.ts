@@ -2,7 +2,7 @@
 // are; moving around the site (or pressing the language switch) is remembered.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SITE, setup } from './harness.ts';
+import { SITE, setup } from '../harness.ts';
 
 const BROWSER = {
   'Sec-Fetch-Dest': 'document',

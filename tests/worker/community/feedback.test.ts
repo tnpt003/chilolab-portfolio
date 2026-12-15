@@ -3,7 +3,7 @@
 // owner can open the image again.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bucket, setup } from './harness.ts';
+import { bucket, setup } from '../harness.ts';
 
 type T = ReturnType<typeof setup>;
 const PNG = new Uint8Array([

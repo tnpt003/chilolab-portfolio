@@ -2,7 +2,7 @@
 // subscribe; the token in each email cancels that one subscription.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { setup } from './harness.ts';
+import { setup } from '../harness.ts';
 
 type T = ReturnType<typeof setup>;
 const TOKEN = 'unsub-token-0123456789abcdef';

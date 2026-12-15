@@ -2,7 +2,7 @@
 // only an owner session on this origin; every other caller gets no token.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { setup } from './harness.ts';
+import { setup } from '../harness.ts';
 
 const SECRET = 'github-token-secret';
 
