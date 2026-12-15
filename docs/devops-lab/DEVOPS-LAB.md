@@ -4,7 +4,7 @@
 
 Đã có lần chạy mẫu local thành công, gồm gây lỗi và rollback; xem [DEVOPS-RESULTS.md](DEVOPS-RESULTS.md). Các bước dưới đây để bạn tự thực hành lại.
 
-Dùng chính portfolio để học cách build, triển khai, kiểm tra và khôi phục một ứng dụng. Đây là lab Linux local trên Docker Desktop, không phải bằng chứng đã vận hành production. Website công khai chạy trên Cloudflare Worker ([DEPLOYMENT.md](DEPLOYMENT.md)); container này không phải cách deploy production. CI dùng nó cho bước smoke test (`container` trong `.github/workflows/ci.yml`).
+Dùng chính portfolio để học cách build, triển khai, kiểm tra và khôi phục một ứng dụng. Đây là lab Linux local trên Docker Desktop, không phải bằng chứng đã vận hành production. Website công khai chạy trên Cloudflare Worker ([DEPLOYMENT.md](../deploy/DEPLOYMENT.md)); container này không phải cách deploy production. CI dùng nó cho bước smoke test (`container` trong `.github/workflows/ci.yml`).
 
 ```text
 Source + package-lock

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.264.0/schema/sveltia-cms.json
-# ChiloLab CMS (Sveltia CMS, git-based). Hướng dẫn: docs/CMS.md
+# ChiloLab CMS (Sveltia CMS, git-based). Hướng dẫn: docs/content/CMS.md
 # VI và EN soạn chung một mục (i18n): trường có i18n: duplicate (ngày, trạng thái,
 # link, ảnh, thứ tự) chỉ nhập ở tiếng Việt và tự chép sang tiếng Anh; trường có
 # i18n: true dịch riêng từng ngôn ngữ. Trường locale tự điền và ẩn.
@@ -892,7 +892,7 @@ collections:
   # ---------- Chính sách quyền riêng tư (/privacy) ----------
   - name: privacy
     label: Quyền riêng tư / Privacy
-    description: 'Trang /privacy và /en/privacy. Phần "Website", phần "Ứng dụng Desktop Pet" (hiện dưới mục #desktop-pet, nơi EULA của app trỏ tới) và phần Auth Auditor (#pagespeed-auth-auditor). Sửa nội dung thì đổi "Ngày cập nhật" ở cả hai ngôn ngữ cho giống nhau. Thu thập loại dữ liệu mới thì cập nhật trang này trước (docs/DATA-ROADMAP.md).'
+    description: 'Trang /privacy và /en/privacy. Phần "Website", phần "Ứng dụng Desktop Pet" (hiện dưới mục #desktop-pet, nơi EULA của app trỏ tới) và phần Auth Auditor (#pagespeed-auth-auditor). Sửa nội dung thì đổi "Ngày cập nhật" ở cả hai ngôn ngữ cho giống nhau. Thu thập loại dữ liệu mới thì cập nhật trang này trước (docs/roadmap/DATA-ROADMAP.md).'
     files:
       - name: privacy_site
         label: Website

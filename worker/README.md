@@ -1,6 +1,6 @@
 # Bản đồ Worker: phần chạy trên máy chủ
 
-Các trang của chilolab.com là file tĩnh do Astro tạo ra (xem `src/README.md`). Worker là phần chạy trên Cloudflare trước mọi trang, và lo những việc mà trang tĩnh không làm được: đăng nhập, bình luận, góp ý, đếm lượt tải, sửa nội dung, trang quản trị. Dữ liệu nằm trong Cloudflare D1 (`migrations/`) và R2. Xem thêm `docs/DATABASE.md`.
+Các trang của chilolab.com là file tĩnh do Astro tạo ra (xem `src/README.md`). Worker là phần chạy trên Cloudflare trước mọi trang, và lo những việc mà trang tĩnh không làm được: đăng nhập, bình luận, góp ý, đếm lượt tải, sửa nội dung, trang quản trị. Dữ liệu nằm trong Cloudflare D1 (`migrations/`) và R2. Xem thêm `docs/data/DATABASE.md`.
 
 ## Hai file ở ngoài cùng
 

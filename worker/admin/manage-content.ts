@@ -308,7 +308,7 @@ export async function contentPage(env: Env, back: string) {
   ).all<Parameters<typeof editsSection>[0][number]>();
   let repo = '';
   if (!env.CMS_GITHUB_TOKEN)
-    repo = `<div class="notice warn"><p>Chưa có <code>CMS_GITHUB_TOKEN</code> trên Worker nên chưa quản lý được khối và thư viện ảnh (docs/CMS.md).</p></div>`;
+    repo = `<div class="notice warn"><p>Chưa có <code>CMS_GITHUB_TOKEN</code> trên Worker nên chưa quản lý được khối và thư viện ảnh (docs/content/CMS.md).</p></div>`;
   else
     try {
       const { head, blocks } = await loadBlocks(env);

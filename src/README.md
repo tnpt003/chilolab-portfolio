@@ -41,4 +41,4 @@ Bản tiếng Anh dùng chung giao diện với bản tiếng Việt: `pages/en/
 
 - `worker/`: phần chạy trên máy chủ Cloudflare (đăng nhập, bình luận, góp ý, đếm lượt tải, trang quản trị). Bản đồ riêng: `worker/README.md`.
 - `public/`: file đưa lên nguyên trạng (favicon, video, trình soạn thảo `/admin`).
-- `docs/`: hướng dẫn. Muốn sửa chữ trên web thì đọc `docs/EDITING.md` trước.
+- `docs/`: hướng dẫn. Muốn sửa chữ trên web thì đọc `docs/content/EDITING.md` trước.

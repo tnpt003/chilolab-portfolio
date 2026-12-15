@@ -120,7 +120,7 @@ export async function crashesPage(env: Env, url: URL, back: string) {
   );
   const n = (key: string) => count(groups!.results, key);
   return `<h1>Báo lỗi app</h1>
-<p class="intro">Báo cáo sự cố app gửi về <code>POST /api/crash-reports</code>, chỉ khi người dùng đã đồng ý trong app. Không lưu IP hay tài khoản; tên người dùng Windows trong đường dẫn được thay bằng <code>&lt;user&gt;</code>. Tự xóa sau 90 ngày. Cách app gửi: <code>docs/CRASH-REPORTS.md</code>.</p>
+<p class="intro">Báo cáo sự cố app gửi về <code>POST /api/crash-reports</code>, chỉ khi người dùng đã đồng ý trong app. Không lưu IP hay tài khoản; tên người dùng Windows trong đường dẫn được thay bằng <code>&lt;user&gt;</code>. Tự xóa sau 90 ngày. Cách app gửi: <code>docs/data/CRASH-REPORTS.md</code>.</p>
 ${settings.crashReports ? '' : '<div class="notice warn"><p>Đang <strong>tắt</strong>: server từ chối mọi báo lỗi. Chỉ bật ở <a href="/admin/manage/settings?tab=feedback">Cài đặt → Góp ý</a> khi bản app có hỏi ý người dùng đã phát hành, và /privacy cùng EULA đã nói về việc này.</p></div>'}
 <div class="toolbar">${tabs(url, 'status', status, [
     ['new', 'Chưa xem', n('new')],

@@ -70,7 +70,7 @@ Collection **Quyền riêng tư / Privacy** có hai form (Website, Ứng dụng 
 - **Website** (`site.md`): tiêu đề, mô tả cho Google, đoạn mở đầu, ngày cập nhật và phần nói về dữ liệu website lưu.
 - **Ứng dụng Desktop Pet** (`app.md`): hiện thành một mục có neo `#desktop-pet`, nơi EULA.txt của app trỏ tới. Phần này phải nói đúng như EULA của bản app đang phát hành; sửa một bên thì sửa cả bên kia.
 - Có thay đổi thì đổi **Ngày cập nhật** ở tiếng Việt; bản tiếng Anh tự nhận cùng ngày.
-- Website sắp thu thập loại dữ liệu mới thì cập nhật trang này **trước** khi bật tính năng (docs/DATA-ROADMAP.md). Bản nháp cho phần báo lỗi app nằm ở docs/CRASH-REPORTS.md, chỉ dán vào khi app thật sự có tính năng đó.
+- Website sắp thu thập loại dữ liệu mới thì cập nhật trang này **trước** khi bật tính năng (docs/roadmap/DATA-ROADMAP.md). Bản nháp cho phần báo lỗi app nằm ở docs/data/CRASH-REPORTS.md, chỉ dán vào khi app thật sự có tính năng đó.
 
 ## Sửa trực tiếp trên trang
 

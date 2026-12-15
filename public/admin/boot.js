@@ -5,7 +5,7 @@
 // fails, the CMS still loads and the sign-in button (popup) remains.
 //
 // Sveltia CMS is pinned with Subresource Integrity. To upgrade, change the
-// version and recompute the hash (see docs/CMS.md).
+// version and recompute the hash (see docs/content/CMS.md).
 const CMS_SRC = 'https://unpkg.com/@sveltia/cms@0.264.0/dist/sveltia-cms.js';
 const CMS_INTEGRITY =
   'sha384-nXK/TrW1zvoqO7/l1W1waX3rDZgUlvE9E6bbW8BEUd/56zTeT7PQSk7Pxb+i6tJN';

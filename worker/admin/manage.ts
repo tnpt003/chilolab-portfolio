@@ -87,7 +87,8 @@ const notices: Record<string, string> = {
     'Chưa ghi được: repository vừa có commit khác (ví dụ một lần Save trong CMS). Đợi vài giây rồi thử lại.',
   'content-github':
     'Không ghi được lên GitHub. Xem Tình trạng dịch vụ và thử lại sau.',
-  'content-token': 'Chưa có CMS_GITHUB_TOKEN trên Worker (docs/CMS.md).',
+  'content-token':
+    'Chưa có CMS_GITHUB_TOKEN trên Worker (docs/content/CMS.md).',
   'content-field':
     'Một chỗ sửa không còn khớp với file nội dung (trường đã đổi tên hoặc bị xóa). Bỏ chỗ sửa đó rồi xuất bản lại.',
   'block-added':
@@ -635,7 +636,7 @@ async function usersPage(env: Env, url: URL) {
   );
   const b = blocked.results[0] ?? {};
   return `<h1>Người dùng</h1>
-<p class="intro">Tài khoản tạo khi khách đăng nhập lần đầu (Google hoặc mã email). Mở một tài khoản để xem bình luận, góp ý, đăng xuất, khóa hoặc xóa. Quyền chủ site chỉ đặt được bằng SQL (xem <code>docs/DATABASE.md</code>).</p>
+<p class="intro">Tài khoản tạo khi khách đăng nhập lần đầu (Google hoặc mã email). Mở một tài khoản để xem bình luận, góp ý, đăng xuất, khóa hoặc xóa. Quyền chủ site chỉ đặt được bằng SQL (xem <code>docs/data/DATABASE.md</code>).</p>
 <div class="toolbar">${tabs(url, 'state', state, [
     ['all', 'Tất cả', Number(b.everyone ?? 0)],
     ['blocked', 'Đã khóa', Number(b.n ?? 0)],
@@ -760,7 +761,7 @@ ${number('commentsPerHour', 'Số bình luận tối đa mỗi người trong m�
 </fieldset>`,
     feedback: `<fieldset><legend>Góp ý và báo lỗi</legend>
 ${check('feedbackOpen', 'Nhận góp ý qua form', 'Tắt thì form <code>/&lt;dự-án&gt;/feedback</code> báo đang tạm đóng.')}
-${check('crashReports', 'Nhận báo lỗi tự động từ app', 'Chỉ bật khi bản app có hỏi ý người dùng đã phát hành, và /privacy cùng EULA đã mô tả việc này (docs/CRASH-REPORTS.md). Tắt thì server từ chối mọi báo lỗi.')}
+${check('crashReports', 'Nhận báo lỗi tự động từ app', 'Chỉ bật khi bản app có hỏi ý người dùng đã phát hành, và /privacy cùng EULA đã mô tả việc này (docs/data/CRASH-REPORTS.md). Tắt thì server từ chối mọi báo lỗi.')}
 </fieldset>`,
     accounts: `<fieldset><legend>Đăng nhập và tài khoản</legend>
 ${check('emailLogin', 'Cho đăng nhập bằng mã email', 'Cần secret RESEND_API_KEY. Tắt thì chỉ còn Google. Nếu bạn đăng nhập bằng mã email, hãy chắc chắn còn đăng nhập được bằng Google trước khi tắt.')}

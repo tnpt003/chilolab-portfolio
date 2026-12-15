@@ -33,9 +33,9 @@ Chữ giao diện (tiêu đề, lời giới thiệu, menu, footer, thứ tự s
 
 1. `npm.cmd run format`.
 2. `npm.cmd run verify`.
-3. `npm.cmd run test:worker` nếu đã sửa `worker/` hoặc `migrations/` (docs/DATABASE.md).
+3. `npm.cmd run test:worker` nếu đã sửa `worker/` hoặc `migrations/` (docs/data/DATABASE.md).
 4. `npm.cmd run test:browser` nếu đã cài Chromium bằng `npx.cmd playwright install chromium`.
 5. Xem lại cả bản Việt/Anh và màn hình điện thoại.
-6. Push lên `main` là **deploy thật**: Cloudflare Workers Builds build và đưa lên https://chilolab.com, còn GitHub Actions chạy kiểm tra song song (không chặn deploy). Xem [DEPLOYMENT.md](DEPLOYMENT.md).
+6. Push lên `main` là **deploy thật**: Cloudflare Workers Builds build và đưa lên https://chilolab.com, còn GitHub Actions chạy kiểm tra song song (không chặn deploy). Xem [DEPLOYMENT.md](../deploy/DEPLOYMENT.md).
 
 Có thể chỉnh Markdown ngay trên GitHub. Commit lên `main` cũng là deploy, giống mục 6. Website có thể chưa cập nhật ngay vì phải chờ build thành công.

@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Astro. In PowerShell, use `npm.cmd` instead of `npm` if script execution policy blocks npm.ps1. `npm run dev` serves the static pages only; to run them with the Worker and a local D1, see [docs/DATABASE.md](docs/DATABASE.md) ("Chạy trên máy").
+Open the localhost URL printed by Astro. In PowerShell, use `npm.cmd` instead of `npm` if script execution policy blocks npm.ps1. `npm run dev` serves the static pages only; to run them with the Worker and a local D1, see [docs/data/DATABASE.md](docs/data/DATABASE.md) ("Chạy trên máy").
 
 ```sh
 npm run format:check
@@ -44,7 +44,7 @@ Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-i
 
 ## Edit content
 
-- On the live site: the owner edits text and pictures in place, or uses `/admin` and `/admin/manage/content`. See [docs/CMS.md](docs/CMS.md).
+- On the live site: the owner edits text and pictures in place, or uses `/admin` and `/admin/manage/content`. See [docs/content/CMS.md](docs/content/CMS.md).
 - `src/content/`: Markdown and YAML for projects, version notes, notes, the About me profile, interface text (`ui`), privacy and terms, one file per language.
 - `src/content.config.ts`: validated schema; keep `public/admin/config.yml` in step with it.
 - `src/lib/content.ts`: content loading and path helpers.
@@ -53,18 +53,20 @@ Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-i
 
 ## Project guidance
 
+Start at [docs/README.md](docs/README.md): it lists every guide by task.
+
 - [Agent conventions](AGENTS.md)
 - [Product context](PRODUCT.md)
 - [Visual foundation](DESIGN.md)
-- [Edit content step by step](docs/EDITING.md)
-- [CMS](docs/CMS.md) and [CMS roadmap](docs/CMS-ROADMAP.md)
-- [Publish product version notes](docs/VERSIONS.md)
-- [Visitor data and the Worker](docs/DATABASE.md)
-- [Cloudflare deployment](docs/DEPLOYMENT.md)
-- [Public repository rules](docs/PUBLIC-REPO.md)
-- [DevOps hands-on lab](docs/DEVOPS-LAB.md)
-- [Installed and optional skills](docs/SKILLS.md)
+- [Edit content step by step](docs/content/EDITING.md)
+- [CMS](docs/content/CMS.md) and [CMS roadmap](docs/roadmap/CMS-ROADMAP.md)
+- [Publish product version notes](docs/content/VERSIONS.md)
+- [Visitor data and the Worker](docs/data/DATABASE.md)
+- [Cloudflare deployment](docs/deploy/DEPLOYMENT.md)
+- [Public repository rules](docs/deploy/PUBLIC-REPO.md)
+- [DevOps hands-on lab](docs/devops-lab/DEVOPS-LAB.md)
+- [Installed and optional skills](docs/tools/SKILLS.md)
 
 ## Status
 
-Live at https://chilolab.com since the domain was connected (bought at Porkbun, DNS on Cloudflare). The repository is public at https://github.com/tnpt003/chilolab-portfolio; every push to `main` is built and deployed by Cloudflare Workers Builds, while GitHub Actions runs the checks in parallel (it does not block the deploy). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Live at https://chilolab.com since the domain was connected (bought at Porkbun, DNS on Cloudflare). The repository is public at https://github.com/tnpt003/chilolab-portfolio; every push to `main` is built and deployed by Cloudflare Workers Builds, while GitHub Actions runs the checks in parallel (it does not block the deploy). See [docs/deploy/DEPLOYMENT.md](docs/deploy/DEPLOYMENT.md).

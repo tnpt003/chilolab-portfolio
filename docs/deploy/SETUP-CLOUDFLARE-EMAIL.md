@@ -2,7 +2,7 @@
 
 Tài liệu này ghi lại toàn bộ cách đã dựng `chilolab.com` (tháng 11/2026), để làm lại từ đầu, chuyển sang tài khoản khác hoặc sửa khi có sự cố. Repo công khai: ở đây **chỉ ghi tên** secret và nơi lấy, **không bao giờ ghi giá trị** secret hay email cá nhân.
 
-Tài liệu liên quan: [DATABASE.md](DATABASE.md) (dữ liệu, bình luận, bảo mật), [DEPLOYMENT.md](DEPLOYMENT.md), [CMS.md](CMS.md).
+Tài liệu liên quan: [DATABASE.md](../data/DATABASE.md) (dữ liệu, bình luận, bảo mật), [DEPLOYMENT.md](DEPLOYMENT.md), [CMS.md](../content/CMS.md).
 
 ## 0. Tổng quan
 
@@ -104,7 +104,7 @@ Quy tắc: thay đổi schema = **thêm** file `migrations/000N_*.sql` (không s
 
 ## 8. Cloudflare Access (đã bỏ)
 
-Trang quản trị giờ ở `/admin/manage` và chỉ mở bằng tài khoản chủ site đăng nhập ở `/user/login` (xem [DATABASE.md](DATABASE.md#trang-quản-trị-adminmanage)). Code không còn kiểm Cloudflare Access từ 2026-11-25, nên hãy xóa application cũ để `/manage` không còn hỏi mã PIN trước khi chuyển hướng:
+Trang quản trị giờ ở `/admin/manage` và chỉ mở bằng tài khoản chủ site đăng nhập ở `/user/login` (xem [DATABASE.md](../data/DATABASE.md#trang-quản-trị-adminmanage)). Code không còn kiểm Cloudflare Access từ 2026-11-25, nên hãy xóa application cũ để `/manage` không còn hỏi mã PIN trước khi chuyển hướng:
 
 1. Cloudflare → **Zero Trust → Access controls → Applications**.
 2. Application có Destination `chilolab.com/manage` → **…** → **Delete**.

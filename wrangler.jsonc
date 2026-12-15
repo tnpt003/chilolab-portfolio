@@ -1,7 +1,7 @@
 // Cloudflare Worker for ChiloLab. Pages are answered from ./dist (including
 // _headers and _redirects); worker/index.ts runs first for every page (language
 // choice, worker/site/locale.ts) and handles /api/*, /admin, /manage* and /user.
-// Setup steps: docs/DATABASE.md.
+// Setup steps: docs/data/DATABASE.md.
 {
   "name": "chilolab-portfolio",
   "main": "worker/index.ts",
@@ -34,7 +34,7 @@
   // Daily upkeep at 19:00 UTC (02:00 Vietnam): cleanup, and on Sundays UTC a
   // D1 backup to R2 (worker/site/maintenance.ts).
   "triggers": { "crons": ["0 19 * * *"] },
-  // Weekly D1 backups: private bucket, created 2026-11-26 (docs/DATABASE.md).
+  // Weekly D1 backups: private bucket, created 2026-11-26 (docs/data/DATABASE.md).
   "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "chilolab-backups" }],
   // Workers AI: comment moderation (worker/community/moderation.ts). Free daily quota.
   "ai": { "binding": "AI" },

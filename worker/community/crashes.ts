@@ -4,7 +4,7 @@ import { getSettings } from '../admin/settings';
 // Crash reports from the desktop apps (data roadmap, phase 2).
 // Off until the owner turns on "crashReports" in /admin/manage/settings, and
 // meant to be switched on only once an app release asks the user first and
-// /privacy plus the EULA describe it (docs/CRASH-REPORTS.md).
+// /privacy plus the EULA describe it (docs/data/CRASH-REPORTS.md).
 // The app sends JSON with no cookies, so there is no Origin to check; a
 // browser page on another site is refused. No IP address or account is
 // stored, and Windows user names are cut out of paths before saving.

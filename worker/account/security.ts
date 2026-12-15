@@ -2,7 +2,7 @@ import { sha256, type Env } from '../env';
 import { notifyOwner, sendMail } from '../services/mail';
 import { readCookie, SESSION_COOKIE } from './session';
 
-// Sign-in watch (docs/DATABASE.md, "Bảo vệ đăng nhập"):
+// Sign-in watch (docs/data/DATABASE.md, "Bảo vệ đăng nhập"):
 // - countAuth(): hourly counters of sign-in events in D1 (auth_stats), with
 //   no email, account or IP. When one kind reaches its alert level within an
 //   hour, the owner gets one email.
@@ -59,7 +59,7 @@ export async function countAuth(env: Env, kind: AuthEvent) {
       await notifyOwner(env, '[ChiloLab] Bất thường ở trang đăng nhập', [
         `Trong giờ này (UTC) đã có ${limit} lần "${authLabels[kind]}". Có thể ai đó đang dò mã hoặc tạo tài khoản hàng loạt.`,
         'Các lớp chặn vẫn đang chạy: Turnstile, giới hạn mỗi IP và mỗi email, mã khóa sau 5 lần sai. Không cần làm gì nếu số này không tăng tiếp.',
-        'Xem số liệu theo giờ tại https://chilolab.com/admin/manage/status#auth. Nếu cần, tắt đăng ký mới ở Cài đặt → Tài khoản, hoặc bật thêm luật chặn trong Cloudflare (docs/DATABASE.md, mục "Bảo vệ đăng nhập").',
+        'Xem số liệu theo giờ tại https://chilolab.com/admin/manage/status#auth. Nếu cần, tắt đăng ký mới ở Cài đặt → Tài khoản, hoặc bật thêm luật chặn trong Cloudflare (docs/data/DATABASE.md, mục "Bảo vệ đăng nhập").',
       ]);
   } catch (error) {
     console.error('auth stats', error);
@@ -87,7 +87,7 @@ export async function alertOwnerSignIn(
         `Tài khoản chủ site vừa đăng nhập bằng Google lúc ${time} (giờ Việt Nam)${place ? `, từ ${place}` : ''}.`,
         ...(browser ? [`Trình duyệt: ${browser}`] : []),
         'Nếu là bạn thì không cần làm gì.',
-        'Nếu không phải bạn: đổi mật khẩu Google và xem lại xác minh 2 bước, rồi mở https://chilolab.com/admin/manage/status#sessions và bấm "Đăng xuất mọi thiết bị khác". Nếu không vào được trang quản trị, xem docs/DATABASE.md, mục "Bảo vệ đăng nhập".',
+        'Nếu không phải bạn: đổi mật khẩu Google và xem lại xác minh 2 bước, rồi mở https://chilolab.com/admin/manage/status#sessions và bấm "Đăng xuất mọi thiết bị khác". Nếu không vào được trang quản trị, xem docs/data/DATABASE.md, mục "Bảo vệ đăng nhập".',
       ],
     );
   } catch (error) {

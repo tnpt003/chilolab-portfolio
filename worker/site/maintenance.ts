@@ -16,7 +16,7 @@ import { OWNER_DAYS } from '../account/session';
 // - Alerts: if a step fails, the backup is skipped, or (checked each Tuesday
 //   UTC) the newest backup is over 8 days old, the owner gets an email
 //   through Resend. Without RESEND_API_KEY it only logs.
-// Restore with scripts/restore-backup.mjs (docs/DATABASE.md).
+// Restore with scripts/restore-backup.mjs (docs/data/DATABASE.md).
 
 const stamp = (time: number) =>
   new Date(time).toISOString().replace(/\.\d+Z$/, 'Z');
@@ -147,7 +147,7 @@ async function alert(env: Env, problem: string) {
     await notifyOwner(env, '[ChiloLab] Bảo trì tự động gặp lỗi', [
       problem,
       'Xem chi tiết ở Cloudflare dashboard → Workers → chilolab-portfolio → Logs.',
-      'Cách xử lý và khôi phục: docs/DATABASE.md, mục "Bảo trì tự động (cron)".',
+      'Cách xử lý và khôi phục: docs/data/DATABASE.md, mục "Bảo trì tự động (cron)".',
     ]);
   } catch (error) {
     console.error('maintenance alert mail', error);

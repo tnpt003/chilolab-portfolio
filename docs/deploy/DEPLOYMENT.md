@@ -8,7 +8,7 @@ Website chạy trên https://chilolab.com (Worker `chilolab-portfolio`, repo Git
 
 Chọn Worker thay vì Pages: site là static nên chi phí và tính năng tương đương; Cloudflare ưu tiên Workers cho project mới, và sau này có thể thêm API nhỏ (ví dụ OAuth cho Sveltia CMS) trong cùng Worker. Không cần WordPress hoặc dịch vụ trả phí.
 
-Cấu hình nằm trong `wrangler.jsonc`: phục vụ `./dist`, trả `404.html` cho đường dẫn không tồn tại, bỏ dấu `/` cuối (khớp `trailingSlash: 'never'` của Astro). Worker script (`worker/index.ts`) chạy trước mọi request trừ `/_astro/*` và `/favicon.svg` (`run_worker_first`): nó chọn ngôn ngữ, đọc phiên đăng nhập, phủ bản sửa trên trang, phục vụ `/api/*`, `/user/*`, `/admin` và `/admin/manage/*` (`/manage` cũ chuyển 301 sang đó) với D1, R2 và Workers AI, rồi trả static assets cho phần còn lại. Xem [DATABASE.md](DATABASE.md). `public/_redirects` và `public/_headers` áp dụng cho static assets.
+Cấu hình nằm trong `wrangler.jsonc`: phục vụ `./dist`, trả `404.html` cho đường dẫn không tồn tại, bỏ dấu `/` cuối (khớp `trailingSlash: 'never'` của Astro). Worker script (`worker/index.ts`) chạy trước mọi request trừ `/_astro/*` và `/favicon.svg` (`run_worker_first`): nó chọn ngôn ngữ, đọc phiên đăng nhập, phủ bản sửa trên trang, phục vụ `/api/*`, `/user/*`, `/admin` và `/admin/manage/*` (`/manage` cũ chuyển 301 sang đó) với D1, R2 và Workers AI, rồi trả static assets cho phần còn lại. Xem [DATABASE.md](../data/DATABASE.md). `public/_redirects` và `public/_headers` áp dụng cho static assets.
 
 Workers Builds (dashboard → chilolab-portfolio → Settings → Build):
 

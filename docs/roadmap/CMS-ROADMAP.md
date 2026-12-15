@@ -8,15 +8,15 @@ Không cần mua hosting CMS, database hoặc plugin. Domain là khoản đăng 
 
 ## CMS đang dùng: Sveltia CMS (git-based, miễn phí)
 
-Giao diện soạn thảo tại `/admin/index.html`, ghi trực tiếp vào Markdown trong repo. Không cần hosting, database hay tài khoản trả phí; chạy local không cần đăng nhập. Hướng dẫn: [CMS.md](CMS.md). WordPress bên dưới vẫn là phương án tương lai nếu cần media library lớn hoặc nhiều người viết.
+Giao diện soạn thảo tại `/admin/index.html`, ghi trực tiếp vào Markdown trong repo. Không cần hosting, database hay tài khoản trả phí; chạy local không cần đăng nhập. Hướng dẫn: [CMS.md](../content/CMS.md). WordPress bên dưới vẫn là phương án tương lai nếu cần media library lớn hoặc nhiều người viết.
 
 ## Đã xác nhận
 
 - Chủ sở hữu: Nguyễn Tấn Phát.
 - Frontend: Astro static + TypeScript, song ngữ Việt–Anh.
 - Hosting: Cloudflare Worker với static assets cho bản static hiện tại.
-- Domain: chilolab.com mua ở Porkbun, DNS trên Cloudflare, website đang chạy (xem [DEPLOYMENT.md](DEPLOYMENT.md)).
-- Đang dùng để sửa nội dung: Sveltia CMS, sửa trực tiếp trên trang và khối nội dung, đều ghi vào Markdown trong repo ([CMS.md](CMS.md)). WordPress chưa cài đặt hay kết nối; AGENTS.md vẫn ghi là ứng viên, chờ chủ site quyết định có giữ trong kế hoạch không.
+- Domain: chilolab.com mua ở Porkbun, DNS trên Cloudflare, website đang chạy (xem [DEPLOYMENT.md](../deploy/DEPLOYMENT.md)).
+- Đang dùng để sửa nội dung: Sveltia CMS, sửa trực tiếp trên trang và khối nội dung, đều ghi vào Markdown trong repo ([CMS.md](../content/CMS.md)). WordPress chưa cài đặt hay kết nối; AGENTS.md vẫn ghi là ứng viên, chờ chủ site quyết định có giữ trong kế hoạch không.
 
 ## Đánh giá WordPress
 

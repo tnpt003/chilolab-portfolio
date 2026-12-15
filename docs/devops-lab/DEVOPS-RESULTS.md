@@ -27,4 +27,4 @@ Lần build đầu timeout TLS khi lấy Dockerfile frontend từ Docker Hub. B�
 - Hai release khác metadata để minh họa đổi phiên bản; chưa có thay đổi tính năng giữa v1 và v2.
 - Base images dùng tag di động; pin digest và chính sách cập nhật là bước mở rộng tiếp theo.
 
-Làm lại từng bước theo [DEVOPS-LAB.md](DEVOPS-LAB.md). Website public được deploy bằng Cloudflare Workers Builds, độc lập với lab container ([DEPLOYMENT.md](DEPLOYMENT.md)).
+Làm lại từng bước theo [DEVOPS-LAB.md](DEVOPS-LAB.md). Website public được deploy bằng Cloudflare Workers Builds, độc lập với lab container ([DEPLOYMENT.md](../deploy/DEPLOYMENT.md)).
