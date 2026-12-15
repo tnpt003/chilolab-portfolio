@@ -43,6 +43,7 @@ function loadCms() {
   script.addEventListener('load', () => {
     const editor = document.createElement('script');
     editor.src = '/admin/editor.js';
+    editor.type = 'module';
     document.body.append(editor);
   });
   document.body.append(script);

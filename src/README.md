@@ -35,11 +35,15 @@ Bản tiếng Anh dùng chung giao diện với bản tiếng Việt: `pages/en/
 | `lib/`                              | Code TypeScript đọc nội dung và tạo đường dẫn (`content.ts`, `versions.ts`, `notes.ts`...). Không có HTML.                                                                                                                                                                                                                                                            |
 | `content/`                          | Toàn bộ chữ của web, mỗi ngôn ngữ một file. Chữ giao diện (menu, nút, chân trang) nằm trong `content/ui/<vi\|en>.yml`.                                                                                                                                                                                                                                                |
 | `assets/`                           | Ảnh, chia theo trang: `pet-desktop/`, `pagespeed-auth-auditor/` (mỗi thư mục có `gallery/`), `chilolab-website/`, `introduce/` (chân dung, huy hiệu). `versions/`: ảnh trong bài phiên bản (CMS tải ảnh mới vào đây). `certificates/`: chứng chỉ, không hiện trong thư viện ảnh của trang quản trị. `live/`: ảnh chủ web tải lên khi sửa trên trang (tự tạo khi cần). |
-| `content.config.ts`, `collections/` | Quy định mỗi loại nội dung có những trường nào: mỗi loại một file trong `collections/` (`projects`, `versions`, `notes`, `blocks`, `profile`, `ui`, `legal`; phần dùng chung trong `shared`).                                                                                                                                                                         |
+| `content.config.ts`, `collections/` | Quy định mỗi loại nội dung có những trường nào: mỗi loại một file trong `collections/` (`projects`, `versions`, `notes`, `blocks`, `profile`, `ui`, `legal`; phần dùng chung trong `shared`; chữ giao diện `ui` chia nhóm trong `collections/ui/`: `site`, `community`, `account`, `owner`, `pages`).                                                                 |
 
 ## Script chạy trên trình duyệt
 
-Script dài của một component nằm cạnh nó, cùng tên với đuôi `.client.ts`: `layouts/Base.client.ts`, `components/shared/Comments.client.ts` (bình luận), `components/user/UserPage.client.ts` (đăng nhập, tài khoản). Component chỉ nạp file đó bằng `<script>import './X.client.ts';</script>`.
+Script dài của một component nằm cạnh nó, cùng tên với đuôi `.client.ts`. Component chỉ nạp file đó bằng `<script>import './X.client.ts';</script>`.
+
+- `layouts/Base.client.ts`: thanh công cụ của chủ web; phần trong `layouts/owner/` (`deploy` báo web đã cập nhật chưa, `live-editor` sửa chữ và ảnh ngay trên trang).
+- `components/shared/Comments.client.ts`: bình luận; phần trong `components/shared/comments/` (`list` tải và chia trang, `item` một bình luận và các nút, `composer` ô viết bình luận mới, `editor` ô soạn chữ, `dom` hàm nhỏ, `types`).
+- `components/user/UserPage.client.ts`: trang đăng nhập, tài khoản, hủy nhận email; phần trong `components/user/scripts/` (`login`, `email-code` đăng nhập bằng mã email, `account`, `unsubscribe`, `types`).
 
 ## Tìm CSS của một phần trang
 
