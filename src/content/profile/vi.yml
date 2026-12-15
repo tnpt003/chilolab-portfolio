@@ -1,16 +1,16 @@
 # Trang "Về mình" (VI). Sửa bằng CMS: Về mình / About.
-# Chỉ ghi thông tin thật; không nêu tên khách hàng (NDA). Xem PRODUCT.md.
+# Chỉ ghi thông tin thật; không nêu tên công ty (chủ site chọn 2026-12-15) hay tên khách hàng (NDA). Xem PRODUCT.md.
 locale: vi
 pageTitle: Về mình
-metaDescription: 'Nguyễn Tấn Phát: BA/QC tại WeebPal từ 08/2025, tốt nghiệp Công nghệ thông tin tại HUFLIT, tự làm và phát hành phần mềm Windows tại ChiloLab. Kinh nghiệm, kỹ năng, hành trình và liên hệ.'
+metaDescription: 'Nguyễn Tấn Phát: BA/QC từ 08/2025, tốt nghiệp Công nghệ thông tin tại HUFLIT, tự làm và phát hành phần mềm Windows tại ChiloLab. Kinh nghiệm, kỹ năng, hành trình và liên hệ.'
 fullName: Nguyễn Tấn Phát
 heading: Mình là Phát. Mình làm BA/QC, và thích tự làm những phần mềm nhỏ.
 lead: 'Mình học Công nghệ thông tin ở HUFLIT. Trong giờ làm, mình là BA/QC: trao đổi với khách hàng nước ngoài cho tới khi yêu cầu thật rõ, rồi kiểm thử sản phẩm trước khi bàn giao. Ngoài giờ, mình tự viết, phát hành và sửa dần các app bạn thấy trên trang này.'
-teaser: Mình đang làm BA/QC ở WeebPal và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Kinh nghiệm và kỹ năng của mình ở trang Về mình.
+teaser: Mình đang làm BA/QC và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Kinh nghiệm và kỹ năng của mình ở trang Về mình.
 readMore: Tìm hiểu thêm về mình
 facts:
   - icon: briefcase
-    text: BA/QC tại WeebPal
+    text: Đang làm BA/QC
   - icon: graduation
     text: Tốt nghiệp CNTT, HUFLIT
   - icon: globe
@@ -22,7 +22,6 @@ petAlt: Chú mèo đội mũ phù thủy của Desktop Pet ngồi ở mép dư�
 portrait: ../../assets/phat-portrait.jpg
 experienceTitle: Kinh nghiệm
 role: BA/QC
-company: WeebPal
 jobPeriod: 08/2025 – nay
 current: Hiện tại
 duties:
@@ -110,7 +109,7 @@ journey:
     year: 2025
     date: 2025-08
     label: 08/2025
-    title: Bắt đầu làm BA/QC tại WeebPal
+    title: Bắt đầu làm BA/QC
     text: Làm việc bằng tiếng Anh với khách hàng nước ngoài, trong đó có doanh nghiệp Nhật Bản.
   - kind: study
     year: 2026

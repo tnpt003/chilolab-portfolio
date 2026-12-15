@@ -557,7 +557,8 @@ collections:
           - label: Công ty
             name: company
             widget: string
-            hint: Chỉ tên công ty của bạn. Không ghi tên khách hàng (NDA).
+            hint: Để trống thì không hiện tên công ty (chủ site chọn 2026-12-15). Không ghi tên khách hàng (NDA).
+            required: false
             i18n: true
           - {
               label: Thời gian làm,
@@ -1048,14 +1049,14 @@ collections:
                   label: 'Đoạn giới thiệu ở hero',
                   name: 'intro',
                   widget: text,
-                  hint: 'Mặc định: Mình đang làm BA/QC ở WeebPal và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Ở đây có hai app Windows mình tự viết và tự phát hành: một chú mèo sống ngay trên desktop của bạn, và một công cụ giúp kiểm tra website.',
+                  hint: 'Mặc định: Mình đang làm BA/QC và tốt nghiệp ngành Công nghệ thông tin ở HUFLIT. Ở đây có hai app Windows mình tự viết và tự phát hành: một chú mèo sống ngay trên desktop của bạn, và một công cụ giúp kiểm tra website.',
                   i18n: true,
                 }
               - {
                   label: 'Mô tả trang chủ cho Google',
                   name: 'metaDescription',
                   widget: text,
-                  hint: 'Mặc định: Portfolio của Nguyễn Tấn Phát, BA/QC tại WeebPal, tốt nghiệp Công nghệ thông tin tại HUFLIT. Kinh nghiệm, kỹ năng và hai ứng dụng Windows tự làm: Desktop Pet và Auth Auditor.',
+                  hint: 'Mặc định: Portfolio của Nguyễn Tấn Phát, BA/QC, tốt nghiệp Công nghệ thông tin tại HUFLIT. Kinh nghiệm, kỹ năng và hai ứng dụng Windows tự làm: Desktop Pet và Auth Auditor.',
                   i18n: true,
                 }
               - {

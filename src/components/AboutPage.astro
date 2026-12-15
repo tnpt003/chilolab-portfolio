@@ -190,7 +190,7 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
             <div>
               <p class="job-title">
                 <strong {...pf('role')}>{p.role}</strong>
-                <span {...pf('company')}>{p.company}</span>
+                {p.company && <span {...pf('company')}>{p.company}</span>}
                 <span class="badge" {...pf('current')}>
                   {p.current}
                 </span>

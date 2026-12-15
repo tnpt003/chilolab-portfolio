@@ -1,16 +1,16 @@
 # Trang "Về mình" (EN). Sửa bằng CMS: Về mình / About.
-# Chỉ ghi thông tin thật; không nêu tên khách hàng (NDA). Xem PRODUCT.md.
+# Chỉ ghi thông tin thật; không nêu tên công ty (chủ site chọn 2026-12-15) hay tên khách hàng (NDA). Xem PRODUCT.md.
 locale: en
 pageTitle: About me
-metaDescription: 'Nguyễn Tấn Phát: BA/QC at WeebPal since August 2025, Information Technology graduate of HUFLIT, and maker of the Windows software released on ChiloLab. Experience, skills, journey and contact.'
+metaDescription: 'Nguyễn Tấn Phát: BA/QC since August 2025, Information Technology graduate of HUFLIT, and maker of the Windows software released on ChiloLab. Experience, skills, journey and contact.'
 fullName: Nguyễn Tấn Phát
 heading: Hi, I’m Phát. I work as a BA/QC, and I love building small apps.
 lead: 'I studied Information Technology at HUFLIT. At work I’m a BA/QC: I talk with overseas clients until the requirements are clear, then test the product before it’s handed over. After hours I write, release and keep improving the apps you see here.'
-teaser: I’m a BA/QC at WeebPal and an Information Technology graduate from HUFLIT. More on the About page.
+teaser: I’m a BA/QC and an Information Technology graduate from HUFLIT. More on the About page.
 readMore: More about me
 facts:
   - icon: briefcase
-    text: BA/QC at WeebPal
+    text: Works as a BA/QC
   - icon: graduation
     text: IT graduate, HUFLIT
   - icon: globe
@@ -22,7 +22,6 @@ petAlt: The Desktop Pet cat in a wizard hat sitting on the bottom edge of a Wind
 portrait: ../../assets/phat-portrait.jpg
 experienceTitle: Experience
 role: BA/QC
-company: WeebPal
 jobPeriod: Aug 2025 – present
 current: Current
 duties:
@@ -110,7 +109,7 @@ journey:
     year: 2025
     date: 2025-08
     label: Aug 2025
-    title: Started as a BA/QC at WeebPal
+    title: Started working as a BA/QC
     text: Working in English with overseas clients, including Japanese companies.
   - kind: study
     year: 2026

@@ -309,7 +309,8 @@ const profile = defineCollection({
       portrait: image(),
       experienceTitle: line,
       role: line,
-      company: line,
+      /** Employer name; left out on purpose (owner's choice 2026-12-15). */
+      company: line.optional(),
       jobPeriod: line,
       current: line,
       duties: z.array(line).default([]),
