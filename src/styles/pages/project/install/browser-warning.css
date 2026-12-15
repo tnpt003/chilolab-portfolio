@@ -1,0 +1,75 @@
+/* Drawing of the browser's download warning: tabs, the download bubble and
+   its buttons. */
+
+.shot-browser {
+  min-height: 11rem;
+  background: var(--desk);
+  border: 1.5px solid var(--line);
+}
+
+.shot-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--window);
+  border-bottom: 1px solid var(--line);
+}
+
+.shot-tabs > span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.shot-download {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.shot-bubble {
+  display: grid;
+  gap: 0.8rem;
+  width: min(19rem, calc(100% - 1.2rem));
+  margin: 0.6rem 0.6rem 1rem auto;
+  padding: 0.9rem;
+  background: var(--window);
+  border-radius: 8px;
+  box-shadow: var(--shadow-window);
+  color: #202124;
+}
+
+.shot-file {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.shot-file svg {
+  flex: none;
+  color: #b3261e;
+}
+
+.shot-buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.shot-button {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid #c4c7c5;
+  border-radius: 999px;
+  color: #0b57d0;
+  font-weight: 600;
+}

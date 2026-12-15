@@ -1,0 +1,51 @@
+/* Install guide: the frame around the two warnings, as drawings (or real
+   screenshots once the owner adds them), and the "see pictures" toggle. */
+
+.install-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.install-shot {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.install-shot > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.install-shot figcaption {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.install-shot figcaption a {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.shot {
+  border-radius: 10px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.shot p {
+  margin: 0;
+}
+
+.install-more .install-shots {
+  margin-top: 1rem;
+}

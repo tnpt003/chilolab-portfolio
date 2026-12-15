@@ -1,0 +1,28 @@
+/* The pulsing ring around the button to press in both drawings. It must load
+   after the drawings so its corner radius wins over .shot-button. */
+
+.shot-target {
+  outline: 3px solid var(--apricot);
+  outline-offset: 3px;
+  border-radius: 4px;
+  animation: shot-ring 1.6s ease-in-out infinite;
+}
+
+.shot-browser .shot-target {
+  border-radius: 999px;
+  background: #0b57d0;
+  border-color: #0b57d0;
+  color: #fff;
+}
+
+@keyframes shot-ring {
+  50% {
+    outline-offset: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-target {
+    animation: none;
+  }
+}
