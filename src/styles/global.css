@@ -2244,7 +2244,7 @@ a:has(> .icon),
   outline-offset: 2px;
 }
 
-/* On-page editing (Base.astro, worker/live.ts): while the owner has it on,
+/* On-page editing (Base.astro, worker/editing/live.ts): while the owner has it on,
    every editable text gets a dotted amber outline and every editable picture
    a "replace" button. Visitors never get the class. */
 .live-editing [data-cms] {

@@ -1,4 +1,4 @@
-// The admin Content page (worker/manage-content.ts): pending on-page edits,
+// The admin Content page (worker/admin/manage-content.ts): pending on-page edits,
 // content blocks and the picture library, written to GitHub as commits.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

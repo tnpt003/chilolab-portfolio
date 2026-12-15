@@ -1,9 +1,9 @@
-import type { Env } from './env';
+import type { Env } from '../env';
 
 // The site repository on GitHub, read and written with CMS_GITHUB_TOKEN (a
 // fine-grained token limited to this repository, Contents: read and write).
-// Used by on-page editing (worker/live.ts) and the admin Content page
-// (worker/manage-content.ts). Every write is one commit on main made with
+// Used by on-page editing (worker/editing/live.ts) and the admin Content page
+// (worker/admin/manage-content.ts). Every write is one commit on main made with
 // createCommitOnBranch, which fails instead of overwriting when main moved
 // since it was read.
 

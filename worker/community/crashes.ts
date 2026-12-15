@@ -1,5 +1,5 @@
-import { json, readJson, text, underLimit, type Env } from './env';
-import { getSettings } from './settings';
+import { json, readJson, text, underLimit, type Env } from '../env';
+import { getSettings } from '../admin/settings';
 
 // Crash reports from the desktop apps (data roadmap, phase 2).
 // Off until the owner turns on "crashReports" in /admin/manage/settings, and

@@ -1,4 +1,4 @@
-// Feedback with an optional screenshot (worker/index.ts, worker/files.ts).
+// Feedback with an optional screenshot (worker/index.ts, worker/community/files.ts).
 // The file type is read from the bytes, the size is capped, and only the
 // owner can open the image again.
 import assert from 'node:assert/strict';

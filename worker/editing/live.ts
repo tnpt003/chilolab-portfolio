@@ -1,6 +1,6 @@
 import { isScalar, parseDocument, stringify } from 'yaml';
-import { baseHeaders, json, randomToken, readJson, type Env } from './env';
-import { sniff } from './files';
+import { baseHeaders, json, randomToken, readJson, type Env } from '../env';
+import { sniff } from '../community/files';
 import {
   commit,
   headSha,
@@ -10,7 +10,7 @@ import {
   utf8,
   type Addition,
 } from './repo';
-import { ADMIN_HINT, currentUser, readCookie } from './session';
+import { ADMIN_HINT, currentUser, readCookie } from '../account/session';
 
 // On-page editing for the owner, WordPress-style: a text or a picture changed
 // on the page shows to every visitor at once, without a build. The site stays

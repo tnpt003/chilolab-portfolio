@@ -143,7 +143,7 @@ Bật xác minh 2 bước cho tài khoản Google và hộp thư của chủ sit
 
 ### Gửi thêm loại mail mới từ code
 
-Mọi mail đi qua `sendMail()` trong `worker/mail.ts`:
+Mọi mail đi qua `sendMail()` trong `worker/services/mail.ts`:
 
 ```ts
 import { sendMail } from './mail';

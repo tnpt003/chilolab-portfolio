@@ -1,10 +1,10 @@
-// Sign-in protection (worker/security.ts): owner accounts sign in with
+// Sign-in protection (worker/account/security.ts): owner accounts sign in with
 // Google only and get an email on every new session; hourly counters alert
 // the owner to attacks; the owner can end every other session.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cleanupAuthStats } from '../../worker/maintenance.ts';
-import { ALERT_AT, countAuth } from '../../worker/security.ts';
+import { cleanupAuthStats } from '../../worker/site/maintenance.ts';
+import { ALERT_AT, countAuth } from '../../worker/account/security.ts';
 import { idToken, sessionCookie, setup } from './harness.ts';
 
 type T = ReturnType<typeof setup>;

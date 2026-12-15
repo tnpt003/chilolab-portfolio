@@ -7,12 +7,12 @@ import {
   text,
   underLimit,
   type Env,
-} from './env';
-import { mailEnabled, sendMail } from './mail';
+} from '../env';
+import { mailEnabled, sendMail } from '../services/mail';
 import { countAuth } from './security';
 import { createSession } from './session';
-import { getSettings } from './settings';
-import { human } from './turnstile';
+import { getSettings } from '../admin/settings';
+import { human } from '../services/turnstile';
 
 // Passwordless sign-in / sign-up: a 6-digit code sent by email.
 // Codes are stored hashed, expire after 10 minutes and allow 5 attempts.

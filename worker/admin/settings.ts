@@ -1,4 +1,4 @@
-import type { Env } from './env';
+import type { Env } from '../env';
 
 // Site settings, edited by the owner at /admin/manage/settings and stored in the
 // D1 table `settings` (migrations/0005_settings.sql). A missing row, or a
@@ -24,7 +24,7 @@ export type Settings = {
   notifyFeedback: boolean;
   /** The anonymous feedback / bug report form. */
   feedbackOpen: boolean;
-  /** Crash reports sent by the desktop apps (worker/crashes.ts). */
+  /** Crash reports sent by the desktop apps (worker/community/crashes.ts). */
   crashReports: boolean;
   /** Sign-in with a 6-digit email code (still needs RESEND_API_KEY). */
   emailLogin: boolean;

@@ -1,4 +1,4 @@
-import { json } from './env';
+import { json } from '../env';
 
 // Public download counts from GitHub Releases, shown on project pages.
 // Only installer files count (Setup.exe and Portable.zip in every release);

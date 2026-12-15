@@ -21,7 +21,7 @@ Bản tiếng Anh dùng chung giao diện với bản tiếng Việt: `pages/en/
 | `/notes`, `/notes/<bài>` (ghi chú)                                         | `notes/index.astro`, `notes/[note].astro`                        | `notes/`                      | `content/notes/<vi\|en>/<bài>.md`                                                                 |
 | `/privacy`, `/terms`                                                       | `privacy.astro`, `terms.astro`                                   | `legal/`                      | `content/privacy/<vi\|en>/`, `content/terms/<vi\|en>/`                                            |
 | `/user/login`, `/user/account`, `/user/unsubscribe` (đăng nhập, tài khoản) | `user/`                                                          | `user/UserPage.astro`         | `content/ui/`                                                                                     |
-| `/admin`, `/admin/manage/...` (trang quản trị của chủ web)                 | không có trong `src/`                                            | không có trong `src/`         | `/admin` là `public/admin/`; `/admin/manage` do Worker tạo: `worker/manage*.ts`                   |
+| `/admin`, `/admin/manage/...` (trang quản trị của chủ web)                 | không có trong `src/`                                            | không có trong `src/`         | `/admin` là `public/admin/`; `/admin/manage` do Worker tạo: `worker/admin/`                       |
 
 `[slug]` và `[version]` trong tên file nghĩa là "một phần của URL thay đổi theo từng sản phẩm hay phiên bản".
 
@@ -39,6 +39,6 @@ Bản tiếng Anh dùng chung giao diện với bản tiếng Việt: `pages/en/
 
 ## Ngoài `src/`
 
-- `worker/`: phần chạy trên máy chủ Cloudflare (đăng nhập, bình luận, góp ý, đếm lượt tải, trang quản trị). Xem `docs/DATABASE.md`.
+- `worker/`: phần chạy trên máy chủ Cloudflare (đăng nhập, bình luận, góp ý, đếm lượt tải, trang quản trị). Bản đồ riêng: `worker/README.md`.
 - `public/`: file đưa lên nguyên trạng (favicon, video, trình soạn thảo `/admin`).
 - `docs/`: hướng dẫn. Muốn sửa chữ trên web thì đọc `docs/EDITING.md` trước.

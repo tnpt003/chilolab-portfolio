@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { listProjects, projectPath, type Locale } from '../lib/content';
 import { listVersions, versionPath } from '../lib/versions';
 
-// Read by worker/releases.ts: project names and every released version, in
+// Read by worker/community/releases.ts: project names and every released version, in
 // both languages, for the "new version" emails and /admin/manage/releases.
 // Everything here is already public on the version pages.
 export const GET: APIRoute = async () => {

@@ -9,7 +9,7 @@ backend:
   repo: tnpt003/chilolab-portfolio
   branch: main
   # "Sign In with GitHub" goes through the site's owner sign-in (Google or
-  # email code): worker/cms.ts hands back the CMS_GITHUB_TOKEN secret.
+  # email code): worker/editing/cms.ts hands back the CMS_GITHUB_TOKEN secret.
   base_url: https://chilolab.com
   auth_endpoint: api/cms/auth
 

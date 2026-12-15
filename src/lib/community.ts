@@ -13,7 +13,7 @@ export const termsPath = (locale: Locale) =>
   locale === 'en' ? '/en/terms' : '/terms';
 
 // Projects whose public download count comes from GitHub Releases
-// (worker/github.ts keeps the matching repository and file names).
+// (worker/services/github.ts keeps the matching repository and file names).
 const downloadStatProjects = ['pet-desktop'];
 export const hasDownloadStats = (project: string) =>
   downloadStatProjects.includes(project);

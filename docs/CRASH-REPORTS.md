@@ -45,7 +45,7 @@ App **không** được gửi: tên người dùng Windows, tên máy, nội dun
 - Từ chối request từ trang web khác (có header `Origin` lạ). App không gửi `Origin` nên vẫn vào được.
 - Thay tên người dùng trong đường dẫn (`C:\Users\<tên>\`, `/home/<tên>/`) bằng `<user>` và địa chỉ email bằng `<email>` trước khi lưu.
 - Không lưu IP (chỉ dùng tạm để giới hạn tần suất), không gắn với tài khoản nào.
-- Lưu ở bảng `crash_reports` (D1), xem và xóa ở `/admin/manage/crashes`. Tự xóa sau 90 ngày (`worker/maintenance.ts`).
+- Lưu ở bảng `crash_reports` (D1), xem và xóa ở `/admin/manage/crashes`. Tự xóa sau 90 ngày (`worker/site/maintenance.ts`).
 
 ## Bản nháp cho /privacy (phần Ứng dụng) và EULA
 

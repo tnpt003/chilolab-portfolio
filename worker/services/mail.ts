@@ -1,4 +1,4 @@
-import type { Env } from './env';
+import type { Env } from '../env';
 
 // Outgoing email through Resend (https://resend.com/docs/api-reference/emails/send-email).
 // RESEND_API_KEY is a Worker secret; without it, email features stay off.

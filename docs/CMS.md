@@ -98,13 +98,13 @@ Lưu ý:
 - **Khối nội dung**: khối tự thêm vào trang chủ hoặc trang Về mình, đặt **sau một phần có sẵn** hoặc ở cuối trang (giống region/block của Drupal). Bốn loại: **Chữ** (tiêu đề + đoạn văn), **Ảnh + chữ** (kèm tối đa 2 nút), **Kêu gọi hành động** (dải màu đậm, 1–2 nút), **Danh sách thẻ** (2–4 thẻ, link tùy chọn). Form nhận cả tiếng Việt và tiếng Anh một lần; thiếu hay sai thì form hiện lại kèm lỗi, không commit gì. Mỗi khối có **Đổi vị trí** (vị trí, thứ tự, nháp) và **Xóa**.
 - **Thư viện ảnh**: ảnh trong `src/assets` (trừ `certificates/`, có thông tin cá nhân), tải ảnh mới vào `src/assets/live/`.
 
-Thêm, đổi vị trí, xóa khối và tải ảnh lên đều là **một commit** lên `main` (qua `CMS_GITHUB_TOKEN`, `worker/repo.ts`), nên cần một lần build (1–3 phút) mới thấy trên site. Khi khối đã lên, chữ trong khối (tiêu đề, đoạn văn, nút, thẻ) và ảnh của nó sửa trực tiếp trên trang như mọi chỗ khác; nút ✎ Sửa của khối mở đúng dòng của nó ở trang Nội dung. Link trong nút và thẻ phải bắt đầu bằng `/`, `https://` hoặc `mailto:`; bản tiếng Anh nên trỏ tới `/en/...`.
+Thêm, đổi vị trí, xóa khối và tải ảnh lên đều là **một commit** lên `main` (qua `CMS_GITHUB_TOKEN`, `worker/editing/repo.ts`), nên cần một lần build (1–3 phút) mới thấy trên site. Khi khối đã lên, chữ trong khối (tiêu đề, đoạn văn, nút, thẻ) và ảnh của nó sửa trực tiếp trên trang như mọi chỗ khác; nút ✎ Sửa của khối mở đúng dòng của nó ở trang Nội dung. Link trong nút và thẻ phải bắt đầu bằng `/`, `https://` hoặc `mailto:`; bản tiếng Anh nên trỏ tới `/en/...`.
 
 File khối nằm ở `src/content/blocks/<vi|en>/<id>.yml` (schema `blocks` trong `src/content.config.ts`, hiển thị bằng `src/components/shared/Block.astro`). Build báo lỗi nếu một khối thiếu một ngôn ngữ, hoặc hai bản khác nhau ở vị trí, loại, ảnh hay số nút/thẻ.
 
 ## Dùng CMS online bằng tài khoản owner (Gmail)
 
-Trên chilolab.com, `/admin` chỉ mở cho phiên đăng nhập owner (`users.role = 'owner'`), giống `/admin/manage`. Không cần tài khoản GitHub riêng trong trình duyệt: Worker (`worker/cms.ts`) giữ một GitHub token dạng secret và chỉ trao nó cho phiên owner.
+Trên chilolab.com, `/admin` chỉ mở cho phiên đăng nhập owner (`users.role = 'owner'`), giống `/admin/manage`. Không cần tài khoản GitHub riêng trong trình duyệt: Worker (`worker/editing/cms.ts`) giữ một GitHub token dạng secret và chỉ trao nó cho phiên owner.
 
 Thiết lập một lần:
 

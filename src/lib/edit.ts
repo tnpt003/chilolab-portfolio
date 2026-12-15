@@ -2,7 +2,7 @@ import type { Locale } from './content';
 
 // Links from the public pages into Sveltia CMS (/admin), used by the owner
 // bar and the per-section edit buttons in Base.astro. They only appear for
-// a confirmed owner session; /admin itself stays owner-only (worker/cms.ts).
+// a confirmed owner session; /admin itself stays owner-only (worker/editing/cms.ts).
 // Collection and file names must match public/admin/config.yml. Each entry
 // holds both languages (Sveltia i18n), so the link is the same for VI and EN;
 // the locale argument is kept for callers and future per-language links.
@@ -36,7 +36,7 @@ export function editVersion(_locale: Locale, project: string, id: string) {
 /** A note at /notes/<slug>; the CMS names entries by file (the slug). */
 export const editNote = (_locale: Locale, slug: string) => cms('notes', slug);
 
-// On-page editing (worker/live.ts): an element whose whole content is one
+// On-page editing (worker/editing/live.ts): an element whose whole content is one
 // text field carries data-cms="<file>#<path>", so the owner can type into it
 // and the Worker can write the new text into every page at once. Put it only
 // on an element holding nothing but that text (no icons, no other words).

@@ -1,4 +1,4 @@
-// Turns a weekly D1 backup (worker/maintenance.ts) into SQL for wrangler.
+// Turns a weekly D1 backup (worker/site/maintenance.ts) into SQL for wrangler.
 //   node scripts/restore-backup.mjs chilolab-2026-11-29.json.gz > restore.sql
 //   npx wrangler d1 execute chilolab --local --file restore.sql   (try first)
 //   npx wrangler d1 execute chilolab --remote --file restore.sql

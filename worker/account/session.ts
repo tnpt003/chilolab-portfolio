@@ -1,4 +1,4 @@
-import { randomToken, sha256, type Env } from './env';
+import { randomToken, sha256, type Env } from '../env';
 
 // Session cookie: random 256-bit token, HttpOnly, Secure, SameSite=Lax.
 // The __Host- prefix pins it to this exact host and path "/".

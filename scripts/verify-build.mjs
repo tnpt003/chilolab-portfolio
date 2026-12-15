@@ -63,9 +63,9 @@ for (const [route, html] of routes) {
     if (!href.startsWith('/') && !href.startsWith('#')) continue;
     // /api/* is answered by the Worker (worker/index.ts), not a built page.
     if (href.startsWith('/api/')) continue;
-    // /admin/manage is the Worker-rendered owner admin panel (worker/manage.ts).
+    // /admin/manage is the Worker-rendered owner admin panel (worker/admin/manage.ts).
     if (href === '/admin/manage' || href.startsWith('/admin/manage/')) continue;
-    // /admin is Sveltia CMS (public/admin, owner-only via worker/cms.ts); its
+    // /admin is Sveltia CMS (public/admin, owner-only via worker/editing/cms.ts); its
     // #/collections/... fragments are CMS routes, not element ids.
     if (href === '/admin' || href.startsWith('/admin#')) {
       await readFile(new URL('admin/index.html', root)).catch(() =>
@@ -151,7 +151,7 @@ for (const route of routes.keys())
       `Draft note in the build: ${route}`,
     );
 
-// On-page editing (worker/live.ts): every data-cms element must point at a
+// On-page editing (worker/editing/live.ts): every data-cms element must point at a
 // text field that exists, holds exactly the text shown, and that the Worker
 // accepts; every data-cms-image at an image field. A wrong path would save an
 // edit that cannot be published.
@@ -159,7 +159,7 @@ for (const route of routes.keys())
   const { isScalar, parseDocument } = await import('yaml');
   // Run with scripts/worker-imports.mjs (package.json), which resolves the
   // Worker's extensionless imports.
-  const { parseKey } = await import('../worker/live.ts');
+  const { parseKey } = await import('../worker/editing/live.ts');
   const docs = new Map();
   const load = async (file) => {
     if (!docs.has(file)) {

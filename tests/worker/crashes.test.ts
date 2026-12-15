@@ -1,8 +1,8 @@
-// Crash reports from the desktop apps (worker/crashes.ts): off by default,
+// Crash reports from the desktop apps (worker/community/crashes.ts): off by default,
 // stored only with consent, and scrubbed of user names and email addresses.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { scrub } from '../../worker/crashes.ts';
+import { scrub } from '../../worker/community/crashes.ts';
 import { setup } from './harness.ts';
 
 type T = ReturnType<typeof setup>;

@@ -1,5 +1,5 @@
-import type { Env } from './env';
-import type { Settings } from './settings';
+import type { Env } from '../env';
+import type { Settings } from '../admin/settings';
 
 // Flags abusive comments so they are held for review. Criticism and bug
 // complaints are not abuse and must pass. Two layers:

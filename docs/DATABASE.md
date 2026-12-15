@@ -23,7 +23,7 @@ Không lưu IP, user agent hay mật khẩu Google. Chính sách công khai: `/p
 - Trang dự án hiện bình luận của mọi phiên bản + của chính nó, có nhãn `vX.Y.Z`. 10 luồng/trang; mỗi luồng hiện 3 phản hồi, còn lại sau nút "Xem thêm".
 - Sửa: hiện nhãn "đã sửa", kiểm duyệt lại. Xóa: không có phản hồi → xóa hẳn; có phản hồi → còn dòng "đã bị xóa", nội dung bị xóa khỏi D1. Gỡ từ `/admin/manage` → "đã bị quản trị viên gỡ".
 - Xóa tài khoản: xóa phiên, tài khoản, mọi phản hồi và nội dung bình luận của người đó (theo quy tắc trên).
-- Kiểm duyệt (`worker/moderation.ts`): danh sách từ (khớp nguyên từ) rồi model `@cf/aisingapore/gemma-sea-lion-v4-27b-it` trên Workers AI. Bị gắn cờ → `held`: chỉ người viết thấy, chủ site duyệt ở `/admin/manage`. Chê sản phẩm / báo lỗi không bị giữ. AI lỗi hoặc hết quota → vẫn hiện, gắn lý do `unchecked`.
+- Kiểm duyệt (`worker/community/moderation.ts`): danh sách từ (khớp nguyên từ) rồi model `@cf/aisingapore/gemma-sea-lion-v4-27b-it` trên Workers AI. Bị gắn cờ → `held`: chỉ người viết thấy, chủ site duyệt ở `/admin/manage`. Chê sản phẩm / báo lỗi không bị giữ. AI lỗi hoặc hết quota → vẫn hiện, gắn lý do `unchecked`.
 - Bình luận bị giữ được báo qua email cho chủ site (xem mục Email), và hiện ở `/admin/manage`.
 
 ## Chủ site (owner)
@@ -36,7 +36,7 @@ Không lưu IP, user agent hay mật khẩu Google. Chính sách công khai: `/p
 
 Đăng nhập ở `/user/login` bằng tài khoản owner (Google hoặc mã email) rồi mở `/admin/manage`. Chưa đăng nhập → chuyển tới `/user/login?return=/admin/manage`; tài khoản thường → 403. Địa chỉ cũ `/manage…` chuyển hướng 301 sang `/admin/manage…`. (`/admin` vẫn là Sveltia CMS.)
 
-Giao diện cố ý khác hẳn trang khách: nền tối, điểm nhấn hổ phách, thanh "QUẢN TRỊ" cố định, favicon và tiêu đề tab riêng (`worker/manage-ui.ts`). Khi owner xem website, một dải "Chế độ chủ site" màu hổ phách hiện trên cùng với số việc đang chờ; khách không thấy (xem mục Bảo mật).
+Giao diện cố ý khác hẳn trang khách: nền tối, điểm nhấn hổ phách, thanh "QUẢN TRỊ" cố định, favicon và tiêu đề tab riêng (`worker/admin/manage-ui.ts`). Khi owner xem website, một dải "Chế độ chủ site" màu hổ phách hiện trên cùng với số việc đang chờ; khách không thấy (xem mục Bảo mật).
 
 | Trang                          | Làm gì                                                                                                                                 |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -57,7 +57,7 @@ Giao diện cố ý khác hẳn trang khách: nền tối, điểm nhấn hổ p
 
 Thao tác xóa / gỡ / khóa luôn qua trang xác nhận liệt kê các mục bị ảnh hưởng. Thao tác hàng loạt tối đa 100 mục mỗi lần.
 
-Cài đặt (`worker/settings.ts`, bảng `settings`): thiếu dòng hoặc chưa chạy migration → dùng mặc định (mọi thứ bật, kiểm duyệt AI, 2000 ký tự, không giới hạn theo giờ, email báo bình luận bị giữ bật, email báo góp ý tắt). Kiểm duyệt "Giữ tất cả" gắn lý do `manual`; từ bị chặn thêm gắn lý do `blocked`. Tắt "tài khoản mới" thì Google và mã email đều từ chối email chưa có tài khoản (`registration_closed`). Giới hạn độ dài và số bình luận/giờ không áp dụng cho owner (lỗi API: `too_long`, `hourly_limit`).
+Cài đặt (`worker/admin/settings.ts`, bảng `settings`): thiếu dòng hoặc chưa chạy migration → dùng mặc định (mọi thứ bật, kiểm duyệt AI, 2000 ký tự, không giới hạn theo giờ, email báo bình luận bị giữ bật, email báo góp ý tắt). Kiểm duyệt "Giữ tất cả" gắn lý do `manual`; từ bị chặn thêm gắn lý do `blocked`. Tắt "tài khoản mới" thì Google và mã email đều từ chối email chưa có tài khoản (`registration_closed`). Giới hạn độ dài và số bình luận/giờ không áp dụng cho owner (lỗi API: `too_long`, `hourly_limit`).
 
 Khóa tài khoản (`users.blocked_at`): xóa mọi phiên, đăng nhập bị từ chối (`blocked`), phiên cũ không còn hợp lệ; bình luận và góp ý vẫn giữ. Owner không khóa hay xóa được từ trang quản trị, và quyền owner chỉ đặt bằng lệnh SQL ở trên.
 
@@ -65,7 +65,7 @@ Khóa tài khoản (`users.blocked_at`): xóa mọi phiên, đăng nhập bị t
 
 - Chỉ người đã đăng nhập mới đăng ký được (email đã được Google hoặc mã 6 số xác minh), ở `/user/account#updates`: mỗi dự án một ô chọn, lưu ngay. Trang dự án có link "Nhận email khi có bản mới" tới đó. Ngôn ngữ email là ngôn ngữ của trang lúc chọn.
 - Chủ site gửi ở `/admin/manage/releases`: chỉ bản `status: released`, không nháp (đọc từ `/releases.json`, tạo lúc build). Một bản chỉ gửi được một lần (`release_notices` có `UNIQUE (project, version)`).
-- Gửi qua Resend batch API, mỗi người một email riêng, tối đa **80 email/ngày** (`NOTICE_DAILY` trong `worker/releases.ts`; 20 còn lại của hạn mức 100/ngày để dành cho mã đăng nhập và cảnh báo). Phần còn lại được cron 02:00 gửi tiếp hôm sau. `notice_deliveries` ghi ai đã nhận, nên gửi lại không bị trùng; bảng này tự xóa 30 ngày sau khi gửi xong.
+- Gửi qua Resend batch API, mỗi người một email riêng, tối đa **80 email/ngày** (`NOTICE_DAILY` trong `worker/community/releases.ts`; 20 còn lại của hạn mức 100/ngày để dành cho mã đăng nhập và cảnh báo). Phần còn lại được cron 02:00 gửi tiếp hôm sau. `notice_deliveries` ghi ai đã nhận, nên gửi lại không bị trùng; bảng này tự xóa 30 ngày sau khi gửi xong.
 - Mỗi email có link `/user/unsubscribe#<token>` (token sau dấu `#` nên không vào log hay thống kê) và header `List-Unsubscribe` + `List-Unsubscribe-Post` để Gmail/Outlook hiện nút hủy một chạm (`POST /api/subscriptions/unsubscribe?token=…`). Token chỉ hủy được đúng một đăng ký, không đăng nhập được.
 - Xóa tài khoản (tự xóa hoặc chủ site xóa) xóa luôn đăng ký. Tài khoản bị khóa không nhận email.
 
@@ -79,7 +79,7 @@ Khóa tài khoản (`users.blocked_at`): xóa mọi phiên, đăng nhập bị t
 ## Sửa trực tiếp trên trang (bảng `live_edits`)
 
 - Mỗi dòng là một chỗ chủ site đã sửa trên trang: file nội dung, đường dẫn trong YAML, loại (`text` hoặc `image`), giá trị mới (chữ, hoặc khóa ảnh trong R2) và `published_sha` sau khi đã xuất bản. Chỉ chứa chữ của site, không có dữ liệu khách.
-- Worker (`worker/live.ts`) ghép các dòng này vào HTML của mọi trang ngay lúc phục vụ. Khách thấy thay đổi chậm nhất 10 giây (cache trong Worker); owner thấy ngay.
+- Worker (`worker/editing/live.ts`) ghép các dòng này vào HTML của mọi trang ngay lúc phục vụ. Khách thấy thay đổi chậm nhất 10 giây (cache trong Worker); owner thấy ngay.
 - Ảnh tải lên lưu trong bucket `chilolab-backups` dưới `cms/` (tối đa 8 MB, PNG/JPEG/WebP, kiểm tra theo byte đầu file). Ảnh chỉ được phục vụ công khai ở `/api/live/image/<tên>` khi còn một dòng trỏ tới nó.
 - Khi bản build đang chạy trên site đã gồm commit xuất bản, `/api/cms/deploy` xóa các dòng đó và ảnh tạm trong R2. Hướng dẫn dùng: [CMS.md](CMS.md#sửa-trực-tiếp-trên-trang).
 
@@ -89,7 +89,7 @@ Phía server đã có, **đang tắt** (setting `crashReports`). Giao thức cho
 
 ## Lượt tải công khai (GitHub)
 
-Trang dự án Desktop Pet và trang chủ hiện số lượt tải, lấy từ `/api/downloads/stats?project=pet-desktop` (`worker/github.ts`): tổng `download_count` của `PetComputer-win-Setup.exe` và `PetComputer-win-Portable.zip` trong mọi release của cả ba nơi Desktop Pet từng phát hành (chủ site chọn ngày 2026-12-02): `tnpt003/Pet-Computer` và `tnpt003/Pet-desktop-share` (công khai, đọc trực tiếp), cộng số chụp lại ngày 2026-12-02 của kho riêng tư `tnpt003/Pet-Computer-source` (1.4.0–1.5.2: 49 bộ cài, 12 portable; Worker không có token đọc kho riêng tư, và file trong đó không còn tải công khai được nên số này không đổi). File cập nhật tự động (`.nupkg`, `RELEASES`) không tính. GitHub API không cần token (60 lượt/giờ mỗi IP), mỗi lần làm mới gọi 2 kho, nên kết quả được cache 2 phút; GitHub lỗi thì dùng số cũ (giữ tối đa 7 ngày). Trang tự lấy lại số mỗi phút khi đang mở. Đổi tên file hay repo phát hành thì sửa `sources` trong `worker/github.ts`.
+Trang dự án Desktop Pet và trang chủ hiện số lượt tải, lấy từ `/api/downloads/stats?project=pet-desktop` (`worker/services/github.ts`): tổng `download_count` của `PetComputer-win-Setup.exe` và `PetComputer-win-Portable.zip` trong mọi release của cả ba nơi Desktop Pet từng phát hành (chủ site chọn ngày 2026-12-02): `tnpt003/Pet-Computer` và `tnpt003/Pet-desktop-share` (công khai, đọc trực tiếp), cộng số chụp lại ngày 2026-12-02 của kho riêng tư `tnpt003/Pet-Computer-source` (1.4.0–1.5.2: 49 bộ cài, 12 portable; Worker không có token đọc kho riêng tư, và file trong đó không còn tải công khai được nên số này không đổi). File cập nhật tự động (`.nupkg`, `RELEASES`) không tính. GitHub API không cần token (60 lượt/giờ mỗi IP), mỗi lần làm mới gọi 2 kho, nên kết quả được cache 2 phút; GitHub lỗi thì dùng số cũ (giữ tối đa 7 ngày). Trang tự lấy lại số mỗi phút khi đang mở. Đổi tên file hay repo phát hành thì sửa `sources` trong `worker/services/github.ts`.
 
 ## Bảo mật
 
@@ -98,14 +98,14 @@ Trang dự án Desktop Pet và trang chủ hiện số lượt tải, lấy từ
 - `/admin/manage` chỉ mở khi có phiên đăng nhập của tài khoản `role = 'owner'` (hoặc `ADMIN_DEV_BYPASS=1` trên localhost). Ngoài ra luôn từ chối. Cloudflare Access đã bỏ ngày 2026-11-25. Mọi thao tác ghi là form POST cùng origin; trang không có JavaScript.
 - Tài khoản owner chỉ đăng nhập bằng Google, không nhận mã email (xem "Bảo vệ đăng nhập" bên dưới). Ai chiếm được tài khoản Google của owner sẽ vào được trang quản trị: bật xác minh 2 bước cho Google. Đây là lớp khóa duy nhất từ khi bỏ Cloudflare Access.
 - Mọi request ghi phải cùng origin; body ≤ 16 KB; nội dung luôn hiển thị dạng text.
-- Phiên: cookie `__Host-chilolab_session` (HttpOnly, Secure, SameSite=Lax); D1 chỉ giữ SHA-256 của token. Khách: 30 ngày. Owner: 7 ngày (`OWNER_DAYS` trong `worker/session.ts`), tính từ lúc đăng nhập và kiểm ở mỗi request, nên cả phiên owner cũ hơn 7 ngày cũng hết hiệu lực; hết hạn thì đăng nhập lại ở `/user/login`.
+- Phiên: cookie `__Host-chilolab_session` (HttpOnly, Secure, SameSite=Lax); D1 chỉ giữ SHA-256 của token. Khách: 30 ngày. Owner: 7 ngày (`OWNER_DAYS` trong `worker/account/session.ts`), tính từ lúc đăng nhập và kiểm ở mỗi request, nên cả phiên owner cũ hơn 7 ngày cũng hết hiệu lực; hết hạn thì đăng nhập lại ở `/user/login`.
 - Google: OAuth code flow + PKCE + `state`; kiểm `iss`, `aud`, `exp`, `email_verified`.
 - `WRITE_LIMIT`: 10 lần ghi/phút mỗi tài khoản hoặc IP (bộ lọc thô). Góp ý ẩn danh còn có Turnstile.
 - Không có mật khẩu: khách đăng nhập bằng Google hoặc mã 6 số qua email. (Băm mật khẩu đủ mạnh vượt giới hạn 10 ms CPU của gói Free.) Cột `users.password_hash` để trống.
 
 ## Bảo vệ đăng nhập
 
-Thêm ngày 2026-11-26, sau một đợt tấn công vào trang đăng nhập của một site khác (`worker/security.ts`, migration 0009).
+Thêm ngày 2026-11-26, sau một đợt tấn công vào trang đăng nhập của một site khác (`worker/account/security.ts`, migration 0009).
 
 - **Owner chỉ đăng nhập bằng Google.** Khi ai đó xin mã email cho địa chỉ của owner, không có mã nào được tạo. Địa chỉ đó nhận một email báo "dùng Google", với cùng giới hạn (1 lần mỗi phút, 5 lần mỗi giờ), và form trả lời giống hệt với mọi địa chỉ khác, nên không ai dò ra được email nào là của owner.
 - **Email báo mỗi lần owner đăng nhập.** Mỗi phiên owner mới gửi email tới chính tài khoản đó, kèm giờ, quốc gia/thành phố do Cloudflare đoán và trình duyệt. Không lưu gì vào D1. Email lỗi thì vẫn cho đăng nhập.
@@ -192,8 +192,8 @@ Migration `0007_releases_crashes.sql` (email bản mới, báo lỗi app) cần 
 
 ## Email (Resend + Cloudflare Email Routing)
 
-- **Gửi mail** qua Resend (`worker/mail.ts`): mã đăng nhập 6 số cho khách và thông báo cho chủ site khi có bình luận bị giữ (gửi tới email của tài khoản có `role = 'owner'`, không ghi email vào code). Gói free của Resend: 100 mail/ngày, 3.000 mail/tháng.
-- **Đăng nhập bằng email** (`worker/email-login.ts`): không mật khẩu. Gửi mã cần Turnstile, tối đa 1 mã/phút và 5 mã/giờ cho mỗi địa chỉ; mã lưu dạng SHA-256, hết hạn 10 phút, 5 lần nhập sai thì khóa. Cùng email với tài khoản Google → cùng một tài khoản.
+- **Gửi mail** qua Resend (`worker/services/mail.ts`): mã đăng nhập 6 số cho khách và thông báo cho chủ site khi có bình luận bị giữ (gửi tới email của tài khoản có `role = 'owner'`, không ghi email vào code). Gói free của Resend: 100 mail/ngày, 3.000 mail/tháng.
+- **Đăng nhập bằng email** (`worker/account/email-login.ts`): không mật khẩu. Gửi mã cần Turnstile, tối đa 1 mã/phút và 5 mã/giờ cho mỗi địa chỉ; mã lưu dạng SHA-256, hết hạn 10 phút, 5 lần nhập sai thì khóa. Cùng email với tài khoản Google → cùng một tài khoản.
 - Thiếu secret `RESEND_API_KEY` → tùy chọn email tự ẩn, thông báo không gửi; mọi thứ khác vẫn chạy.
 - Người gửi: biến `MAIL_FROM` trong `wrangler.jsonc` (`ChiloLab <no-reply@chilolab.com>`).
 
@@ -207,7 +207,7 @@ Email liên hệ `contact@chilolab.com` dùng **Cloudflare Email Routing** (mi�
 
 ## Bảo trì tự động (cron)
 
-Worker chạy `worker/maintenance.ts` mỗi ngày lúc 19:00 UTC (02:00 giờ Việt Nam), khai báo ở `triggers.crons` trong `wrangler.jsonc`. Xem log ở Cloudflare dashboard → Worker → Logs (dòng `cleanup` và `backup`).
+Worker chạy `worker/site/maintenance.ts` mỗi ngày lúc 19:00 UTC (02:00 giờ Việt Nam), khai báo ở `triggers.crons` trong `wrangler.jsonc`. Xem log ở Cloudflare dashboard → Worker → Logs (dòng `cleanup` và `backup`).
 
 - **Dọn dữ liệu (mỗi ngày):** xóa phiên đăng nhập hết hạn, phiên owner quá 7 ngày, mã email hết hạn và nhật ký quản trị quá một năm.
 - **Backup (mỗi Chủ nhật UTC, tức sáng thứ Hai giờ Việt Nam):** chép mọi bảng trừ `sessions` và `email_codes` thành một file JSON nén `d1/chilolab-YYYY-MM-DD.json.gz` trong bucket R2 riêng tư `chilolab-backups`, giữ 12 bản gần nhất (khoảng 3 tháng). Chưa gắn bucket thì bước này tự bỏ qua.

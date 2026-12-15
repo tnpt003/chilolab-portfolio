@@ -1,11 +1,11 @@
-import { deleteUserComments, removeComment } from './comments';
-import { redirect, sameOrigin, text, type Env } from './env';
-import { deleteUpload, serveUpload } from './files';
-import { getStats, statsProjects } from './github';
-import { mailEnabled } from './mail';
+import { deleteUserComments, removeComment } from '../community/comments';
+import { redirect, sameOrigin, text, type Env } from '../env';
+import { deleteUpload, serveUpload } from '../community/files';
+import { getStats, statsProjects } from '../services/github';
+import { mailEnabled } from '../services/mail';
 import { contentAction, contentPage, libraryImage } from './manage-content';
 import { crashesPage, releasesPage } from './manage-phase2';
-import { catalog, deliverNotices } from './releases';
+import { catalog, deliverNotices } from '../community/releases';
 import {
   barChart,
   bulkBar,
@@ -33,8 +33,8 @@ import {
   type Badges,
   type Row,
 } from './manage-ui';
-import { authLabels, sessionHash, type AuthEvent } from './security';
-import { ADMIN_HINT, cookie, endSession } from './session';
+import { authLabels, sessionHash, type AuthEvent } from '../account/security';
+import { ADMIN_HINT, cookie, endSession } from '../account/session';
 import {
   clampInt,
   COMMENT_MAX,
@@ -754,7 +754,7 @@ ${check('commentsOpen', 'Cho phép bình luận mới', 'Tắt thì khách khôn
 ${radio('ai', 'Danh sách từ + AI (mặc định)', 'Lọc từ cấm, rồi Workers AI đọc ngữ cảnh. Tốn quota AI miễn phí mỗi ngày.')}
 ${radio('words', 'Chỉ danh sách từ', 'Không gọi AI. Nhanh hơn, nhưng bỏ sót xúc phạm không dùng từ cấm.')}
 ${radio('manual', 'Giữ tất cả chờ duyệt', 'Mọi bình luận của khách chỉ hiện sau khi bạn duyệt ở mục Bình luận.')}
-<div class="field"><label for="blockedWords">Từ bị chặn thêm</label><textarea id="blockedWords" name="blockedWords" rows="5" maxlength="8000" aria-describedby="blockedWords-hint">${escape(s.blockedWords.join('\n'))}</textarea><p class="hint" id="blockedWords-hint">Mỗi dòng một từ hoặc cụm từ (2–40 ký tự, tối đa 200). Khớp nguyên từ, có hoặc không dấu. Cộng thêm vào danh sách có sẵn trong <code>worker/moderation.ts</code>.</p></div>
+<div class="field"><label for="blockedWords">Từ bị chặn thêm</label><textarea id="blockedWords" name="blockedWords" rows="5" maxlength="8000" aria-describedby="blockedWords-hint">${escape(s.blockedWords.join('\n'))}</textarea><p class="hint" id="blockedWords-hint">Mỗi dòng một từ hoặc cụm từ (2–40 ký tự, tối đa 200). Khớp nguyên từ, có hoặc không dấu. Cộng thêm vào danh sách có sẵn trong <code>worker/community/moderation.ts</code>.</p></div>
 ${number('commentMaxLength', 'Độ dài tối đa của một bình luận (ký tự)', 100, COMMENT_MAX, `Từ 100 đến ${COMMENT_MAX}. Không áp dụng cho bạn.`)}
 ${number('commentsPerHour', 'Số bình luận tối đa mỗi người trong một giờ', 0, 500, '0 là không giới hạn theo giờ (vẫn còn giới hạn chống spam 10 lần ghi mỗi phút). Không áp dụng cho bạn.')}
 </fieldset>`,
@@ -816,7 +816,7 @@ ${table(
 ${pager(url, page, Number(total.results[0]?.n ?? 0))}`;
 }
 
-/** Sign-in counters (worker/security.ts) and this owner's sessions. */
+/** Sign-in counters (worker/account/security.ts) and this owner's sessions. */
 async function signInSection(env: Env, admin: Admin, back: string) {
   const [hours, sessions] = await env.DB.batch<Row>([
     env.DB.prepare(

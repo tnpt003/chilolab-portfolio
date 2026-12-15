@@ -21,8 +21,8 @@ export interface Env {
    */
   CMS_GITHUB_TOKEN?: string;
   /**
-   * Private R2 bucket: weekly D1 backups under d1/ (worker/maintenance.ts)
-   * and feedback screenshots under feedback/ (worker/files.ts).
+   * Private R2 bucket: weekly D1 backups under d1/ (worker/site/maintenance.ts)
+   * and feedback screenshots under feedback/ (worker/community/files.ts).
    */
   BACKUPS?: R2Bucket;
 }

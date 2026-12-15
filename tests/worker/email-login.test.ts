@@ -1,4 +1,4 @@
-// Passwordless sign-in with a 6-digit email code (worker/email-login.ts).
+// Passwordless sign-in with a 6-digit email code (worker/account/email-login.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sha256 } from '../../worker/env.ts';

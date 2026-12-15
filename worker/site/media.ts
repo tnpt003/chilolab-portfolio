@@ -1,4 +1,4 @@
-import type { Env } from './env';
+import type { Env } from '../env';
 
 /**
  * Static assets ignore Range requests, so a video served from them cannot be

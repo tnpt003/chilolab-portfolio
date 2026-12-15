@@ -1,4 +1,4 @@
-// Google sign-in (worker/auth.ts): OpenID Connect code flow with PKCE.
+// Google sign-in (worker/account/auth.ts): OpenID Connect code flow with PKCE.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';

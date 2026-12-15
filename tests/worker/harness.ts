@@ -191,7 +191,7 @@ export function setup(options: { env?: Record<string, unknown> } = {}) {
     throw new Error(`Unexpected outbound fetch in a test: ${url}`);
   };
   globalThis.fetch = fetchStub as typeof fetch;
-  // Workers Cache API (worker/github.ts); always a miss here.
+  // Workers Cache API (worker/services/github.ts); always a miss here.
   (globalThis as Record<string, unknown>).caches = {
     default: { match: async () => undefined, put: async () => {} },
   };

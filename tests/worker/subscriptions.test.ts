@@ -1,4 +1,4 @@
-// "Email me about new versions" (worker/releases.ts): signed-in visitors
+// "Email me about new versions" (worker/community/releases.ts): signed-in visitors
 // subscribe; the token in each email cancels that one subscription.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

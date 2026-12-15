@@ -1,6 +1,6 @@
 // Cloudflare Worker for ChiloLab. Pages are answered from ./dist (including
 // _headers and _redirects); worker/index.ts runs first for every page (language
-// choice, worker/locale.ts) and handles /api/*, /admin, /manage* and /user.
+// choice, worker/site/locale.ts) and handles /api/*, /admin, /manage* and /user.
 // Setup steps: docs/DATABASE.md.
 {
   "name": "chilolab-portfolio",
@@ -18,7 +18,7 @@
     "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash",
     // The Worker answers every page so it can pick the visitor's language
-    // (worker/locale.ts); it also guards /api/*, /media/* (byte ranges), the
+    // (worker/site/locale.ts); it also guards /api/*, /media/* (byte ranges), the
     // CMS at /admin, /admin/manage and the /user redirects. Hashed build
     // files skip it.
     "run_worker_first": ["/*", "!/_astro/*", "!/favicon.svg"],
@@ -32,11 +32,11 @@
     },
   ],
   // Daily upkeep at 19:00 UTC (02:00 Vietnam): cleanup, and on Sundays UTC a
-  // D1 backup to R2 (worker/maintenance.ts).
+  // D1 backup to R2 (worker/site/maintenance.ts).
   "triggers": { "crons": ["0 19 * * *"] },
   // Weekly D1 backups: private bucket, created 2026-11-26 (docs/DATABASE.md).
   "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "chilolab-backups" }],
-  // Workers AI: comment moderation (worker/moderation.ts). Free daily quota.
+  // Workers AI: comment moderation (worker/community/moderation.ts). Free daily quota.
   "ai": { "binding": "AI" },
   // Loose per-user / per-IP write limit for comments and feedback.
   "ratelimits": [

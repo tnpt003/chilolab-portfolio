@@ -1,4 +1,4 @@
-import { baseHeaders, randomToken, type Env } from './env';
+import { baseHeaders, randomToken, type Env } from '../env';
 
 // Screenshots attached to feedback (data roadmap, phase 2). Stored in the
 // private R2 bucket bound as BACKUPS under feedback/ (weekly backup pruning

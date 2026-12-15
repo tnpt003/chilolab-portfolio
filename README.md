@@ -34,11 +34,13 @@ npm run test:browser
 | `/notes`                  | `/en/notes`                  |
 | `/privacy`, `/terms`      | `/en/privacy`, `/en/terms`   |
 
-Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-in pages live under `/user/`; `/admin` (Sveltia CMS) and `/admin/manage` (admin panel) open only for the owner. `public/_redirects` holds the retired routes (`/PageSpeed-Auth-Auditor`, `/chilolab-website`). Visitors arriving from outside are sent to English first (`worker/locale.ts`). Static output is in `dist/`.
+Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-in pages live under `/user/`; `/admin` (Sveltia CMS) and `/admin/manage` (admin panel) open only for the owner. `public/_redirects` holds the retired routes (`/PageSpeed-Auth-Auditor`, `/chilolab-website`). Visitors arriving from outside are sent to English first (`worker/site/locale.ts`). Static output is in `dist/`.
 
 ## Find the code for a page
 
 [src/README.md](src/README.md) maps every URL to its route file (`src/pages/`), its layout (`src/components/<page>/`) and its content files. Components are grouped by page: `home`, `introduce`, `project`, `versions`, `feedback`, `notes`, `legal`, `user`, and `shared` for parts used on several pages.
+
+[worker/README.md](worker/README.md) does the same for the server side: which file answers each `/api/*` and `/admin/*` URL. Worker files are grouped by job: `account` (sign-in), `community` (comments, feedback, emails, crash reports), `admin` (the `/admin/manage` panel), `editing` (on-page editing, CMS, GitHub writes), `site` (language, video, scheduled upkeep) and `services` (Resend, GitHub, Turnstile); `index.ts` and `env.ts` stay at the top.
 
 ## Edit content
 

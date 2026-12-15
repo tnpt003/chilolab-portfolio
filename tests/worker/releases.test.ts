@@ -1,8 +1,11 @@
-// New version emails (worker/releases.ts): at most NOTICE_DAILY a day, never
+// New version emails (worker/community/releases.ts): at most NOTICE_DAILY a day, never
 // twice to the same person, never to blocked accounts.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { deliverNotices, NOTICE_DAILY } from '../../worker/releases.ts';
+import {
+  deliverNotices,
+  NOTICE_DAILY,
+} from '../../worker/community/releases.ts';
 import { setup } from './harness.ts';
 
 type T = ReturnType<typeof setup>;

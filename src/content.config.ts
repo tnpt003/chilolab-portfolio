@@ -609,7 +609,7 @@ const ui = defineCollection({
         deployDone: line,
         deployReload: line,
         deploySlow: line,
-        /** On-page editing (worker/live.ts); {n} changes, {error} code. */
+        /** On-page editing (worker/editing/live.ts); {n} changes, {error} code. */
         live: z.object({
           edit: line,
           stop: line,

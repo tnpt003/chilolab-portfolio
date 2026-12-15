@@ -1,4 +1,4 @@
-import type { Env } from './env';
+import type { Env } from '../env';
 
 // Local development only: with ADMIN_DEV_BYPASS=1 in .dev.vars, /admin/manage
 // opens on localhost without signing in. Never set it in production; on any

@@ -1,4 +1,4 @@
-import { baseHeaders } from './env';
+import { baseHeaders } from '../env';
 
 // Look and building blocks of the owner admin panel (/admin/manage).
 // Deliberately unlike the public site: dark surfaces, an amber accent and a

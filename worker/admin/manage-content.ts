@@ -1,13 +1,13 @@
 import { parseDocument, stringify } from 'yaml';
-import { randomToken, type Env } from './env';
-import { sniff } from './files';
+import { randomToken, type Env } from '../env';
+import { sniff } from '../community/files';
 import {
   discardEdits,
   imageUrl,
   MAX_IMAGE,
   publishEdits,
   relativePath,
-} from './live';
+} from '../editing/live';
 import { button, escape, formStart, table, when } from './manage-ui';
 import {
   commit,
@@ -19,15 +19,15 @@ import {
   toBase64,
   utf8,
   type Addition,
-} from './repo';
+} from '../editing/repo';
 
 // Admin "Nội dung" page (/admin/manage/content), WordPress-style: the owner's
 // pending on-page edits with Publish/Discard, the content blocks of the
 // homepage and About page (add, move, delete; Drupal-style blocks placed
 // after a section), and the picture library (src/assets, upload). Blocks and
 // pictures are files in the repository, written by one commit each through
-// worker/repo.ts; the site shows them after its build (1–3 minutes). The text
-// inside a block is then edited on the page like any other (worker/live.ts).
+// worker/editing/repo.ts; the site shows them after its build (1–3 minutes). The text
+// inside a block is then edited on the page like any other (worker/editing/live.ts).
 // No JavaScript, like the rest of the panel: every write is a POST to
 // /admin/manage handled by contentAction().
 

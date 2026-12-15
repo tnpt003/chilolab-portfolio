@@ -5,7 +5,7 @@
 // language they browse in is kept in a cookie and wins, so choosing Tiếng
 // Việt with the language switch sticks. Search engines and link previews are
 // never redirected, so both languages stay indexed (the pages carry hreflang).
-import type { Env } from './env';
+import type { Env } from '../env';
 
 type Locale = 'vi' | 'en';
 

@@ -1,5 +1,5 @@
-import type { Env } from './env';
-import { mailEnabled } from './mail';
+import type { Env } from '../env';
+import { mailEnabled } from '../services/mail';
 import {
   bulkBar,
   button,
@@ -16,11 +16,11 @@ import {
   when,
   type Row,
 } from './manage-ui';
-import { catalog, NOTICE_DAILY, sentToday } from './releases';
+import { catalog, NOTICE_DAILY, sentToday } from '../community/releases';
 import { getSettings } from './settings';
 
 // Admin pages for the data roadmap's phase 2: release emails and crash
-// reports. Writes go through post() in worker/manage.ts like every other page.
+// reports. Writes go through post() in worker/admin/manage.ts like every other page.
 
 const count = (rows: Row[], key: string, field = 'status') =>
   Number(rows.find((row) => row[field] === key)?.n ?? 0);

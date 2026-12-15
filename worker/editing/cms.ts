@@ -1,7 +1,7 @@
-import { baseHeaders, json, randomToken, redirect, type Env } from './env';
+import { baseHeaders, json, randomToken, redirect, type Env } from '../env';
 import { settleLive } from './live';
 import { SITE_REPO } from './repo';
-import { currentUser } from './session';
+import { currentUser } from '../account/session';
 
 // Sveltia CMS (public/admin) signs in through the owner's site account
 // instead of a GitHub login: /admin opens only for an owner session, and
@@ -130,7 +130,7 @@ export async function cmsDeploy(request: Request, env: Env) {
     commit: { message: string; committer: { date: string } };
   };
   // The live site is built from the newest commit: published on-page edits
-  // are in the pages now, so their overlay rows can go (worker/live.ts).
+  // are in the pages now, so their overlay rows can go (worker/editing/live.ts).
   if (live === commit.sha)
     await settleLive(env).catch((error) => console.error('settle', error));
   return json({

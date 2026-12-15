@@ -1,4 +1,4 @@
-// Daily upkeep (worker/maintenance.ts): cleanup, the weekly R2 backup, and
+// Daily upkeep (worker/site/maintenance.ts): cleanup, the weekly R2 backup, and
 // the owner alerts when something goes wrong.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -8,7 +8,7 @@ import {
   cleanup,
   cleanupPhase2,
   scheduled,
-} from '../../worker/maintenance.ts';
+} from '../../worker/site/maintenance.ts';
 import { sha256 } from '../../worker/env.ts';
 import { bucket, setup } from './harness.ts';
 

@@ -1,7 +1,7 @@
-import type { Env } from './env';
-import { notifyOwner } from './mail';
-import { deliverNotices } from './releases';
-import { OWNER_DAYS } from './session';
+import type { Env } from '../env';
+import { notifyOwner } from '../services/mail';
+import { deliverNotices } from '../community/releases';
+import { OWNER_DAYS } from '../account/session';
 
 // Scheduled upkeep (wrangler.jsonc "triggers"), run once a day:
 // - cleanup(): deletes rows that no longer do anything (expired sessions and
@@ -9,7 +9,7 @@ import { OWNER_DAYS } from './session';
 // - cleanupPhase2(): crash reports after 90 days, and the list of who got a
 //   release email 30 days after that notice finished.
 // - cleanupAuthStats(): hourly sign-in counters after 90 days.
-// - deliverNotices() (worker/releases.ts): the rest of any release email
+// - deliverNotices() (worker/community/releases.ts): the rest of any release email
 //   that did not fit in an earlier day's sending budget.
 // - backup(): once a week, a gzipped JSON copy of the visitor data in the
 //   private R2 bucket bound as BACKUPS. Skipped while that binding is absent.

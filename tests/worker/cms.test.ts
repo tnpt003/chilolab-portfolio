@@ -1,4 +1,4 @@
-// Sveltia CMS sign-in (worker/cms.ts): the CMS_GITHUB_TOKEN secret reaches
+// Sveltia CMS sign-in (worker/editing/cms.ts): the CMS_GITHUB_TOKEN secret reaches
 // only an owner session on this origin; every other caller gets no token.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

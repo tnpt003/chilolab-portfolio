@@ -1,8 +1,8 @@
-import { asLocale, json, readJson, text, underLimit, type Env } from './env';
-import { notifyHeld } from './mail';
+import { asLocale, json, readJson, text, underLimit, type Env } from '../env';
+import { notifyHeld } from '../services/mail';
 import { moderate } from './moderation';
-import { currentUser } from './session';
-import { COMMENT_MAX, getSettings, type Settings } from './settings';
+import { currentUser } from '../account/session';
+import { COMMENT_MAX, getSettings, type Settings } from '../admin/settings';
 
 // Threaded comments, one reply level (like YouTube). A project page shows the
 // comments of every version plus its own; a version page shows only its own.

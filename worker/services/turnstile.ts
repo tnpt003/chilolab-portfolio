@@ -1,4 +1,4 @@
-import type { Env } from './env';
+import type { Env } from '../env';
 
 /** Verifies a Cloudflare Turnstile token (anti-spam) server-side. */
 export async function human(request: Request, env: Env, token: unknown) {

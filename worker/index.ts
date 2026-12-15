@@ -1,15 +1,15 @@
-import { devIdentity } from './access';
-import { auth } from './auth';
-import { cmsAuth, cmsDeploy, cmsPage, cmsToken } from './cms';
-import { comments } from './comments';
-import { addCrashReport } from './crashes';
+import { devIdentity } from './admin/access';
+import { auth } from './account/auth';
+import { cmsAuth, cmsDeploy, cmsPage, cmsToken } from './editing/cms';
+import { comments } from './community/comments';
+import { addCrashReport } from './community/crashes';
 import {
   deleteUpload,
   MAX_FILE,
   readUpload,
   storeUpload,
   type Upload,
-} from './files';
+} from './community/files';
 import {
   asLocale,
   baseHeaders,
@@ -22,17 +22,17 @@ import {
   underLimit,
   type Env,
 } from './env';
-import { downloadStats } from './github';
-import { notifyFeedback } from './mail';
-import { manage } from './manage';
-import { scheduled } from './maintenance';
-import { page } from './locale';
-import { media } from './media';
-import { subscriptions } from './releases';
-import { live, withLive } from './live';
-import { human } from './turnstile';
-import { currentUser } from './session';
-import { getSettings } from './settings';
+import { downloadStats } from './services/github';
+import { notifyFeedback } from './services/mail';
+import { manage } from './admin/manage';
+import { scheduled } from './site/maintenance';
+import { page } from './site/locale';
+import { media } from './site/media';
+import { subscriptions } from './community/releases';
+import { live, withLive } from './editing/live';
+import { human } from './services/turnstile';
+import { currentUser } from './account/session';
+import { getSettings } from './admin/settings';
 
 type Allowlist = {
   projects: string[];
@@ -218,7 +218,7 @@ export default {
       );
     }
 
-    // Sveltia CMS: opens only for the owner session (worker/cms.ts).
+    // Sveltia CMS: opens only for the owner session (worker/editing/cms.ts).
     if (
       path === '/admin' ||
       path === '/admin/index.html' ||
@@ -284,10 +284,10 @@ export default {
     }
     if (path.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     // Pages carry the owner's on-page edits until they are published and
-    // built (worker/live.ts).
+    // built (worker/editing/live.ts).
     return withLive(request, env, (request) => page(request, env));
   },
-  // Daily upkeep: cleanup, plus a weekly backup (worker/maintenance.ts).
+  // Daily upkeep: cleanup, plus a weekly backup (worker/site/maintenance.ts).
   scheduled(controller, env, ctx) {
     ctx.waitUntil(
       scheduled(controller, env).catch((error) =>

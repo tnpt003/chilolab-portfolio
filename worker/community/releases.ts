@@ -6,9 +6,9 @@ import {
   underLimit,
   type Env,
   type Locale,
-} from './env';
-import { mailEnabled, sendBatch, type Mail } from './mail';
-import { currentUser } from './session';
+} from '../env';
+import { mailEnabled, sendBatch, type Mail } from '../services/mail';
+import { currentUser } from '../account/session';
 
 // "Email me about new versions" (data roadmap, phase 2).
 // - Signed-in visitors pick projects on their account page (/api/subscriptions).

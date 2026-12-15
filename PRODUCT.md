@@ -32,7 +32,7 @@ What a neighbouring IT portfolio cannot truthfully copy (owner's answer, 2026-11
 
 ## Operating Context
 
-Visitors arrive from links (CV, GitHub, social previews) and from Desktop Pet itself, whose EULA links to /privacy. The site is bilingual: Vietnamese lives at `/`, English at `/en/`, and visitors arriving from outside are sent to English unless they chose Vietnamese before (worker/locale.ts, owner's choice 2026-12-02; bots are never redirected). Signing in (Google or a 6-digit email code) is needed only to comment and to subscribe to new-version emails; feedback and bug reports need no account (Turnstile instead). The owner moderates from `/admin/manage`.
+Visitors arrive from links (CV, GitHub, social previews) and from Desktop Pet itself, whose EULA links to /privacy. The site is bilingual: Vietnamese lives at `/`, English at `/en/`, and visitors arriving from outside are sent to English unless they chose Vietnamese before (worker/site/locale.ts, owner's choice 2026-12-02; bots are never redirected). Signing in (Google or a 6-digit email code) is needed only to comment and to subscribe to new-version emails; feedback and bug reports need no account (Turnstile instead). The owner moderates from `/admin/manage`.
 
 ## Evidence on Hand
 

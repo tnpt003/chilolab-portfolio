@@ -1,4 +1,4 @@
-// On-page editing (worker/live.ts): owner-only saves that show at once, and
+// On-page editing (worker/editing/live.ts): owner-only saves that show at once, and
 // one GitHub commit that writes them into the content files.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -7,7 +7,7 @@ import {
   parseKey,
   relativePath,
   setField,
-} from '../../worker/live.ts';
+} from '../../worker/editing/live.ts';
 import { bucket, setup } from './harness.ts';
 
 const UI = 'src/content/ui/vi.yml';
@@ -29,7 +29,7 @@ test('keys: content files and prose fields only', () => {
     parseKey('src/content/versions/en/pet-desktop/1.5.2.md#summary', 'text'),
   );
   for (const key of [
-    'worker/live.ts#x',
+    'worker/editing/live.ts#x',
     'src/content/ui/fr.yml#site.title',
     'src/content/projects/vi/../../x.md#title',
     `${UI}`,

@@ -1,8 +1,8 @@
-import { deleteUserComments } from './comments';
+import { deleteUserComments } from '../community/comments';
 import { emailLogin } from './email-login';
-import { mailEnabled } from './mail';
+import { mailEnabled } from '../services/mail';
 import { alertOwnerSignIn, countAuth } from './security';
-import { getSettings } from './settings';
+import { getSettings } from '../admin/settings';
 import {
   json,
   randomToken,
@@ -11,7 +11,7 @@ import {
   safeReturn,
   text,
   type Env,
-} from './env';
+} from '../env';
 import {
   ADMIN_HINT,
   cookie,

@@ -1,4 +1,4 @@
-// Comments (worker/comments.ts): sign-in required, held comments stay
+// Comments (worker/community/comments.ts): sign-in required, held comments stay
 // hidden from others, and only the author or the owner can remove one.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';

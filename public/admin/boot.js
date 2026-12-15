@@ -1,5 +1,5 @@
 // Signs Sveltia CMS in with the owner's site session, so /admin needs no
-// "Sign In with GitHub" click: /api/cms/token (worker/cms.ts) returns the
+// "Sign In with GitHub" click: /api/cms/token (worker/editing/cms.ts) returns the
 // CMS_GITHUB_TOKEN secret to an owner session only, and Sveltia picks up the
 // account cached under "sveltia-cms.user" when it starts. If the request
 // fails, the CMS still loads and the sign-in button (popup) remains.

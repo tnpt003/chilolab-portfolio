@@ -1,4 +1,4 @@
-// Owner actions in /admin/manage (worker/manage.ts): same-origin only, a
+// Owner actions in /admin/manage (worker/admin/manage.ts): same-origin only, a
 // confirmation step for destructive ones, and owner accounts out of reach.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
