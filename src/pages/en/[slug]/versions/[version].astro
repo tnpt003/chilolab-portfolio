@@ -1,7 +1,7 @@
 ---
 import { listApps } from '../../../../lib/content';
 import { listVersions } from '../../../../lib/versions';
-import VersionPage from '../../../../components/VersionPage.astro';
+import VersionPage from '../../../../components/versions/VersionPage.astro';
 export async function getStaticPaths() {
   const paths = await Promise.all(
     (await listApps('en')).map(async (project) =>

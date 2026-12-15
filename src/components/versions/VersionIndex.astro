@@ -1,10 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import SlimeHost from './SlimeHost.astro';
+import Base from '../../layouts/Base.astro';
+import SlimeHost from '../shared/SlimeHost.astro';
 import VersionList from './VersionList.astro';
-import { getUi, projectPath } from '../lib/content';
-import { listVersions } from '../lib/versions';
+import { getUi, projectPath } from '../../lib/content';
+import { listVersions } from '../../lib/versions';
 interface Props {
   project: CollectionEntry<'projects'>;
 }

@@ -1,5 +1,5 @@
 ---
-import ProjectPage from '../../components/ProjectPage.astro';
+import ProjectPage from '../../components/project/ProjectPage.astro';
 import { listApps } from '../../lib/content';
 export async function getStaticPaths() {
   return (await listApps('en')).map((project) => ({

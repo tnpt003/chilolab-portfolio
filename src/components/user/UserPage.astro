@@ -1,9 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import Logo from './Logo.astro';
-import { getUi, listProjects, pathFor, type Locale } from '../lib/content';
-import { privacyPath, termsPath, userPath } from '../lib/community';
-import { listVersions } from '../lib/versions';
+import Base from '../../layouts/Base.astro';
+import Logo from '../shared/Logo.astro';
+import { getUi, listProjects, pathFor, type Locale } from '../../lib/content';
+import { privacyPath, termsPath, userPath } from '../../lib/community';
+import { listVersions } from '../../lib/versions';
 interface Props {
   locale: Locale;
   mode: 'login' | 'account' | 'unsubscribe';

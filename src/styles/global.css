@@ -2448,7 +2448,7 @@ a:has(> .icon),
   }
 }
 
-/* Gallery picture viewer (src/components/Gallery.astro). */
+/* Gallery picture viewer (src/components/project/Gallery.astro). */
 .lightbox {
   width: min(96vw, 100rem);
   max-width: none;

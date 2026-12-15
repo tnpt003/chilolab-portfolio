@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { IconName } from '../components/Icon.astro';
+import type { IconName } from '../components/shared/Icon.astro';
 
 // Owner constants that are not page copy. The About-page text itself lives in
 // src/content/profile/<locale>.yml (edited in the CMS) and is loaded by

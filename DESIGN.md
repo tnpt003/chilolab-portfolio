@@ -193,7 +193,7 @@ The About me page (`/introduce`, `/en/introduce`; copy in `src/content/profile/<
 
 Project pages keep the shared navigation and offer the download panel, the media in a window (Desktop Pet shows its silent 32-second introduction video with controls, no autoplay, the screenshot as poster), and a readable article. Version pages use a readable article layout: each product has a version index, an explicit status label and a detail article; preview notices stay visible and history follows the editorial order field. Lists use separators, not repeated cards.
 
-**The Summary First Rule** (2026-12-09, from visitor feedback that pages showed everything at once). Each screen shows the summary; detail opens on request. Version notes keep their first section and their highlights open and fold every later `##` topic into a `<details>` row (`src/components/VersionTopics.astro`; notes with two sections or fewer stay whole). The project page lists versions one line each (`VersionList` `compact`); long skill groups on About me show four items and fold the rest; the privacy page opens with an "On this page" jump list. Use native `<details>`, never script, so it works without JavaScript and find-in-page still reaches folded text.
+**The Summary First Rule** (2026-12-09, from visitor feedback that pages showed everything at once). Each screen shows the summary; detail opens on request. Version notes keep their first section and their highlights open and fold every later `##` topic into a `<details>` row (`src/components/versions/VersionTopics.astro`; notes with two sections or fewer stay whole). The project page lists versions one line each (`VersionList` `compact`); long skill groups on About me show four items and fold the rest; the privacy page opens with an "On this page" jump list. Use native `<details>`, never script, so it works without JavaScript and find-in-page still reaches folded text.
 
 Below 720px every row and hero collapses to one column with media above text, facts stack, definition lists drop to one column, and the taskbar keeps one row and scrolls sideways.
 
@@ -216,7 +216,7 @@ Mostly flat, tonal layering (paper, desk, window). Shadows are structural and ap
 
 Windows have gently rounded corners (12px) and a 1.5px ink outline. Buttons and the language switch use 0.5rem; badges and labels 0.4rem. The contact panel is the one large-radius shape (28px). The portrait is the one round photo (owner’s choice, 2026-11-25): a circle with a 12px ink ring, the triangular cat ears behind it, and the caption below in muted text. Both carry the ears, which rise once on load and twitch on hover. No pills, and no other geometric masks around photos.
 
-The brand mark is a desktop window with cat ears and two eyes, drawn in `src/components/Logo.astro` and mirrored in `public/favicon.svg`; keep both in sync. Its eyes carry `class="eye"` and blink every few seconds.
+The brand mark is a desktop window with cat ears and two eyes, drawn in `src/components/shared/Logo.astro` and mirrored in `public/favicon.svg`; keep both in sync. Its eyes carry `class="eye"` and blink every few seconds.
 
 ## Components
 
@@ -232,11 +232,11 @@ Clear and firm.
 
 ### App window (signature)
 
-`src/components/WindowBar.astro` inside a `.window`: an ink title bar (2.4rem) with the mark in mint, the app name, a muted version, and minimise/maximise/close glyphs drawn on the right as on Windows, never macOS dots. The bar is aria-hidden; the content inside carries the meaning. Product windows tint their body mint (Desktop Pet) or lavender (Auditor) behind uncropped screenshots; captions sit outside, below the window.
+`src/components/shared/WindowBar.astro` inside a `.window`: an ink title bar (2.4rem) with the mark in mint, the app name, a muted version, and minimise/maximise/close glyphs drawn on the right as on Windows, never macOS dots. The bar is aria-hidden; the content inside carries the meaning. Product windows tint their body mint (Desktop Pet) or lavender (Auditor) behind uncropped screenshots; captions sit outside, below the window.
 
 ### Taskbar (signature)
 
-A full-width ink bar closing the home desk, items centred as on Windows 11: the mark as a start button, then one link per project with its icon and name, each with a small mint "open app" bar beneath. The ChiloLab cat (`src/components/WalkingCat.astro`, inline SVG) walks in once along its top edge, stops, says hello in a speech bubble, then blinks and sways its tail; decorative, CSS-only, still under reduced motion.
+A full-width ink bar closing the home desk, items centred as on Windows 11: the mark as a start button, then one link per project with its icon and name, each with a small mint "open app" bar beneath. The ChiloLab cat (`src/components/home/WalkingCat.astro`, inline SVG) walks in once along its top edge, stops, says hello in a speech bubble, then blinks and sways its tail; decorative, CSS-only, still under reduced motion.
 
 ### Download panel
 
@@ -256,7 +256,7 @@ Header: the mark and "ChiloLab" on the left; Projects, About me and the language
 
 ### Icons
 
-Inline stroke SVGs in `src/components/Icon.astro` (24px grid, 1.8 stroke, currentColor, aria-hidden). No icon library. Icons sit beside text, never replace it, and appear only in the taskbar, the primary download button and the comment and account UI.
+Inline stroke SVGs in `src/components/shared/Icon.astro` (24px grid, 1.8 stroke, currentColor, aria-hidden). No icon library. Icons sit beside text, never replace it, and appear only in the taskbar, the primary download button and the comment and account UI.
 
 ### Download counts
 

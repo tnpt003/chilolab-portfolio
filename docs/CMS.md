@@ -100,7 +100,7 @@ Lưu ý:
 
 Thêm, đổi vị trí, xóa khối và tải ảnh lên đều là **một commit** lên `main` (qua `CMS_GITHUB_TOKEN`, `worker/repo.ts`), nên cần một lần build (1–3 phút) mới thấy trên site. Khi khối đã lên, chữ trong khối (tiêu đề, đoạn văn, nút, thẻ) và ảnh của nó sửa trực tiếp trên trang như mọi chỗ khác; nút ✎ Sửa của khối mở đúng dòng của nó ở trang Nội dung. Link trong nút và thẻ phải bắt đầu bằng `/`, `https://` hoặc `mailto:`; bản tiếng Anh nên trỏ tới `/en/...`.
 
-File khối nằm ở `src/content/blocks/<vi|en>/<id>.yml` (schema `blocks` trong `src/content.config.ts`, hiển thị bằng `src/components/Block.astro`). Build báo lỗi nếu một khối thiếu một ngôn ngữ, hoặc hai bản khác nhau ở vị trí, loại, ảnh hay số nút/thẻ.
+File khối nằm ở `src/content/blocks/<vi|en>/<id>.yml` (schema `blocks` trong `src/content.config.ts`, hiển thị bằng `src/components/shared/Block.astro`). Build báo lỗi nếu một khối thiếu một ngôn ngữ, hoặc hai bản khác nhau ở vị trí, loại, ảnh hay số nút/thẻ.
 
 ## Dùng CMS online bằng tài khoản owner (Gmail)
 

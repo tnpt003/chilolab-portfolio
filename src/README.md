@@ -1,0 +1,44 @@
+# Bản đồ code: trang nào nằm ở đâu
+
+Mỗi trang trên chilolab.com gồm ba phần, nằm ở ba thư mục khác nhau:
+
+1. **Đường dẫn (route)**, trong `pages/`: tên file và thư mục trùng với URL. Các file này chỉ có vài dòng, nạp dữ liệu rồi gọi phần giao diện.
+2. **Giao diện (HTML/CSS của trang)**, trong `components/<tên trang>/`. Muốn sửa bố cục một trang thì mở thư mục này.
+3. **Nội dung (chữ, ảnh)**, trong `content/` và `assets/`. Muốn sửa câu chữ thì sửa ở đây, không sửa trong giao diện.
+
+Bản tiếng Anh dùng chung giao diện với bản tiếng Việt: `pages/en/...` chỉ là bản sao của route, còn chữ lấy từ file `en` trong `content/`.
+
+## Tra theo URL
+
+| URL (tiếng Việt / tiếng Anh)                                               | Route trong `pages/`                                             | Giao diện trong `components/` | Nội dung                                                                                          |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- |
+| `/` , `/en/` (trang chủ)                                                   | `index.astro`                                                    | `home/Home.astro`             | `content/ui/` (mục home), `content/projects/`, `content/profile/`, `content/blocks/`              |
+| `/introduce` (Giới thiệu bản thân)                                         | `introduce.astro`                                                | `introduce/AboutPage.astro`   | `content/profile/<vi\|en>.yml`, `content/blocks/`                                                 |
+| `/about` (Về website này)                                                  | `about.astro`                                                    | `project/ProjectPage.astro`   | `content/projects/<vi\|en>/chilolab-website.md`                                                   |
+| `/pet-desktop`, `/pagespeed-auth-auditor` (trang sản phẩm)                 | `[slug].astro`                                                   | `project/ProjectPage.astro`   | `content/projects/<vi\|en>/<slug>.md`, ảnh trong `assets/pet-gallery/`, `assets/auditor-gallery/` |
+| `/<sản phẩm>/versions` và `/<sản phẩm>/versions/<phiên bản>`               | `[slug]/versions/index.astro`, `[slug]/versions/[version].astro` | `versions/`                   | `content/versions/<vi\|en>/<sản phẩm>/<phiên bản>.md`                                             |
+| `/<sản phẩm>/feedback` (góp ý)                                             | `[slug]/feedback.astro`                                          | `feedback/FeedbackPage.astro` | `content/ui/`                                                                                     |
+| `/notes`, `/notes/<bài>` (ghi chú)                                         | `notes/index.astro`, `notes/[note].astro`                        | `notes/`                      | `content/notes/<vi\|en>/<bài>.md`                                                                 |
+| `/privacy`, `/terms`                                                       | `privacy.astro`, `terms.astro`                                   | `legal/`                      | `content/privacy/<vi\|en>/`, `content/terms/<vi\|en>/`                                            |
+| `/user/login`, `/user/account`, `/user/unsubscribe` (đăng nhập, tài khoản) | `user/`                                                          | `user/UserPage.astro`         | `content/ui/`                                                                                     |
+| `/admin`, `/admin/manage/...` (trang quản trị của chủ web)                 | không có trong `src/`                                            | không có trong `src/`         | `/admin` là `public/admin/`; `/admin/manage` do Worker tạo: `worker/manage*.ts`                   |
+
+`[slug]` và `[version]` trong tên file nghĩa là "một phần của URL thay đổi theo từng sản phẩm hay phiên bản".
+
+## Các thư mục khác trong `src/`
+
+| Thư mục              | Chứa gì                                                                                                                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/shared/` | Phần giao diện dùng ở nhiều trang: logo, icon, khung cửa sổ (`WindowBar`), bình luận (`Comments`), số lượt tải, nhân vật slime (`SlimeHost`), khối nội dung (`Block`), hình minh họa sản phẩm. |
+| `layouts/Base.astro` | Khung chung của mọi trang: thẻ `<head>`, menu trên cùng, chân trang.                                                                                                                           |
+| `styles/`            | CSS: `tokens.css` (màu, cỡ chữ, khoảng cách), `global.css` (toàn bộ kiểu dáng).                                                                                                                |
+| `lib/`               | Code TypeScript đọc nội dung và tạo đường dẫn (`content.ts`, `versions.ts`, `notes.ts`...). Không có HTML.                                                                                     |
+| `content/`           | Toàn bộ chữ của web, mỗi ngôn ngữ một file. Chữ giao diện (menu, nút, chân trang) nằm trong `content/ui/<vi\|en>.yml`.                                                                         |
+| `assets/`            | Ảnh chụp màn hình, chứng chỉ, ảnh bài phiên bản.                                                                                                                                               |
+| `content.config.ts`  | Quy định mỗi loại nội dung có những trường nào.                                                                                                                                                |
+
+## Ngoài `src/`
+
+- `worker/`: phần chạy trên máy chủ Cloudflare (đăng nhập, bình luận, góp ý, đếm lượt tải, trang quản trị). Xem `docs/DATABASE.md`.
+- `public/`: file đưa lên nguyên trạng (favicon, video, trình soạn thảo `/admin`).
+- `docs/`: hướng dẫn. Muốn sửa chữ trên web thì đọc `docs/EDITING.md` trước.

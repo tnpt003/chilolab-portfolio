@@ -1,6 +1,6 @@
 ---
 import { listApps } from '../../../lib/content';
-import VersionIndex from '../../../components/VersionIndex.astro';
+import VersionIndex from '../../../components/versions/VersionIndex.astro';
 export async function getStaticPaths() {
   return (await listApps('vi')).map((project) => ({
     params: { slug: project.data.slug },

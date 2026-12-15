@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import Block from './Block.astro';
-import Logo from './Logo.astro';
-import WindowBar from './WindowBar.astro';
-import SlimeHost from './SlimeHost.astro';
-import petOnDesktop from '../assets/pet-on-desktop.png';
+import Base from '../../layouts/Base.astro';
+import Block from '../shared/Block.astro';
+import Logo from '../shared/Logo.astro';
+import WindowBar from '../shared/WindowBar.astro';
+import SlimeHost from '../shared/SlimeHost.astro';
+import petOnDesktop from '../../assets/pet-on-desktop.png';
 import {
   getProfile,
   getUi,
@@ -14,16 +14,16 @@ import {
   projectPath,
   pathFor,
   type Locale,
-} from '../lib/content';
-import { listVersions, versionPath } from '../lib/versions';
-import { editProfile, field, imageField, profileFile } from '../lib/edit';
+} from '../../lib/content';
+import { listVersions, versionPath } from '../../lib/versions';
+import { editProfile, field, imageField, profileFile } from '../../lib/edit';
 import {
   athenaUrl,
   email,
   linkedinUrl,
   toeicImage,
   type JourneyEntry,
-} from '../lib/profile';
+} from '../../lib/profile';
 interface Props {
   locale: Locale;
 }

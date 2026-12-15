@@ -87,7 +87,7 @@ export function alwaysLatest(url: string) {
 
 // Sections shown under "What's new" on the project page, in order of
 // preference: the highlights, or the fixes for a fix-only release. The
-// version page keeps the same section open (src/components/VersionTopics.astro).
+// version page keeps the same section open (src/components/versions/VersionTopics.astro).
 export const highlightHeadings = [
   ['Highlights', 'Điểm mới nổi bật'],
   ['Fixes', 'Sửa lỗi'],

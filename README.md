@@ -36,6 +36,10 @@ npm run test:browser
 
 Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-in pages live under `/user/`; `/admin` (Sveltia CMS) and `/admin/manage` (admin panel) open only for the owner. `public/_redirects` holds the retired routes (`/PageSpeed-Auth-Auditor`, `/chilolab-website`). Visitors arriving from outside are sent to English first (`worker/locale.ts`). Static output is in `dist/`.
 
+## Find the code for a page
+
+[src/README.md](src/README.md) maps every URL to its route file (`src/pages/`), its layout (`src/components/<page>/`) and its content files. Components are grouped by page: `home`, `introduce`, `project`, `versions`, `feedback`, `notes`, `legal`, `user`, and `shared` for parts used on several pages.
+
 ## Edit content
 
 - On the live site: the owner edits text and pictures in place, or uses `/admin` and `/admin/manage/content`. See [docs/CMS.md](docs/CMS.md).
@@ -43,7 +47,7 @@ Each project also has `/versions`, `/versions/<version>` and `/feedback`. Sign-i
 - `src/content.config.ts`: validated schema; keep `public/admin/config.yml` in step with it.
 - `src/lib/content.ts`: content loading and path helpers.
 - `src/styles/tokens.css`, `src/styles/global.css`: visual tokens and styles.
-- `src/components`: shared page components.
+- `src/components/<page>/`: page layouts, one folder per page; `src/components/shared/`: parts used on several pages.
 
 ## Project guidance
 

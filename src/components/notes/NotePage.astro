@@ -1,10 +1,10 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import SlimeHost from './SlimeHost.astro';
-import { getUi } from '../lib/content';
-import { notePath } from '../lib/notes';
-import { editNote, field } from '../lib/edit';
+import Base from '../../layouts/Base.astro';
+import SlimeHost from '../shared/SlimeHost.astro';
+import { getUi } from '../../lib/content';
+import { notePath } from '../../lib/notes';
+import { editNote, field } from '../../lib/edit';
 interface Props {
   entry: CollectionEntry<'notes'>;
 }

@@ -1,9 +1,9 @@
 ---
 import { render } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import SlimeHost from './SlimeHost.astro';
-import { getPrivacy, getUi, type Locale } from '../lib/content';
-import { editPrivacy } from '../lib/edit';
+import Base from '../../layouts/Base.astro';
+import SlimeHost from '../shared/SlimeHost.astro';
+import { getPrivacy, getUi, type Locale } from '../../lib/content';
+import { editPrivacy } from '../../lib/edit';
 interface Props {
   locale: Locale;
 }

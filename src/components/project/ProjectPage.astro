@@ -1,14 +1,14 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import ProjectVisual from './ProjectVisual.astro';
-import Icon from './Icon.astro';
-import WindowBar from './WindowBar.astro';
-import SlimeHost from './SlimeHost.astro';
+import Base from '../../layouts/Base.astro';
+import ProjectVisual from '../shared/ProjectVisual.astro';
+import Icon from '../shared/Icon.astro';
+import WindowBar from '../shared/WindowBar.astro';
+import SlimeHost from '../shared/SlimeHost.astro';
 import Gallery from './Gallery.astro';
 import InstallSteps from './InstallSteps.astro';
-import { getUi, pathFor } from '../lib/content';
+import { getUi, pathFor } from '../../lib/content';
 import { Image } from 'astro:assets';
 import {
   alwaysLatest,
@@ -16,13 +16,13 @@ import {
   listVersions,
   versionHighlights,
   versionPath,
-} from '../lib/versions';
-import VersionList from './VersionList.astro';
-import Comments from './Comments.astro';
-import { feedbackPath, userPath } from '../lib/community';
-import DownloadCounter from './DownloadCounter.astro';
-import DownloadStat from './DownloadStat.astro';
-import { editProject, editVersion, field } from '../lib/edit';
+} from '../../lib/versions';
+import VersionList from '../versions/VersionList.astro';
+import Comments from '../shared/Comments.astro';
+import { feedbackPath, userPath } from '../../lib/community';
+import DownloadCounter from '../shared/DownloadCounter.astro';
+import DownloadStat from '../shared/DownloadStat.astro';
+import { editProject, editVersion, field } from '../../lib/edit';
 interface Props {
   project: CollectionEntry<'projects'>;
 }
