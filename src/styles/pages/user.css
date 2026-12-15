@@ -1,0 +1,219 @@
+/* Sign-in, account and unsubscribe pages (components/user). */
+
+.user-page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.user-card {
+  padding: 1.6rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.user-card + .user-card {
+  margin-top: 1.5rem;
+}
+
+.user-card .lead {
+  margin: 0;
+}
+
+.user-card .community-form {
+  margin-top: 0;
+  width: 100%;
+}
+
+.google-button {
+  gap: 0.7rem;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--muted);
+}
+
+.google-button:hover {
+  background: var(--paper);
+}
+
+.google-button[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.danger-zone h2,
+#updates-heading {
+  font-size: 1.3rem;
+}
+
+.update-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.update-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-list input {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  accent-color: var(--ink-deep);
+}
+
+.update-list:disabled label {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.danger-button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  background: #a3261b;
+}
+
+.danger-button:hover {
+  background: #7e1d14;
+}
+
+/* Sign-in card */
+.login-card {
+  max-width: 420px;
+  margin: 1rem auto 0;
+  padding: 2.5rem 2rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: white;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+
+.login-card h1 {
+  font-size: 1.7rem;
+  margin: 0.4rem 0 0;
+}
+
+.login-mark {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.login-intro {
+  color: var(--muted);
+  max-width: 32ch;
+}
+
+.login-card .google-button {
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.login-card .form-status {
+  width: 100%;
+  text-align: left;
+}
+
+.login-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.login-legal {
+  width: 100%;
+  margin-top: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Email sign-in */
+.login-email {
+  width: 100%;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.login-email[hidden],
+.login-form[hidden] {
+  display: none;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.login-form {
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.login-form label {
+  font-weight: 500;
+}
+
+.login-form input {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: white;
+  border: 1px solid var(--muted);
+  border-radius: 0.6rem;
+}
+
+.login-form input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.login-form #login-code {
+  font-size: 1.4rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.login-form .button {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  margin-top: 0.3rem;
+}
+
+.login-form .turnstile:empty {
+  display: none;
+}
+
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,354 @@
+/* Comments and the shared form styles (Comments.astro). */
+
+.community-form {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.8rem;
+  max-width: 34rem;
+}
+
+.community-form[hidden] {
+  display: none;
+}
+
+.community-form label {
+  margin-top: 0.8rem;
+  font-weight: 500;
+}
+
+.community-form input,
+.community-form select,
+.community-form textarea {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: white;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+}
+
+.community-form textarea {
+  resize: vertical;
+}
+
+.community-form input:focus-visible,
+.community-form select:focus-visible,
+.community-form textarea:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.community-form .field-hint {
+  margin-top: 0;
+  font-size: 0.85rem;
+}
+
+.community-form .turnstile {
+  margin-top: 1rem;
+}
+
+.community-form .turnstile:empty {
+  display: none;
+}
+
+.community-form .button {
+  justify-self: start;
+  margin-top: 1rem;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+
+.community-form .button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.form-status {
+  margin-top: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: var(--mint);
+  border-radius: 0.5rem;
+}
+
+.field-hint,
+.comments-intro {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+  max-width: 62ch;
+}
+
+.form-status:empty,
+.comments-state:empty {
+  display: none;
+}
+
+.text-button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.1rem;
+  min-height: 36px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.text-button:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.text-button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Comments */
+.comments {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.comments-main {
+  max-width: 760px;
+}
+
+/* The thread keeps a readable width; the private feedback box takes the
+   right-hand column on wide screens and follows the thread below that. */
+.comments-aside {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--window);
+  border: 1.5px solid var(--line);
+  border-left: 6px solid var(--mint);
+  border-radius: 12px;
+  max-width: 760px;
+}
+
+.comments-aside h3 {
+  font-size: 1.25rem;
+}
+
+.comments-aside p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.comments-aside ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.comments-aside a {
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 960px) {
+  .comments {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(15rem, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .comments-aside {
+    position: sticky;
+    top: 1.5rem;
+    margin-top: 0;
+  }
+}
+
+.comments-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.comments-head h2 {
+  font-size: 1.8rem;
+}
+
+.comments-head h2:focus {
+  outline: none;
+}
+
+.comments-count {
+  color: var(--muted);
+}
+
+.comments [data-composer] {
+  margin-top: 1.5rem;
+}
+
+.comment-as {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.comment-form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.comment-form textarea {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: white;
+  border: 1px solid var(--muted);
+  border-radius: 0.6rem;
+  resize: vertical;
+}
+
+.comment-form textarea:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.comment-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.comment-form .button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  min-height: 42px;
+  padding: 0.55rem 1.2rem;
+}
+
+.comments-state {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.comment-list,
+.comment-replies {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comment-list {
+  margin-top: 1.5rem;
+}
+
+.comment-list > li {
+  padding-block: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.comment-replies {
+  margin: 0.8rem 0 0 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
+.comment-replies > li + li {
+  margin-top: 0.9rem;
+}
+
+.comment-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.comment-meta strong {
+  color: var(--ink);
+}
+
+.comment-tag {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.comment-tag.is-project {
+  background: var(--mint);
+}
+
+.comment-body {
+  margin-top: 0.35rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.comment-placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.comment-held {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #7a3b12;
+}
+
+.is-held > article {
+  padding: 0.6rem 0.8rem;
+  background: #fff4e8;
+  border-radius: 0.5rem;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.replies-toggle {
+  margin: 0.4rem 0 0 2.25rem;
+  font-size: 0.9rem;
+}
+
+.reply-form {
+  margin-left: 2.25rem;
+}
+
+.comment-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.comment-pages[hidden] {
+  display: none;
+}
+
+/* Owner badge on comments */
+.comment-badge {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--ink);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}

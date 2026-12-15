@@ -1,0 +1,177 @@
+/* Owner-only tools: the owner bar, edit buttons, on-page editing. */
+
+/* Owner bar: only the signed-in owner sees it. It borrows the admin panel's
+   amber so the owner always knows which view and which role they are in. */
+.owner-bar {
+  background: #f5b545;
+  color: #1b1400;
+  font-size: 0.85rem;
+}
+
+.owner-bar[hidden] {
+  display: none;
+}
+
+.owner-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  padding-block: 0.4rem;
+}
+
+.owner-bar strong {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.owner-bar a {
+  color: #1b1400;
+  font-weight: 600;
+}
+
+.owner-bar-note {
+  margin-right: auto;
+}
+
+.owner-bar-deploy:empty {
+  display: none;
+}
+
+.owner-bar-reload {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid #1b1400;
+  border-radius: 6px;
+  background: transparent;
+  color: #1b1400;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.owner-bar-reload[hidden] {
+  display: none;
+}
+
+.owner-bar-live-status:empty {
+  display: none;
+}
+
+.owner-bar-reload[aria-pressed='true'] {
+  background: #1b1400;
+  color: #f5b545;
+}
+
+.owner-bar-reload:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.owner-bar-reload:focus-visible,
+.owner-bar a:focus-visible {
+  outline: 3px solid #184b58;
+  outline-offset: 2px;
+}
+
+/* Edit buttons: the owner bar script adds one to every [data-edit] block,
+   linking to that block's CMS entry. Same amber as the owner bar, so they
+   read as owner tools, not page content. */
+.has-edit {
+  position: relative;
+}
+
+.has-edit:hover,
+.has-edit:focus-within {
+  outline: 2px dashed #f5b545;
+  outline-offset: 4px;
+}
+
+.edit-pin {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 20;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  background: #f5b545;
+  color: #1b1400;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+
+/* The header's button sits under its bottom edge, clear of the menu. */
+.header > .edit-pin {
+  top: auto;
+  right: auto;
+  bottom: -0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.edit-pin:hover {
+  background: #ffd27a;
+}
+
+.edit-pin:focus-visible {
+  outline: 3px solid #184b58;
+  outline-offset: 2px;
+}
+
+/* On-page editing (Base.astro, worker/editing/live.ts): while the owner has it on,
+   every editable text gets a dotted amber outline and every editable picture
+   a "replace" button. Visitors never get the class. */
+.live-editing [data-cms] {
+  outline: 2px dotted #f5b545;
+  outline-offset: 2px;
+  cursor: text;
+}
+
+.live-editing [data-cms]:focus {
+  outline: 3px solid #184b58;
+  background: #fff7e6;
+  color: #1b1400;
+}
+
+.live-editing [data-cms].live-saving {
+  opacity: 0.6;
+}
+
+.live-editing [data-cms].live-failed {
+  outline: 3px solid #b42318;
+}
+
+.live-image-host {
+  position: relative;
+}
+
+.live-image-button {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 21;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #f5b545;
+  color: #1b1400;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-image-button[hidden] {
+  display: none;
+}
+
+.live-image-button:hover {
+  background: #ffd27a;
+}
+
+.live-image-button:focus-visible {
+  outline: 3px solid #184b58;
+  outline-offset: 2px;
+}

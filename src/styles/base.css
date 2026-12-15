@@ -1,0 +1,240 @@
+/* Base: reset, text, links, headings, buttons, shared helpers. */
+
+/* Scripts hide things with the hidden attribute; class rules that set
+   display (.button is inline-flex) must not bring them back. */
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.prose h2:not(:first-child) {
+  margin-top: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+  scrollbar-color: var(--muted) var(--paper);
+  accent-color: var(--ink);
+  caret-color: var(--ink);
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5.8rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2.3vw, 2rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: min(1180px, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 44ch;
+  margin-block: 1.75rem 2.25rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8rem 1.4rem;
+  background: var(--ink);
+  color: white;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--ink-deep);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 1.4rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Icons */
+.icon {
+  flex: none;
+}
+
+a:has(> .icon),
+.fact-list li,
+.built-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.button-quiet:hover {
+  background: var(--window);
+}
+
+.fact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.fact-list li + li {
+  margin-left: 0.9rem;
+  padding-left: 0.9rem;
+  border-left: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.notice {
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 36ch;
+}
+
+.prose {
+  max-width: 65ch;
+}
+
+.prose h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose p + p {
+  margin-top: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* A text link in a row of buttons sits on the buttons' centre line; its
+   stand-alone top margin would push it below them. */
+.actions .text-link {
+  margin-top: 0;
+  margin-left: 0.5rem;
+}
+
+.error {
+  padding-block: 6rem;
+}
+
+.error h1 {
+  margin-block: 1rem;
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .fact-list {
+    flex-direction: column;
+  }
+  .fact-list li + li {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+}

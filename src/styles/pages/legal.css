@@ -1,0 +1,57 @@
+/* Privacy and terms pages (components/legal). */
+
+.privacy-page {
+  padding-block: 2rem 5rem;
+}
+
+.privacy-page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.privacy-page h2 {
+  margin-top: 2.5rem;
+}
+
+.privacy-page ul {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Privacy: in the margin beside the title when there is room, else under it. */
+.privacy-page {
+  position: relative;
+}
+
+/* Privacy: a jump list of the parts above the full text. */
+.page-toc {
+  margin-block: 1.5rem 2.5rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--window);
+}
+
+.page-toc h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.page-toc ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  columns: 2;
+  column-gap: 2rem;
+}
+
+.page-toc li {
+  break-inside: avoid;
+  margin-bottom: 0.3rem;
+}
+
+@media (max-width: 720px) {
+  .page-toc ol {
+    columns: 1;
+  }
+}

@@ -1,0 +1,54 @@
+/* Feedback page (components/feedback). */
+
+/* Feedback, account and privacy pages */
+.feedback-page,
+.user-page {
+  padding-block: 2rem 5rem;
+  max-width: 760px;
+}
+
+.feedback-public {
+  color: var(--muted);
+}
+
+.feedback-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+}
+
+.feedback-form legend {
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 !important;
+  font-weight: 400 !important;
+}
+
+.choice input {
+  width: auto;
+  accent-color: var(--ink);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0 1.2rem;
+}
+
+.field-row > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.feedback-back {
+  margin-top: 3rem;
+}
