@@ -1,0 +1,209 @@
+/* How the slime moves: drops in, squashes, wobbles, talks, breathes and
+   blinks. Nothing moves when the visitor asks for reduced motion. */
+
+/* Motion. Each layer scales from the slime's base, so it squashes onto
+   the floor. */
+.slime-drop,
+.slime-breathe,
+.slime-squish,
+.slime-sprout,
+.slime-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.slime-eye {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.slime-drop {
+  animation: slime-drop 1.15s cubic-bezier(0.45, 0, 0.6, 1) 0.2s both;
+}
+
+.slime-shadow {
+  animation: slime-shadow 1.15s ease-in 0.2s both;
+}
+
+.slime-breathe {
+  animation: slime-breathe 2.6s ease-in-out 1.4s infinite;
+}
+
+.slime-sprout {
+  animation:
+    slime-sprout-land 1.3s ease-out 0.45s both,
+    slime-sprout-sway 3.2s ease-in-out 1.75s infinite;
+}
+
+.slime-eye {
+  animation: slime-blink 4.4s linear 2s infinite;
+}
+
+.slime-bubble {
+  transform-origin: 100% 50%;
+  animation: slime-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 1s both;
+}
+
+.slime-stack .slime-bubble {
+  transform-origin: 50% 100%;
+}
+
+/* It "says" the line as the bubble opens: the mouth flaps a few times. */
+.slime-mouth-open {
+  animation: slime-talk 0.26s steps(1) 1.1s 5;
+}
+
+.slime-mouth {
+  animation: slime-talk-shut 0.26s steps(1) 1.1s 5;
+}
+
+.slime-host:hover .slime-squish {
+  animation: slime-wobble 0.8s ease-out;
+}
+
+@keyframes slime-drop {
+  0% {
+    transform: translateY(-160%) scale(0.88, 1.14);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(0) scale(0.88, 1.14);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: scale(1.18, 0.82);
+  }
+  54% {
+    transform: scale(0.93, 1.08);
+  }
+  68% {
+    transform: scale(1.05, 0.96);
+  }
+  82% {
+    transform: scale(0.99, 1.01);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slime-shadow {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.04;
+  }
+  30% {
+    transform: scale(1);
+    opacity: 0.14;
+  }
+  40% {
+    transform: scale(1.12, 1);
+  }
+  100% {
+    transform: none;
+    opacity: 0.14;
+  }
+}
+
+@keyframes slime-breathe {
+  50% {
+    transform: scale(1.025, 0.975);
+  }
+}
+
+@keyframes slime-sprout-land {
+  0%,
+  10% {
+    transform: none;
+  }
+  28% {
+    transform: rotate(-20deg);
+  }
+  48% {
+    transform: rotate(13deg);
+  }
+  66% {
+    transform: rotate(-6deg);
+  }
+  84% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slime-sprout-sway {
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes slime-blink {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes slime-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slime-talk {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes slime-talk-shut {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slime-wobble {
+  20% {
+    transform: scale(1.14, 0.86);
+  }
+  40% {
+    transform: scale(0.93, 1.08);
+  }
+  60% {
+    transform: scale(1.05, 0.96);
+  }
+  80% {
+    transform: scale(0.99, 1.01);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slime-host *,
+  .slime-host *::before,
+  .slime-host *::after {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,13 @@
+/* Reduced motion for the whole About page: the cat ears, the brand cat's
+   eyes and the contact panel stay still. Loads last so nothing above undoes it. */
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark .eye,
+  .cat-frame::before,
+  .cat-frame::after,
+  .contact-panel::before,
+  .contact-panel::after {
+    animation: none;
+    transition: none;
+  }
+}

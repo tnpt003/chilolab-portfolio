@@ -1,0 +1,127 @@
+/* The comments section: thread beside the private feedback box, the heading
+   and the box to write a comment. */
+
+/* Comments */
+.comments {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.comments-main {
+  max-width: 760px;
+}
+
+/* The thread keeps a readable width; the private feedback box takes the
+   right-hand column on wide screens and follows the thread below that. */
+.comments-aside {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--window);
+  border: 1.5px solid var(--line);
+  border-left: 6px solid var(--mint);
+  border-radius: 12px;
+  max-width: 760px;
+}
+
+.comments-aside h3 {
+  font-size: 1.25rem;
+}
+
+.comments-aside p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.comments-aside ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.comments-aside a {
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 960px) {
+  .comments {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(15rem, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .comments-aside {
+    position: sticky;
+    top: 1.5rem;
+    margin-top: 0;
+  }
+}
+
+.comments-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.comments-head h2 {
+  font-size: 1.8rem;
+}
+
+.comments-head h2:focus {
+  outline: none;
+}
+
+.comments-count {
+  color: var(--muted);
+}
+
+.comments [data-composer] {
+  margin-top: 1.5rem;
+}
+
+.comment-as {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.comment-form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.comment-form textarea {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: white;
+  border: 1px solid var(--muted);
+  border-radius: 0.6rem;
+  resize: vertical;
+}
+
+.comment-form textarea:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.comment-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.comment-form .button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  min-height: 42px;
+  padding: 0.55rem 1.2rem;
+}

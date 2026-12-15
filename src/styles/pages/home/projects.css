@@ -1,0 +1,154 @@
+/* Homepage project rows: real state from version notes, the stack used, the
+   live download count and the skills summary. .section-heading is the
+   heading style of several pages. */
+
+.section-heading {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  margin-bottom: 3rem;
+}
+
+.section-heading p {
+  max-width: 60ch;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.project-list {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+}
+
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  text-decoration: none;
+}
+
+.project:nth-child(even) .project-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+.project:nth-child(even) .project-visual {
+  order: 2;
+}
+
+.project-copy h3 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+}
+
+.project-copy p {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  max-width: 42ch;
+}
+
+@media (max-width: 720px) {
+  .project-body,
+  .project:nth-child(even) .project-body {
+    grid-template-columns: 1fr;
+  }
+  .project:nth-child(even) .project-visual {
+    order: 0;
+  }
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+/* Project rows: real state from version notes, and the stack used. */
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--apricot);
+}
+
+.project-status.released .status-dot {
+  background: color-mix(in srgb, var(--mint) 35%, var(--ink));
+}
+
+.stack {
+  font-size: 0.95rem;
+}
+
+.stack span {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.skills-heading {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.skill-mini {
+  margin: 0;
+}
+
+.skill-mini > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-mini dt {
+  font-weight: 700;
+}
+
+.skill-mini dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Live GitHub download count (DownloadStat.astro). */
+.download-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-stat[hidden] {
+  display: none;
+}
+
+.project-status strong {
+  color: var(--ink);
+}
+
+.projects {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.project-list {
+  gap: clamp(4rem, 9vw, 7.5rem);
+}
+
+.project-copy .stack {
+  margin-top: 1.2rem;
+}
+
+.project {
+  scroll-margin-top: 2rem;
+}

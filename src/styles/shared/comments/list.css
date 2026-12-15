@@ -1,0 +1,120 @@
+/* The list of comments: replies, author line, tags, held comments, actions,
+   pages and the owner badge. */
+
+.comments-state {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.comment-list,
+.comment-replies {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comment-list {
+  margin-top: 1.5rem;
+}
+
+.comment-list > li {
+  padding-block: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.comment-replies {
+  margin: 0.8rem 0 0 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
+.comment-replies > li + li {
+  margin-top: 0.9rem;
+}
+
+.comment-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.comment-meta strong {
+  color: var(--ink);
+}
+
+.comment-tag {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.comment-tag.is-project {
+  background: var(--mint);
+}
+
+.comment-body {
+  margin-top: 0.35rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.comment-placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.comment-held {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #7a3b12;
+}
+
+.is-held > article {
+  padding: 0.6rem 0.8rem;
+  background: #fff4e8;
+  border-radius: 0.5rem;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.replies-toggle {
+  margin: 0.4rem 0 0 2.25rem;
+  font-size: 0.9rem;
+}
+
+.reply-form {
+  margin-left: 2.25rem;
+}
+
+.comment-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.comment-pages[hidden] {
+  display: none;
+}
+
+/* Owner badge on comments */
+.comment-badge {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--ink);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}

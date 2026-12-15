@@ -1,0 +1,73 @@
+/* Contact panel at the end of the page. */
+
+.contact {
+  padding-block: 5rem 3rem;
+}
+
+.contact-panel {
+  position: relative;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact-panel::before,
+.contact-panel::after {
+  content: '';
+  position: absolute;
+  top: -46px;
+  width: 96px;
+  height: 64px;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 100%;
+  transition: rotate 0.25s ease;
+}
+
+.contact-panel::before {
+  left: 48px;
+  rotate: -12deg;
+}
+
+.contact-panel::after {
+  right: 48px;
+  rotate: 12deg;
+}
+
+.contact-panel:hover::before {
+  rotate: -22deg;
+}
+
+.contact-panel h2 {
+  color: var(--paper);
+}
+
+.contact-panel p {
+  max-width: 52ch;
+  margin-top: 0.8rem;
+  font-size: 1.15rem;
+  color: color-mix(in srgb, var(--paper) 82%, var(--ink));
+}
+
+.contact-panel .button.contact-email {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.contact-panel .button.contact-email:hover {
+  background: white;
+}
+
+.contact-panel a:focus-visible {
+  outline-color: var(--mint);
+}
+
+@media (max-width: 720px) {
+  .contact-panel::before {
+    left: 24px;
+  }
+  .contact-panel::after {
+    right: 24px;
+  }
+}

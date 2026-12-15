@@ -1,0 +1,47 @@
+/* How I work: a four-step pipeline; the top bar fills in as work moves on. */
+
+/* How I work: a four-step pipeline; the top bar fills in as work moves on. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-top: 1.1rem;
+  border-top: 4px solid var(--mint);
+}
+
+.steps li:nth-child(2) {
+  border-top-color: var(--lavender);
+}
+
+.steps li:nth-child(3) {
+  border-top-color: var(--apricot);
+}
+
+.steps li:nth-child(4) {
+  border-top-color: var(--ink);
+}
+
+.step-number {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.steps h3 {
+  font-size: 1.15rem;
+}
+
+.steps p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}

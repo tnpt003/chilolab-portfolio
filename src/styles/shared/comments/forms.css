@@ -1,0 +1,112 @@
+/* Form styles shared by comments and feedback: fields, hints, the
+   Turnstile check, buttons, status line and text buttons. */
+
+.community-form {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.8rem;
+  max-width: 34rem;
+}
+
+.community-form[hidden] {
+  display: none;
+}
+
+.community-form label {
+  margin-top: 0.8rem;
+  font-weight: 500;
+}
+
+.community-form input,
+.community-form select,
+.community-form textarea {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: white;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+}
+
+.community-form textarea {
+  resize: vertical;
+}
+
+.community-form input:focus-visible,
+.community-form select:focus-visible,
+.community-form textarea:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.community-form .field-hint {
+  margin-top: 0;
+  font-size: 0.85rem;
+}
+
+.community-form .turnstile {
+  margin-top: 1rem;
+}
+
+.community-form .turnstile:empty {
+  display: none;
+}
+
+.community-form .button {
+  justify-self: start;
+  margin-top: 1rem;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+
+.community-form .button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.form-status {
+  margin-top: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: var(--mint);
+  border-radius: 0.5rem;
+}
+
+.field-hint,
+.comments-intro {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+  max-width: 62ch;
+}
+
+.form-status:empty,
+.comments-state:empty {
+  display: none;
+}
+
+.text-button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.1rem;
+  min-height: 36px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.text-button:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.text-button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}

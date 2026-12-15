@@ -1,0 +1,54 @@
+/* What I built: one card per project, with the owner's own role. */
+
+.built-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.built-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem;
+}
+
+.built-card {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.built-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--mint);
+}
+
+.built-grid li:nth-child(even) img {
+  background: var(--lavender);
+}
+
+.built-title {
+  justify-self: start;
+  margin-top: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.built-text {
+  color: var(--muted);
+}
+
+/* About: one line per project on the owner's own role. */
+.built-role {
+  display: block;
+  margin-top: 0.6rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--mint);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+}

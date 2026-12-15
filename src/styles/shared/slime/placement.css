@@ -1,0 +1,97 @@
+/* Where the slime sits on each page: homepage hero, About portrait, page
+   titles and the project window. */
+
+/* Where it sits. Homepage hero: in place of the portrait. */
+.home-slime {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* About page: at the portrait's lower right, introducing its owner; the
+   bubble leans out to the right so it stays off the face. */
+.about-slime {
+  position: absolute;
+  z-index: 2;
+  right: -6.5rem;
+  bottom: -1.5rem;
+  align-items: flex-end;
+}
+
+.about-slime .slime {
+  width: 120px;
+}
+
+.about-slime .slime-bubble {
+  max-width: 12rem;
+}
+
+.about-slime .slime-bubble::before {
+  left: 70%;
+}
+
+.about-slime .slime-bubble::after {
+  left: 70%;
+}
+
+/* Page titles: beside the heading on wide screens, under it on narrow ones. */
+.detail-heading:has(> .slime-host) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2.5rem;
+}
+
+.detail-heading > :not(.slime-host) {
+  grid-column: 1;
+}
+
+.detail-heading > .slime-host {
+  grid-column: 2;
+  grid-row: 1 / span 12;
+  align-self: center;
+}
+
+.privacy-page > .slime-host {
+  margin-block: 0 1.5rem;
+}
+
+@media (min-width: 1440px) {
+  .privacy-page > .slime-host {
+    position: absolute;
+    top: 2.4rem;
+    left: 100%;
+    width: max-content;
+    margin: 0 0 0 1rem;
+  }
+  .privacy-page > .slime-host .slime-bubble {
+    max-width: 13rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .detail-heading:has(> .slime-host) {
+    display: block;
+  }
+  .detail-heading > .slime-host {
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+  .slime-sm .slime {
+    width: 84px;
+  }
+  .about-slime {
+    right: -1.5rem;
+    bottom: -2rem;
+  }
+  .about-slime .slime {
+    width: 92px;
+  }
+}
+
+/* The slime perches on the window's title bar, its line to the left. */
+.hero-visual > .slime-host {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  margin: 0 1.2rem -0.55rem 0;
+}
