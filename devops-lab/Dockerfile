@@ -11,7 +11,8 @@ COPY worker ./worker
 RUN npm run verify
 ARG RELEASE_ID=local
 ENV RELEASE_ID=${RELEASE_ID}
-RUN node scripts/write-release.mjs
+COPY devops-lab/write-release.mjs ./devops-lab/
+RUN node devops-lab/write-release.mjs
 
 FROM nginx:stable-alpine AS runtime
 ARG RELEASE_ID=local

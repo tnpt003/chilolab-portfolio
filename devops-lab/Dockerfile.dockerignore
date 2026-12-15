@@ -15,4 +15,5 @@
 !worker/**
 !devops-lab/
 !devops-lab/nginx.conf
+!devops-lab/write-release.mjs
 !devops-lab/Dockerfile

@@ -23,22 +23,22 @@ install:
     title: 'Gặp Chilo'
     text: 'Mèo tự mở ra trên desktop. App tự cập nhật, nên có bản mới cũng không cần tải lại.'
 preview:
-  image: ../../../assets/pet-battle-hub.png
+  image: ../../../assets/pet-desktop/pet-battle-hub.png
   alt: Giao diện chọn chế độ phiêu lưu và chiến đấu trong Desktop Pet.
 video: /media/pet-promo.mp4
-videoPoster: ../../../assets/pet-video-poster.png
+videoPoster: ../../../assets/pet-desktop/pet-video-poster.png
 gallery:
-  - image: ../../../assets/pet-gallery/fishing.png
+  - image: ../../../assets/pet-desktop/gallery/fishing.png
     alt: Mèo Chilo ngồi câu cá bên hồ nhỏ ở góc desktop.
-  - image: ../../../assets/pet-gallery/cooking.png
+  - image: ../../../assets/pet-desktop/gallery/cooking.png
     alt: Mèo Chilo nấu ăn bên nồi đang sôi trên bếp lửa.
-  - image: ../../../assets/pet-gallery/portal.png
+  - image: ../../../assets/pet-desktop/gallery/portal.png
     alt: Cổng dịch chuyển màu tím hiện bên cạnh mèo, có nhãn Click to enter.
-  - image: ../../../assets/pet-gallery/chapter-map.png
+  - image: ../../../assets/pet-desktop/gallery/chapter-map.png
     alt: Bản đồ Chương 1 The Slime Invasion với năm màn chơi, đang chọn màn Break through.
-  - image: ../../../assets/pet-gallery/battle.png
+  - image: ../../../assets/pet-desktop/gallery/battle.png
     alt: Mèo Chilo được nhấc khỏi mặt đất trong lúc slime tràn lên từ đáy màn hình.
-  - image: ../../../assets/pet-gallery/victory.png
+  - image: ../../../assets/pet-desktop/gallery/victory.png
     alt: Bảng chiến thắng sau khi hạ Slime King, kèm thời gian, số slime đã hạ và các nâng cấp của lượt chơi.
 ---
 

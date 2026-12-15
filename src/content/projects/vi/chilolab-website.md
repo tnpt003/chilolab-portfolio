@@ -16,7 +16,7 @@ stack:
     'GitHub Actions',
   ]
 preview:
-  image: ../../../assets/chilolab-home.png
+  image: ../../../assets/chilolab-website/chilolab-home.png
   alt: Trang chủ chilolab.com trên màn hình desktop, với lời chào, slime linh vật nói "Chào mừng bạn đến ChiloLab!", chú mèo đi trên thanh dự án ở cuối.
 ---
 

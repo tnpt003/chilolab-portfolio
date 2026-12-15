@@ -1,6 +1,6 @@
 # Desktop Pet media
 
-The images in src/assets/pet-battle-hub.png and src/assets/pet-gallery/, and the video pet-promo.mp4, are captures of Desktop Pet by tnpt003 (Nguyễn Tấn Phát), the owner of this website. They are actual app captures, not a guarantee of features in the current published release. The gallery images are cropped from pet-promo.mp4.
+The images in src/assets/pet-desktop/pet-battle-hub.png and src/assets/pet-desktop/gallery/, and the video pet-promo.mp4, are captures of Desktop Pet by tnpt003 (Nguyễn Tấn Phát), the owner of this website. They are actual app captures, not a guarantee of features in the current published release. The gallery images are cropped from pet-promo.mp4.
 
 Desktop Pet, including its artwork, is copyright (c) 2026 tnpt003, all rights reserved; see PET-LICENSE.txt. These captures are shown here by the owner to present the app. They may not be copied, modified or redistributed without written permission from tnpt003.
 

@@ -58,12 +58,12 @@ function fakeGitHub(files: Record<string, string>) {
       return Response.json({
         tree: [
           ...Object.keys(files),
-          'src/assets/pet-battle-hub.png',
+          'src/assets/pet-desktop/pet-battle-hub.png',
           'src/assets/certificates/toeic.png',
         ].map((path) => ({ path, type: 'blob' })),
       });
     const file = /\/contents\/([^?]+)\?ref=/.exec(url)?.[1];
-    if (file === 'src/assets/pet-battle-hub.png')
+    if (file === 'src/assets/pet-desktop/pet-battle-hub.png')
       return Response.json({ content: Buffer.from(PNG).toString('base64') });
     throw new Error(`unexpected ${url}`);
   }) as typeof fetch;
@@ -107,7 +107,10 @@ test('the Content page lists pending edits, blocks and the picture library', asy
   assert.match(html, /id="block-chao-ab12"/);
   assert.match(html, /Hello/);
   assert.match(html, /Trang chủ → sau “Dự án”/);
-  assert.match(html, /media\?path=src%2Fassets%2Fpet-battle-hub\.png/);
+  assert.match(
+    html,
+    /media\?path=src%2Fassets%2Fpet-desktop%2Fpet-battle-hub\.png/,
+  );
   // Certificates never show in the library.
   assert.doesNotMatch(html, /certificates/);
   assert.match(
@@ -132,7 +135,7 @@ test('the Content page is owner only', async () => {
 test('library pictures: owner thumbnails, never certificates or other files', async () => {
   const { t, owner } = await panel();
   const ok = await t.call(
-    '/admin/manage/content/media?path=src/assets/pet-battle-hub.png',
+    '/admin/manage/content/media?path=src/assets/pet-desktop/pet-battle-hub.png',
     { cookie: owner },
   );
   assert.equal(ok.status, 200);

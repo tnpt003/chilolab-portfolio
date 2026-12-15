@@ -213,7 +213,7 @@ owner:
     imageTooLarge: The picture is larger than 8 MB. Choose a smaller one.
     imageType: PNG, JPEG or WebP pictures only.
 chrome:
-  shareImage: ../../assets/pet-battle-hub.png
+  shareImage: ../../assets/pet-desktop/pet-battle-hub.png
   skip: Skip to content
   mainNav: Main navigation
   feedTitle: 'ChiloLab: version notes'

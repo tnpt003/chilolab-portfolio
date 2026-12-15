@@ -26,8 +26,8 @@ Chấp nhận bản mới hoặc quay lại image cũ
 | devops-lab/Dockerfile.dockerignore | Chỉ đưa các file cần build vào Docker context                   |
 | devops-lab/compose.yaml            | Khai báo container, port, log và giới hạn quyền                 |
 | devops-lab/nginx.conf              | Cấu hình HTTP, route, 404, redirect, health                     |
-| scripts/write-release.mjs          | Ghi mã bản build vào release.json                               |
-| scripts/smoke-container.mjs        | Kiểm tra bản đang chạy có đúng release và HTTP hoạt động        |
+| devops-lab/write-release.mjs       | Ghi mã bản build vào release.json                               |
+| devops-lab/smoke-container.mjs     | Kiểm tra bản đang chạy có đúng release và HTTP hoạt động        |
 | devops-lab/compose.failure.yaml    | Cố ý làm healthcheck lỗi để tập khôi phục                       |
 | .github/workflows/ci.yml           | Chuẩn bị pipeline kiểm tra và triển khai thử trên runner tạm    |
 

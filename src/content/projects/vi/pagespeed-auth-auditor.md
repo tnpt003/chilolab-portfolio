@@ -23,24 +23,24 @@ install:
     title: 'Mở Login Browser'
     text: 'Trong app, bấm **Open Login Browser**; đăng nhập ở cửa sổ Chrome đó nếu website cần. Xong là kiểm tra URL, crawl hoặc đo tốc độ được. Bản cài tự kiểm tra cập nhật.'
 preview:
-  image: ../../../assets/auditor-main-screen.png
+  image: ../../../assets/pagespeed-auth-auditor/auditor-main-screen.png
   alt: Màn hình chính của Auth Auditor 1.6.0 với bước 1 mở Login Browser và bước 2 chọn URL, nhập tay hoặc crawl website.
 gallery:
-  - image: ../../../assets/auditor-gallery/crawl-running.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/crawl-running.png
     alt: Đang crawl chilolab.com, app hiện trang đang kiểm tra, số trang đã kiểm tra và đang chờ, cùng bốn con số tóm tắt kết quả.
-  - image: ../../../assets/auditor-gallery/batch-complete.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/batch-complete.png
     alt: Hết một đợt 12 trang, app hỏi crawl tiếp 12 trang nữa hay kết thúc crawl và giữ kết quả.
-  - image: ../../../assets/auditor-gallery/export-report.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/export-report.png
     alt: Thông báo đã xuất báo cáo Site Health ra Excel, có nút mở file và mở thư mục, bên dưới là bảng kết quả có ô lọc cho từng cột.
-  - image: ../../../assets/auditor-gallery/audit-completed.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/audit-completed.png
     alt: Đo bằng Lighthouse xong 3 trang, kết quả được lưu ra file Excel, có nút mở file.
-  - image: ../../../assets/auditor-gallery/restore-prompt.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/restore-prompt.png
     alt: Mở lại app sau khi tắt giữa lúc crawl, app báo tìm thấy phiên crawl đã lưu với 26 kết quả, có nút Open và Crawl History.
-  - image: ../../../assets/auditor-gallery/restored-crawl.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/restored-crawl.png
     alt: Phiên crawl đã mở lại, có nút Continue Stopped Crawl để crawl tiếp và nút xuất báo cáo.
-  - image: ../../../assets/auditor-gallery/crawl-history.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/crawl-history.png
     alt: Hộp thoại Crawl History liệt kê phiên crawl đã lưu, với nút Open, Export, Rename và Delete.
-  - image: ../../../assets/auditor-gallery/never-open-list.png
+  - image: ../../../assets/pagespeed-auth-auditor/gallery/never-open-list.png
     alt: Never-open list có ô thêm link hoặc đường dẫn, và các luật có sẵn để không bao giờ mở link đăng xuất, xóa hay link một lần trong email.
 ---
 

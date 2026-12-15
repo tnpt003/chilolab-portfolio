@@ -4,16 +4,16 @@ Source of https://chilolab.com: a bilingual Astro + TypeScript static site serve
 
 ## Folder layout
 
-| Folder        | What is inside                                                                                                             | Map                                                            |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `src/`        | The website: page layouts, text and pictures, styles                                                                       | [src/README.md](src/README.md)                                 |
-| `worker/`     | The server side on Cloudflare: sign-in, comments, feedback, download counts, on-page editing, the admin panel              | [worker/README.md](worker/README.md)                           |
-| `public/`     | Files served as they are: favicon, video, the `/admin` editor, redirects and headers                                       |                                                                |
-| `migrations/` | Database changes for Cloudflare D1, applied in number order (`npm run db:migrate:remote`); never edit old ones             |                                                                |
-| `tests/`      | Automatic checks: `tests/worker` for the server side (grouped like `worker/`), `tests/browser` for pages in a real browser | [tests/README.md](tests/README.md)                             |
-| `scripts/`    | Helper scripts used by `npm run verify`, the backup restore and the DevOps lab                                             |                                                                |
-| `docs/`       | Guides, grouped by task                                                                                                    | [docs/README.md](docs/README.md)                               |
-| `devops-lab/` | Docker practice only (Dockerfile, Compose, Nginx); also used by one CI job. The live site does not use it                  | [docs/devops-lab/DEVOPS-LAB.md](docs/devops-lab/DEVOPS-LAB.md) |
+| Folder        | What is inside                                                                                                                         | Map                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `src/`        | The website: page layouts, text and pictures, styles                                                                                   | [src/README.md](src/README.md)                                 |
+| `worker/`     | The server side on Cloudflare: sign-in, comments, feedback, download counts, on-page editing, the admin panel                          | [worker/README.md](worker/README.md)                           |
+| `public/`     | Files served as they are: favicon, video, the `/admin` editor, redirects and headers                                                   |                                                                |
+| `migrations/` | Database changes for Cloudflare D1, applied in number order (`npm run db:migrate:remote`); never edit old ones                         |                                                                |
+| `tests/`      | Automatic checks: `tests/worker` for the server side (grouped like `worker/`), `tests/browser` for pages in a real browser             | [tests/README.md](tests/README.md)                             |
+| `scripts/`    | Helper scripts: `verify-build.mjs` and `worker-imports.mjs` for `npm run verify`, `restore-backup.mjs` for restoring a database backup |                                                                |
+| `docs/`       | Guides, grouped by task                                                                                                                | [docs/README.md](docs/README.md)                               |
+| `devops-lab/` | Docker practice only (Dockerfile, Compose, Nginx and its two scripts); also used by one CI job. The live site does not use it          | [docs/devops-lab/DEVOPS-LAB.md](docs/devops-lab/DEVOPS-LAB.md) |
 
 The files at the top level stay there because their tools look for them there: `package.json` (npm), `astro.config.mjs` (Astro), `wrangler.jsonc` (Cloudflare), `tsconfig.json` (TypeScript), `playwright.config.ts` (browser tests), and the dot files (`.github` CI, `.vscode` editor, `.prettierrc.json` formatting, `.nvmrc` Node version, `.env.*` and `.dev.vars.example` settings). `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` are the rules and design notes read before every change; `.agents/` and `.impeccable/` belong to the design skills ([docs/tools/SKILLS.md](docs/tools/SKILLS.md)).
 

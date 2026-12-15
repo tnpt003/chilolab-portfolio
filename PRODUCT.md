@@ -36,9 +36,9 @@ Visitors arrive from links (CV, GitHub, social previews) and from Desktop Pet it
 
 ## Evidence on Hand
 
-- Desktop Pet: real 1.5 development-preview captures (`src/assets/pet-battle-hub.png`, `src/assets/pet-on-desktop.png`), a 1:44 promo video with the owner's own synthesized music (`public/media/pet-promo.mp4`) and six gallery crops from it (`src/assets/pet-gallery/`); version notes in `src/content/versions/`; live GitHub download counts.
-- PageSpeed-Auth-Auditor: one real main-screen capture from its user guide (`src/assets/auditor-main-screen.png`) and a gallery of real captures taken while crawling chilolab.com (`src/assets/auditor-gallery/`). Public downloads from 1.2.1 (2026-11-25) onward; the released versions are the posts in `src/content/versions/*/pagespeed-auth-auditor/`. No public source.
-- Owner: real portrait (`src/assets/phat-portrait.jpg`) and the biography in `src/content/profile/{vi,en}.yml` (edited in the CMS).
+- Desktop Pet: real 1.5 development-preview captures (`src/assets/pet-desktop/pet-battle-hub.png`, `src/assets/pet-desktop/pet-on-desktop.png`), a 1:44 promo video with the owner's own synthesized music (`public/media/pet-promo.mp4`) and six gallery crops from it (`src/assets/pet-desktop/gallery/`); version notes in `src/content/versions/`; live GitHub download counts.
+- PageSpeed-Auth-Auditor: one real main-screen capture from its user guide (`src/assets/pagespeed-auth-auditor/auditor-main-screen.png`) and a gallery of real captures taken while crawling chilolab.com (`src/assets/pagespeed-auth-auditor/gallery/`). Public downloads from 1.2.1 (2026-11-25) onward; the released versions are the posts in `src/content/versions/*/pagespeed-auth-auditor/`. No public source.
+- Owner: real portrait (`src/assets/introduce/phat-portrait.jpg`) and the biography in `src/content/profile/{vi,en}.yml` (edited in the CMS).
 - Absent, never to be fabricated: testimonials, client names (NDA), TOEIC score (pending from the owner), Auditor performance scores, any download or repository URL not listed under Content integrity.
 
 ## Product Principles

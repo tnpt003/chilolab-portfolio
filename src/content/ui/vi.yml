@@ -213,7 +213,7 @@ owner:
     imageTooLarge: Ảnh lớn hơn 8 MB, hãy chọn ảnh nhỏ hơn.
     imageType: Chỉ nhận ảnh PNG, JPEG hoặc WebP.
 chrome:
-  shareImage: ../../assets/pet-battle-hub.png
+  shareImage: ../../assets/pet-desktop/pet-battle-hub.png
   skip: Đến nội dung
   mainNav: Điều hướng chính
   feedTitle: 'ChiloLab: ghi chú phiên bản'

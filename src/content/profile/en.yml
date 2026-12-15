@@ -20,7 +20,7 @@ seeProjects: See my projects
 github: GitHub
 linkedin: LinkedIn
 petAlt: The Desktop Pet cat in a wizard hat sitting on the bottom edge of a Windows screen, next to a green slime.
-portrait: ../../assets/phat-portrait.jpg
+portrait: ../../assets/introduce/phat-portrait.jpg
 experienceTitle: Experience
 role: BA/QC
 jobPeriod: Aug 2025 – present
@@ -122,7 +122,7 @@ credentials:
   - name: Google AI Fundamentals
     issuer: Google, issued by Coursera
     text: The basics of AI models and applications, prompting, and using AI responsibly, including checking outputs for accuracy, bias and privacy risks.
-    image: ../../assets/badge-google-ai-fundamentals.png
+    image: ../../assets/introduce/badge-google-ai-fundamentals.png
     url: https://www.credly.com/badges/a660d0fb-d8e2-4b6c-bd1c-fe616544bbcb
 credentialVerify: Verify on Credly
 courses:

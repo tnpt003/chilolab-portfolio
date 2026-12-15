@@ -23,22 +23,22 @@ install:
     title: 'Meet Chilo'
     text: 'The cat opens on your desktop by itself. The app updates itself, so new versions need no new download.'
 preview:
-  image: ../../../assets/pet-battle-hub.png
+  image: ../../../assets/pet-desktop/pet-battle-hub.png
   alt: Desktop Pet interface for choosing adventure and battle modes.
 video: /media/pet-promo.mp4
-videoPoster: ../../../assets/pet-video-poster.png
+videoPoster: ../../../assets/pet-desktop/pet-video-poster.png
 gallery:
-  - image: ../../../assets/pet-gallery/fishing.png
+  - image: ../../../assets/pet-desktop/gallery/fishing.png
     alt: Chilo the cat fishing at a small pond in the corner of the desktop.
-  - image: ../../../assets/pet-gallery/cooking.png
+  - image: ../../../assets/pet-desktop/gallery/cooking.png
     alt: Chilo cooking beside a bubbling pot over a fire.
-  - image: ../../../assets/pet-gallery/portal.png
+  - image: ../../../assets/pet-desktop/gallery/portal.png
     alt: A purple portal appears next to the cat, labelled Click to enter.
-  - image: ../../../assets/pet-gallery/chapter-map.png
+  - image: ../../../assets/pet-desktop/gallery/chapter-map.png
     alt: The Chapter 1 map, The Slime Invasion, with five stages and Break through selected.
-  - image: ../../../assets/pet-gallery/battle.png
+  - image: ../../../assets/pet-desktop/gallery/battle.png
     alt: Chilo lifted off the ground while slimes advance from the bottom of the screen.
-  - image: ../../../assets/pet-gallery/victory.png
+  - image: ../../../assets/pet-desktop/gallery/victory.png
     alt: The victory panel after defeating the Slime King, with time, slimes defeated and the run’s upgrades.
 ---
 
