@@ -534,6 +534,7 @@ collections:
               i18n: true,
             }
           - { label: Nút GitHub, name: github, widget: string, i18n: true }
+          - { label: Nút LinkedIn, name: linkedin, widget: string, i18n: true }
           - {
               label: Mô tả ảnh Pet (alt),
               name: petAlt,

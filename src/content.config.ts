@@ -304,6 +304,7 @@ const profile = defineCollection({
       emailMe: line,
       seeProjects: line,
       github: line,
+      linkedin: line,
       petAlt: line,
       /** Portrait on the homepage and the About page; alt is site.portraitAlt. */
       portrait: image(),

@@ -17,6 +17,8 @@ const toeicFiles = import.meta.glob<{ default: ImageMetadata }>(
 export const toeicImage = Object.values(toeicFiles)[0]?.default;
 
 export const githubUrl = 'https://github.com/tnpt003';
+export const linkedinUrl =
+  'https://www.linkedin.com/in/nguy%E1%BB%85n-t%E1%BA%A5n-ph%C3%A1t-113b5a24a';
 export const email = 'contact@chilolab.com';
 export const athenaUrl = 'https://athena.edu.vn/';
 

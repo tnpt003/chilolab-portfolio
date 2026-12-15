@@ -20,6 +20,7 @@ import { editProfile, field, imageField, profileFile } from '../lib/edit';
 import {
   athenaUrl,
   email,
+  linkedinUrl,
   toeicImage,
   type JourneyEntry,
 } from '../lib/profile';
@@ -141,6 +142,14 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
                   {...pf('seeProjects')}
                 >
                   {p.seeProjects}
+                </a>
+                <a
+                  class="button button-quiet"
+                  href={linkedinUrl}
+                  rel="me"
+                  {...pf('linkedin')}
+                >
+                  {p.linkedin}
                 </a>
               </div>
             </div>
@@ -509,6 +518,9 @@ const kindTint = { study: 'lavender', work: 'mint', release: 'apricot' };
             <div class="actions">
               <a class="button contact-email" href={`mailto:${email}`}>
                 {email}
+              </a>
+              <a class="button button-quiet" href={linkedinUrl} rel="me">
+                {p.linkedin}
               </a>
             </div>
           </div>

@@ -13,7 +13,7 @@ import {
   type Locale,
 } from '../lib/content';
 import { feedPath } from '../lib/feed';
-import { email, githubUrl } from '../lib/profile';
+import { email, githubUrl, linkedinUrl } from '../lib/profile';
 import { getImage } from 'astro:assets';
 import Logo from '../components/Logo.astro';
 import { editUi, field, uiFile } from '../lib/edit';
@@ -79,7 +79,7 @@ const person = {
     name: 'Ho Chi Minh City University of Foreign Languages and Information Technology (HUFLIT)',
   },
   email: `mailto:${email}`,
-  sameAs: [githubUrl],
+  sameAs: [githubUrl, linkedinUrl],
 };
 const structured =
   slug === ''
