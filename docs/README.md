@@ -18,14 +18,14 @@
 
 ## Các thư mục
 
-| Thư mục       | Chứa gì                                                                |
-| ------------- | ---------------------------------------------------------------------- |
-| `content/`    | Sửa nội dung web: chữ, ảnh, bài phiên bản, CMS.                        |
-| `data/`       | Dữ liệu khách tạo ra (tài khoản, bình luận, góp ý...) và phần máy chủ. |
-| `deploy/`     | Đưa web lên mạng: Cloudflare, domain, email, quy tắc repo công khai.   |
-| `roadmap/`    | Kế hoạch chưa làm. Không phải hướng dẫn cho những gì đang chạy.        |
-| `devops-lab/` | Bài thực hành, không ảnh hưởng tới web thật.                           |
-| `tools/`      | Công cụ hỗ trợ làm web.                                                |
+| Thư mục       | Chứa gì                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| `content/`    | Sửa nội dung web: chữ, ảnh, bài phiên bản, CMS.                                                  |
+| `data/`       | Dữ liệu khách tạo ra (tài khoản, bình luận, góp ý...) và phần máy chủ.                           |
+| `deploy/`     | Đưa web lên mạng: Cloudflare, domain, email, quy tắc repo công khai.                             |
+| `roadmap/`    | Kế hoạch chưa làm. Không phải hướng dẫn cho những gì đang chạy.                                  |
+| `devops-lab/` | Bài thực hành, không ảnh hưởng tới web thật. File Docker nằm ở thư mục `devops-lab/` ngoài cùng. |
+| `tools/`      | Công cụ hỗ trợ làm web.                                                                          |
 
 ## Tài liệu ở ngoài `docs/`
 

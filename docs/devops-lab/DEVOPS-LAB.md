@@ -20,20 +20,26 @@ Chấp nhận bản mới hoặc quay lại image cũ
 
 ## Những file mới dùng để làm gì?
 
-| File                        | Mục đích                                                        |
-| --------------------------- | --------------------------------------------------------------- |
-| Dockerfile                  | Công thức đóng gói hai stage: Node build, Nginx phục vụ website |
-| .dockerignore               | Chỉ đưa các file cần build vào Docker context                   |
-| compose.yaml                | Khai báo container, port, log và giới hạn quyền                 |
-| infra/nginx.conf            | Cấu hình HTTP, route, 404, redirect, health                     |
-| scripts/write-release.mjs   | Ghi mã bản build vào release.json                               |
-| scripts/smoke-container.mjs | Kiểm tra bản đang chạy có đúng release và HTTP hoạt động        |
-| infra/compose.failure.yaml  | Cố ý làm healthcheck lỗi để tập khôi phục                       |
-| .github/workflows/ci.yml    | Chuẩn bị pipeline kiểm tra và triển khai thử trên runner tạm    |
+| File                               | Mục đích                                                        |
+| ---------------------------------- | --------------------------------------------------------------- |
+| devops-lab/Dockerfile              | Công thức đóng gói hai stage: Node build, Nginx phục vụ website |
+| devops-lab/Dockerfile.dockerignore | Chỉ đưa các file cần build vào Docker context                   |
+| devops-lab/compose.yaml            | Khai báo container, port, log và giới hạn quyền                 |
+| devops-lab/nginx.conf              | Cấu hình HTTP, route, 404, redirect, health                     |
+| scripts/write-release.mjs          | Ghi mã bản build vào release.json                               |
+| scripts/smoke-container.mjs        | Kiểm tra bản đang chạy có đúng release và HTTP hoạt động        |
+| devops-lab/compose.failure.yaml    | Cố ý làm healthcheck lỗi để tập khôi phục                       |
+| .github/workflows/ci.yml           | Chuẩn bị pipeline kiểm tra và triển khai thử trên runner tạm    |
 
 ## Bước 1: xem môi trường
 
-Mở terminal PowerShell trong thư mục Portfolio:
+Mọi lệnh trong bài chạy trong thư mục `devops-lab` (mọi file Docker nằm ở đó). Mở terminal PowerShell trong thư mục Portfolio rồi vào thư mục đó:
+
+```powershell
+cd devops-lab
+```
+
+Sau đó kiểm tra Docker:
 
 ```powershell
 docker version
@@ -45,10 +51,10 @@ Kết quả phải có cả Client và Server. Có Client nhưng thiếu Server 
 ## Bước 2: build image đầu tiên
 
 ```powershell
-docker build --build-arg RELEASE_ID=lab-v1 -t chilolab-portfolio:lab-v1 .
+docker build -f Dockerfile --build-arg RELEASE_ID=lab-v1 -t chilolab-portfolio:lab-v1 ..
 ```
 
-Image là gói ứng dụng; container là một phiên chạy từ gói đó. Tag lab-v1 giúp chọn lại đúng gói để khôi phục. Node chỉ dùng ở stage build; runtime phục vụ HTML/CSS/ảnh bằng Nginx. npm ci dựa trên lockfile thay vì chọn lại dependency tùy ý.
+Dấu `..` ở cuối lệnh nghĩa là Docker lấy mã nguồn từ thư mục Portfolio (thư mục cha); `Dockerfile.dockerignore` chỉ cho vào những file cần build. Image là gói ứng dụng; container là một phiên chạy từ gói đó. Tag lab-v1 giúp chọn lại đúng gói để khôi phục. Node chỉ dùng ở stage build; runtime phục vụ HTML/CSS/ảnh bằng Nginx. npm ci dựa trên lockfile thay vì chọn lại dependency tùy ý.
 
 Base images hiện theo tag Node 24 và Nginx stable-alpine, có thể thay đổi khi upstream cập nhật. Muốn tái tạo chính xác hơn, bước sau là pin digest và có lịch cập nhật; không gọi build hiện tại là hoàn toàn reproducible chỉ vì đã có lockfile.
 
@@ -86,7 +92,7 @@ Healthcheck lỗi chỉ đánh dấu unhealthy. Docker Compose không tự rollb
 ## Bước 5: thử bản thứ hai
 
 ```powershell
-docker build --build-arg RELEASE_ID=lab-v2 -t chilolab-portfolio:lab-v2 .
+docker build -f Dockerfile --build-arg RELEASE_ID=lab-v2 -t chilolab-portfolio:lab-v2 ..
 $env:PORTFOLIO_IMAGE = 'chilolab-portfolio:lab-v2'
 docker compose up -d --wait --wait-timeout 60
 $env:EXPECTED_RELEASE = 'lab-v2'
@@ -100,7 +106,7 @@ npm.cmd run test:container
 Chỉ chạy với project lab này:
 
 ```powershell
-docker compose -f compose.yaml -f infra/compose.failure.yaml up -d --force-recreate --wait --wait-timeout 20
+docker compose -f compose.yaml -f compose.failure.yaml up -d --force-recreate --wait --wait-timeout 20
 docker compose ps
 docker compose logs --tail 30 portfolio
 ```

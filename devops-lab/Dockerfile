@@ -17,7 +17,7 @@ FROM nginx:stable-alpine AS runtime
 ARG RELEASE_ID=local
 LABEL org.opencontainers.image.title="ChiloLab portfolio lab" \
       org.opencontainers.image.revision="${RELEASE_ID}"
-COPY infra/nginx.conf /etc/nginx/nginx.conf
+COPY devops-lab/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 USER nginx
 EXPOSE 8080

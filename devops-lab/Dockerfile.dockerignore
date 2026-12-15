@@ -1,3 +1,4 @@
+# Used by docker build -f devops-lab/Dockerfile (context: the repository root).
 # Allowlist: no .git, .env, reports, local setup or skills enter the image.
 **
 !package.json
@@ -12,6 +13,6 @@
 !scripts/**
 !worker/
 !worker/**
-!infra/
-!infra/nginx.conf
-!Dockerfile
+!devops-lab/
+!devops-lab/nginx.conf
+!devops-lab/Dockerfile
